@@ -36,9 +36,9 @@ function initials(name: string) {
 
 function Stat({ label, value, hint }: { label: string; value: number; hint: string }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-5">
+    <div className="rounded-xl border border-line bg-panel p-4 sm:p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-bold">{value}</p>
+      <p className="mt-2 text-2xl sm:text-3xl font-bold">{value}</p>
       <p className="mt-1 text-xs text-muted">{hint}</p>
     </div>
   );
@@ -71,8 +71,12 @@ export function ListDetailScreen({ listId }: { listId: number }) {
       })),
     listId,
   );
-  // El filtro lo aplica la API (GET /lists/{id}/tasks?status=…).
-  const filtered = useLoad<Task[]>(() => getTasks(listId, filter === "all" ? undefined : filter), `${listId}/${filter}`);
+  // El filtro lo aplica la API (GET /lists/{id}/tasks?status=…). Con «Todas» no hace falta otra
+  // petición: se usan las tareas que ya se cargaron para el resumen (null = «usa esas»).
+  const filtered = useLoad<Task[] | null>(
+    () => (filter === "all" ? Promise.resolve(null) : getTasks(listId, filter)),
+    `${listId}/${filter}`,
+  );
 
   const refresh = (error?: string) => {
     setActionError(error ?? null);
@@ -155,7 +159,7 @@ export function ListDetailScreen({ listId }: { listId: number }) {
               }
             />
 
-            <section aria-label="Resumen de la lista" className="mb-5 grid gap-[18px] sm:grid-cols-3">
+            <section aria-label="Resumen de la lista" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-[18px] [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
               <Stat label="Tareas totales" value={all.length} hint="En esta lista" />
               <Stat
                 label="Completadas"
@@ -167,7 +171,7 @@ export function ListDetailScreen({ listId }: { listId: number }) {
 
             {actionError && <Alert>{actionError}</Alert>}
 
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.9fr)_minmax(250px,0.8fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.9fr)_minmax(250px,0.8fr)]">
               <Panel
                 title="Tareas"
                 description="Ordenadas por fecha de vencimiento; las que no tienen fecha, al final."
@@ -216,7 +220,8 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                   </div>
                 </div>
                 <LoadState load={filtered.load} loading="Cargando tareas…" onRetry={filtered.reload}>
-                  {(loaded) => {
+                  {(byStatus) => {
+                    const loaded = byStatus ?? all;
                     const tasks = loaded.filter((t) =>
                       assignee === "all"
                         ? true
@@ -240,13 +245,14 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                 </LoadState>
               </Panel>
 
-              <div className="flex flex-col gap-5">
+              {/* Debajo de las tareas (tableta): Participantes y Detalles en dos columnas y el historial a lo ancho. */}
+              <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @2xl:grid-flow-row-dense @2xl:grid-cols-2 @2xl:[&>*:nth-child(2)]:col-span-2 @4xl:grid-cols-[minmax(0,1fr)] @4xl:[&>*:nth-child(2)]:col-span-1">
                 <Panel
                   title="Participantes"
                   actions={
                     shared &&
                     isOwner && (
-                      <Link href={`/lists/${list.id}/participants`} className="text-sm text-accent-text hover:underline">
+                      <Link href={`/lists/${list.id}/participants`} className="text-sm text-accent-text underline underline-offset-2 hover:decoration-2">
                         Gestionar
                       </Link>
                     )

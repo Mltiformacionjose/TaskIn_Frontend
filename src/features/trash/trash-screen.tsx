@@ -129,7 +129,7 @@ export function TrashScreen() {
         details={
           <>
             En{" "}
-            <Link href={`/lists/${task.list_id}`} className="text-accent-text hover:underline">
+            <Link href={`/lists/${task.list_id}`} className="text-accent-text underline underline-offset-2 hover:decoration-2">
               {task.list_name}
             </Link>{" "}
             · Eliminada por {who} {when(task.deleted_at)} · Se borrará el {formatLocalDate(task.purge_at)}

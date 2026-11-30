@@ -25,7 +25,7 @@ test("invitar por correo, aceptar y aparecer como participante", async ({ page, 
   await expect(guestPage.getByRole("link", { name: "Invitaciones (1 sin revisar)" })).toBeVisible();
 
   await guestPage.getByRole("link", { name: /Invitaciones/ }).click();
-  await guestPage.getByRole("button", { name: `Aceptar la invitación a ${list.name}` }).click();
+  await guestPage.getByRole("button", { name: `Aceptar invitación a ${list.name}` }).click();
   await expect(guestPage).toHaveURL(new RegExp(`/lists/${list.id}$`));
   await expect(guestPage.getByRole("heading", { level: 1, name: list.name })).toBeVisible();
   await guestPage.close();
@@ -44,7 +44,7 @@ test("rechazar una invitación la quita y no da acceso", async ({ page, browser 
   await api(page).post(`/lists/${list.id}/invitations`, { identifier: guest.username });
 
   await guestPage.goto("/invitations");
-  await guestPage.getByRole("button", { name: `Rechazar la invitación a ${list.name}` }).click();
+  await guestPage.getByRole("button", { name: `Rechazar invitación a ${list.name}` }).click();
   await expect(guestPage.getByText("Invitación rechazada.")).toBeVisible();
   await expect(guestPage.getByText("No tienes invitaciones pendientes.")).toBeVisible();
   await guestPage.close();

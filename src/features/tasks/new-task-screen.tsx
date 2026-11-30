@@ -41,7 +41,7 @@ export function NewTaskScreen({ listId }: { listId: number }) {
       <>
         <PageHeader title="Nueva tarea" />
         <Alert>{loadError}</Alert>
-        <Link href="/lists" className="text-sm text-accent-text hover:underline">
+        <Link href="/lists" className="text-sm text-accent-text underline underline-offset-2 hover:decoration-2">
           ← Volver a Mis listas
         </Link>
       </>
@@ -80,7 +80,7 @@ export function NewTaskScreen({ listId }: { listId: number }) {
         actions={<Badge>{LIST_TYPE_LABEL[list.list_type]}</Badge>}
       />
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
         <Panel title="Información de la tarea" description="Completa los datos principales para crearla.">
           {created && (
             <Alert tone="success">

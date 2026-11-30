@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { parseRouteId } from "@/lib/route-id";
 import { EditTaskScreen } from "@/features/tasks/edit-task-screen";
 
 export const metadata: Metadata = { title: "Editar tarea · TaskIn" };
@@ -19,10 +21,11 @@ export default function EditTaskPage({ params }: PageProps<"/lists/[listId]/task
   );
 }
 
-/** Un identificador no numérico se trata como inexistente (id 0). */
-const toId = (value: string) => (/^\d+$/.test(value) ? Number(value) : 0);
-
 async function EditTask({ params }: Pick<PageProps<"/lists/[listId]/tasks/[taskId]">, "params">) {
   const { listId, taskId } = await params;
-  return <EditTaskScreen listId={toId(listId)} taskId={toId(taskId)} />;
+  // Un identificador imposible («abc», «0», demasiado grande): la página no existe.
+  const list = parseRouteId(listId);
+  const task = parseRouteId(taskId);
+  if (list === null || task === null) notFound();
+  return <EditTaskScreen listId={list} taskId={task} />;
 }

@@ -12,8 +12,9 @@ type PageHeaderProps = {
 /** Encabezado de las pantallas con sesión. */
 export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
   return (
-    <header className="mb-7 flex flex-col items-start justify-between gap-5 md:flex-row">
-      <div>
+    // Si los botones no caben junto al título, bajan a la línea siguiente en vez de estrecharlo.
+    <header className="mb-7 flex flex-wrap items-start justify-between gap-x-5 gap-y-4">
+      <div className="min-w-0 flex-[1_1_20rem]">
         {eyebrow && (
           <div className="mb-2.5 text-xs font-extrabold tracking-[0.09em] text-accent-text uppercase">{eyebrow}</div>
         )}

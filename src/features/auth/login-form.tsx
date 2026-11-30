@@ -64,7 +64,7 @@ export function LoginForm() {
         required
       />
       <p className="-mt-1 mb-[18px] text-right text-sm">
-        <Link href="/forgot-password" className="text-accent-text hover:underline">
+        <Link href="/forgot-password" className="text-accent-text underline underline-offset-2 hover:decoration-2">
           ¿Has olvidado tu contraseña?
         </Link>
       </p>

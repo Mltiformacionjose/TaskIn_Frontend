@@ -104,7 +104,7 @@ function DueDate({ task }: { task: Task }) {
 
 export function TaskListView({ tasks, members, showList, onChanged }: ViewProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[560px] text-sm">
         <thead className="text-xs text-muted">
           <tr className="border-b border-line text-left">
@@ -213,7 +213,7 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
         </div>
       </div>
       <p className="mb-3 text-xs text-muted">Los días muestran las tareas con fecha de vencimiento.</p>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[640px] table-fixed border-collapse text-xs" aria-label={`Calendario de ${title}`}>
           <thead>
             <tr>
@@ -323,7 +323,7 @@ export function TaskKanbanView({ tasks, members, showList, onChanged }: ViewProp
       <p className="mb-3 text-xs text-muted">
         Arrastra una tarjeta a otra columna o usa su selector de estado para moverla.
       </p>
-      <div className="grid grid-cols-[repeat(3,minmax(220px,1fr))] gap-4 overflow-x-auto pb-2">
+      <div className="relative grid grid-cols-[repeat(3,minmax(220px,1fr))] gap-4 overflow-x-auto pb-2">
         {STATUS_ORDER.map((status) => {
           const column = tasks.filter((t) => t.status === status);
           return (

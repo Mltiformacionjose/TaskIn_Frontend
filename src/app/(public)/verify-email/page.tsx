@@ -14,7 +14,7 @@ export default function VerifyEmailPage({ searchParams }: PageProps<"/verify-ema
       title="Confirmar el correo"
       description="El enlace sirve una sola vez y caduca a las 24 horas."
       footer={
-        <Link href="/login" className="text-accent-text hover:underline">
+        <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
           ← Ir al inicio de sesión
         </Link>
       }

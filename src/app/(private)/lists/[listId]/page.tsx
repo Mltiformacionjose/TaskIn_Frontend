@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { parseRouteId } from "@/lib/route-id";
 import { ListDetailScreen } from "@/features/lists/list-detail-screen";
 
 export const metadata: Metadata = { title: "Lista · TaskIn" };
@@ -21,7 +23,8 @@ export default function ListPage({ params }: PageProps<"/lists/[listId]">) {
 
 async function ListDetail({ params }: Pick<PageProps<"/lists/[listId]">, "params">) {
   const { listId } = await params;
-  // Un identificador no numérico se trata como lista inexistente (id 0).
-  const id = /^\d+$/.test(listId) ? Number(listId) : 0;
+  // Un identificador imposible («abc», «0», demasiado grande): la página no existe.
+  const id = parseRouteId(listId);
+  if (id === null) notFound();
   return <ListDetailScreen listId={id} />;
 }

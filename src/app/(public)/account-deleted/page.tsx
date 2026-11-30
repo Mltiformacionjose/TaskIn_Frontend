@@ -12,7 +12,7 @@ export default function AccountDeletedPage() {
       title="Cuenta eliminada"
       description="Hemos borrado tu cuenta, tus listas personales y tus avisos."
       footer={
-        <Link href="/register" className="text-accent-text hover:underline">
+        <Link href="/register" className="text-accent-text underline underline-offset-2 hover:decoration-2">
           Crear una cuenta nueva
         </Link>
       }

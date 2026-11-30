@@ -13,9 +13,11 @@ import { defineConfig, devices } from "@playwright/test";
  * a cero.
  *
  * Base de datos: `taskin_e2e`, una base solo para estas pruebas, para no
- * llenar `taskin_dev` de usuarios de prueba. Su URL sale de DATABASE_URL del
- * `.env` del backend cambiando el nombre de la base, salvo que se indique
- * E2E_DATABASE_URL. Antes de arrancar, el backend aplica las migraciones
+ * llenar `taskin_dev` de usuarios de prueba. Su URL sale de TEST_DATABASE_URL
+ * del `.env` del backend (el PostgreSQL local de las pruebas) cambiando el
+ * nombre de la base, salvo que se indique E2E_DATABASE_URL. No se parte de
+ * DATABASE_URL: puede apuntar a la base en la nube (Neon) y las pruebas no
+ * deben escribir allí. Antes de arrancar, el backend aplica las migraciones
  * (`alembic upgrade head`). Cada prueba crea usuarios con nombre único.
  */
 const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 3100);
@@ -25,14 +27,14 @@ const API_URL = `http://localhost:${API_PORT}/api/v1`;
 const BACKEND_DIR = path.resolve(process.env.BACKEND_DIR ?? path.join(__dirname, "..", "TaskIn_Backend"));
 const PYTHON = path.join(BACKEND_DIR, ".venv", process.platform === "win32" ? "Scripts" : "bin", "python");
 
-/** DATABASE_URL del `.env` del backend con la base cambiada a `taskin_e2e`. */
+/** TEST_DATABASE_URL del `.env` del backend con la base cambiada a `taskin_e2e`. */
 function e2eDatabaseUrl(): string | undefined {
   if (process.env.E2E_DATABASE_URL) return process.env.E2E_DATABASE_URL;
   try {
     const env = fs.readFileSync(path.join(BACKEND_DIR, ".env"), "utf-8");
     // `neon env pull` escribe el valor entre comillas: se quitan.
-    const devUrl = env.match(/^DATABASE_URL=(.+)$/m)?.[1].trim().replace(/^(["'])(.*)\1$/, "$2");
-    return devUrl?.replace(/\/[^/?]+(\?.*)?$/, "/taskin_e2e$1");
+    const testUrl = env.match(/^TEST_DATABASE_URL=(.+)$/m)?.[1].trim().replace(/^(["'])(.*)\1$/, "$2");
+    return testUrl?.replace(/\/[^/?]+(\?.*)?$/, "/taskin_e2e$1");
   } catch {
     return undefined;
   }

@@ -26,9 +26,9 @@ type Data = { dashboard: Dashboard; lists: ListSummary[]; dueSoonDays: number };
 
 function StatCard({ label, value, hint, tone }: { label: string; value: number; hint: string; tone?: "danger" }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-5">
+    <div className="rounded-xl border border-line bg-panel p-4 sm:p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className={tone === "danger" && value > 0 ? "mt-2 text-3xl font-bold text-danger-text" : "mt-2 text-3xl font-bold"}>
+      <p className={tone === "danger" && value > 0 ? "mt-2 text-2xl sm:text-3xl font-bold text-danger-text" : "mt-2 text-2xl sm:text-3xl font-bold"}>
         {value}
       </p>
       <p className="mt-1 text-xs text-muted">{hint}</p>
@@ -52,10 +52,10 @@ function TaskRows({ tasks, empty, overdue }: { tasks: DashboardTask[]; empty: st
             {formatShortDate(task.due_date)}
           </span>
           <div className="min-w-0 flex-1">
-            <Link href={`/lists/${task.list_id}/tasks/${task.id}`} className="block truncate text-sm font-semibold hover:underline">
+            <Link href={`/lists/${task.list_id}/tasks/${task.id}`} className="line-clamp-2 text-sm font-semibold break-words hover:underline">
               {task.title}
             </Link>
-            <small className="text-xs text-muted">{task.list_name}</small>
+            <small className="block truncate text-xs text-muted">{task.list_name}</small>
           </div>
           <Pill tone={TASK_STATUS[task.status].tone}>{TASK_STATUS[task.status].label}</Pill>
         </li>
@@ -165,12 +165,13 @@ export function DashboardScreen() {
           defaultList && <ButtonLink href={`/lists/${defaultList.id}/tasks/new`}>＋ Crear tarea</ButtonLink>
         }
       />
-      <LoadState load={load} loading="Cargando resumen…" onRetry={reload}>
-        {({ dashboard, lists, dueSoonDays }) => (
-          <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
+        <LoadState load={load} loading="Cargando resumen…" onRetry={reload}>
+          {({ dashboard }) => (
+            <>
             {/* D-21: los totales cuentan lo que es mío (asignado o de mis listas personales), no lo que creé para otros. */}
             <section aria-label="Totales de mis tareas" aria-describedby="totals-scope">
-              <div className="grid gap-[18px] sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-[18px] @2xl:grid-cols-4">
                 <StatCard label="Por hacer" value={dashboard.assigned.todo} hint="Pendientes, asignadas a ti" />
                 <StatCard label="En progreso" value={dashboard.assigned.in_progress} hint="En curso, asignadas a ti" />
                 <StatCard label="Hechas" value={dashboard.assigned.done} hint="Completadas, asignadas a ti" />
@@ -181,79 +182,92 @@ export function DashboardScreen() {
                 aparecen en «Mis tareas» con el filtro «Creadas por mí».
               </p>
             </section>
+            </>
+          )}
+        </LoadState>
 
-            <MyTasksPanel onChanged={reload} />
+        {/* Fuera del bloque anterior: «Mis tareas» se pide a la vez que el resumen, no después (paso 3). */}
+        <MyTasksPanel onChanged={reload} />
 
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
-              <Panel
-                title="Próximas tareas"
-                description={`Vencen hoy o ${dueSoonDays === 1 ? "mañana" : `en los próximos ${dueSoonDays} días`}. Cámbialo en Ajustes.`}
-              >
-                <TaskRows tasks={dashboard.upcoming} empty="No tienes tareas que venzan en los próximos días." />
-              </Panel>
-              <Panel title="Vencidas" description="Con fecha anterior a hoy y sin terminar.">
-                <TaskRows tasks={dashboard.overdue} empty="No tienes tareas vencidas." overdue />
-              </Panel>
-            </div>
-
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
-              <Panel title="Creadas y asignadas" description="Mis tareas incluyen las de tus listas personales.">
-                <table className="w-full text-sm">
-                  <thead className="text-xs text-muted">
-                    <tr className="border-b border-line">
-                      <th scope="col" className="pb-2 text-left font-normal">
-                        Tareas
-                      </th>
-                      <th scope="col" className="pb-2 text-right font-normal">
-                        Total
-                      </th>
-                      <th scope="col" className="pb-2 text-right font-normal">
-                        Pendientes
-                      </th>
-                      <th scope="col" className="pb-2 text-right font-normal">
-                        Hechas
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <Summary label="Mis tareas" counts={dashboard.assigned} />
-                    <Summary label="Creadas por mí" counts={dashboard.created} />
-                  </tbody>
-                </table>
-              </Panel>
-              <Panel
-                title="Mis listas"
-                actions={
-                  <Link href="/lists" className="text-sm text-accent-text hover:underline">
-                    Ver todas →
-                  </Link>
-                }
-              >
-                <ul className="flex flex-col">
-                  {lists.slice(0, 4).map((list) => (
-                    <li key={list.id} className="flex items-center gap-[13px] border-b border-line py-3 last:border-b-0">
-                      <span
-                        aria-hidden="true"
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-panel-2 text-accent-text"
-                      >
-                        ▤
-                      </span>
-                      <div className="min-w-0">
-                        <Link href={`/lists/${list.id}`} className="block truncate text-sm font-semibold hover:underline">
-                          {list.name}
-                        </Link>
-                        <small className="text-xs text-muted">
-                          {LIST_TYPE_LABEL[list.list_type]} · {plural(list.task_count, "tarea")}
-                        </small>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </Panel>
-            </div>
-          </div>
+        {load.status === "ready" && (
+          <DashboardPanels dashboard={load.data.dashboard} lists={load.data.lists} dueSoonDays={load.data.dueSoonDays} />
         )}
-      </LoadState>
+      </div>
+    </>
+  );
+}
+
+/** Próximas, vencidas, creadas y asignadas, y mis listas (WF-001). */
+function DashboardPanels({ dashboard, lists, dueSoonDays }: Data) {
+  return (
+    <>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 @2xl:grid-cols-2">
+        <Panel
+          title="Próximas tareas"
+          description={`Vencen hoy o ${dueSoonDays === 1 ? "mañana" : `en los próximos ${dueSoonDays} días`}. Cámbialo en Ajustes.`}
+        >
+          <TaskRows tasks={dashboard.upcoming} empty="No tienes tareas que venzan en los próximos días." />
+        </Panel>
+        <Panel title="Vencidas" description="Con fecha anterior a hoy y sin terminar.">
+          <TaskRows tasks={dashboard.overdue} empty="No tienes tareas vencidas." overdue />
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 @2xl:grid-cols-2">
+        <Panel title="Creadas y asignadas" description="Mis tareas incluyen las de tus listas personales.">
+          <table className="w-full text-sm">
+            <thead className="text-xs text-muted">
+              <tr className="border-b border-line">
+                <th scope="col" className="pb-2 text-left font-normal">
+                  Tareas
+                </th>
+                <th scope="col" className="pb-2 text-right font-normal">
+                  Total
+                </th>
+                <th scope="col" className="pb-2 text-right font-normal">
+                  Pendientes
+                </th>
+                <th scope="col" className="pb-2 text-right font-normal">
+                  Hechas
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <Summary label="Mis tareas" counts={dashboard.assigned} />
+              <Summary label="Creadas por mí" counts={dashboard.created} />
+            </tbody>
+          </table>
+        </Panel>
+        <Panel
+          title="Mis listas"
+          actions={
+            <Link href="/lists" className="text-sm text-accent-text underline underline-offset-2 hover:decoration-2">
+              Ver todas →
+            </Link>
+          }
+        >
+          <ul className="flex flex-col">
+            {lists.slice(0, 4).map((list) => (
+              <li key={list.id} className="flex items-center gap-[13px] border-b border-line py-3 last:border-b-0">
+                <span
+                  aria-hidden="true"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-panel-2 text-accent-text"
+                >
+                  ▤
+                </span>
+                <div className="min-w-0">
+                  <Link href={`/lists/${list.id}`} className="block truncate text-sm font-semibold hover:underline">
+                    {list.name}
+                  </Link>
+                  <small className="text-xs text-muted">
+                    {LIST_TYPE_LABEL[list.list_type]} · {plural(list.task_count, "tarea")}
+                  </small>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
     </>
   );
 }

@@ -52,9 +52,9 @@ function percent(rate: number | null): string {
 
 function Card({ label, value, hint }: { label: string; value: string | number; hint: string }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-5">
+    <div className="rounded-xl border border-line bg-panel p-4 sm:p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-bold">{value}</p>
+      <p className="mt-2 text-2xl sm:text-3xl font-bold">{value}</p>
       <p className="mt-1 text-xs text-muted">{hint}</p>
     </div>
   );
@@ -87,8 +87,10 @@ function WeeklyChart({ weeks }: { weeks: WeekStats[] }) {
   const scale = (value: number) => (value / max) * (height - top);
   return (
     <>
-      <div>
-        <svg viewBox={`0 0 ${width} ${height + 24}`} aria-hidden="true" className="h-auto w-full">
+      {/* En móvil el gráfico conserva un ancho mínimo y se desplaza: el texto sigue legible.
+          Se puede enfocar para desplazarlo con el teclado (WCAG 2.1.1). */}
+      <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-label="Gráfico de tareas creadas y completadas por semana">
+        <svg viewBox={`0 0 ${width} ${height + 24}`} aria-hidden="true" className="h-auto w-full min-w-[560px]">
           <line x1={left} x2={width} y1={top} y2={top} stroke="var(--line)" strokeDasharray="3 4" />
           <text x={left - 6} y={top + 4} textAnchor="end" fontSize="11" fill="var(--muted)">
             {max}
@@ -159,10 +161,15 @@ function EvolutionChart({ weeks }: { weeks: WeekStats[] }) {
   const x = (i: number) => left + i * slot + slot / 2;
   const y = (open: number) => height - (open / maxOpen) * (height - top);
   const points = weeks.map((w, i) => `${x(i)},${y(w.open)}`).join(" ");
-  const base = height + 24 + actionsHeight;
+  // La banda de acciones va aparte, con su propia escala: si se pegara al eje de pendientes,
+  // su máximo quedaría junto al «0» y parecería el mismo eje.
+  const base = height + 44 + actionsHeight;
   return (
     <>
-      <svg viewBox={`0 0 ${width} ${base + 20}`} aria-hidden="true" className="h-auto w-full">
+      {/* En móvil el gráfico conserva un ancho mínimo y se desplaza: el texto sigue legible.
+          Se puede enfocar para desplazarlo con el teclado (WCAG 2.1.1). */}
+      <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-label="Gráfico de tareas pendientes y acciones por semana">
+      <svg viewBox={`0 0 ${width} ${base + 20}`} aria-hidden="true" className="h-auto w-full min-w-[560px]">
         <line x1={left} x2={width} y1={top} y2={top} stroke="var(--line)" strokeDasharray="3 4" />
         <text x={left - 6} y={top + 4} textAnchor="end" fontSize="11" fill="var(--muted)">
           {maxOpen}
@@ -199,10 +206,12 @@ function EvolutionChart({ weeks }: { weeks: WeekStats[] }) {
           );
         })}
         <line x1={left} x2={width} y1={base} y2={base} stroke="var(--line)" />
+        <line x1={left} x2={width} y1={base - actionsHeight} y2={base - actionsHeight} stroke="var(--line)" strokeDasharray="3 4" />
         <text x={left - 6} y={base - actionsHeight + 4} textAnchor="end" fontSize="11" fill="var(--muted)">
           {maxActions}
         </text>
       </svg>
+      </div>
       <table className="sr-only">
         <caption>Tareas pendientes y acciones por semana</caption>
         <thead>
@@ -381,7 +390,7 @@ export function StatsScreen() {
             <p className="mb-4 text-sm text-muted">
               Del {formatShortDate(data.start)} al {formatShortDate(data.end)}
             </p>
-            <section aria-label="Resumen del periodo" className="mb-5 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+            <section aria-label="Resumen del periodo" className="mb-5 grid grid-cols-2 gap-3 sm:gap-[18px] @2xl:grid-cols-4">
               <Card label="Creadas" value={data.created} hint="En el periodo" />
               <Card label="Completadas" value={data.completed} hint="En el periodo" />
               <Card
@@ -398,7 +407,7 @@ export function StatsScreen() {
             {data.late > 0 && data.completion_rate !== null && data.completion_rate < 0.5 && (
               <Alert>Más de la mitad de las tareas con fecha del periodo se completaron tarde o siguen sin hacer.</Alert>
             )}
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
               <Panel
                 title="Evolución semanal"
                 description="Tareas creadas y completadas cada semana."
@@ -413,7 +422,8 @@ export function StatsScreen() {
               >
                 <WeeklyChart weeks={data.weeks} />
               </Panel>
-              <div className="flex flex-col gap-5">
+              {/* Debajo del gráfico (tableta), lado a lado: tienen poco contenido. */}
+              <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5 @2xl:grid-cols-2 @4xl:grid-cols-[minmax(0,1fr)]">
                 <Panel title="Estado actual">
                   <StatusBar stats={data} />
                 </Panel>
@@ -422,7 +432,7 @@ export function StatsScreen() {
                 </Panel>
               </div>
             </div>
-            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
               <Panel
                 title="Pendientes y actividad"
                 description="Tareas sin terminar al acabar cada semana y cambios hechos en tus listas."

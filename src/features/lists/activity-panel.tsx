@@ -27,7 +27,7 @@ export function describeActivity(entry: Activity, listId: number, currentUserId:
   const target = <Who name={entry.target_username} me={entry.target_user_id === currentUserId} />;
   const task =
     entry.task_id !== null ? (
-      <Link href={`/lists/${listId}/tasks/${entry.task_id}`} className="text-accent-text hover:underline">
+      <Link href={`/lists/${listId}/tasks/${entry.task_id}`} className="text-accent-text underline underline-offset-2 hover:decoration-2">
         «{entry.task_title}»
       </Link>
     ) : (

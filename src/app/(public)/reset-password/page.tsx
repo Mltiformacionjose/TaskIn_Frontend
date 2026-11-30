@@ -14,7 +14,7 @@ export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-pa
       title="Elige una nueva contraseña"
       description="El enlace sirve una sola vez y caduca a los 30 minutos."
       footer={
-        <Link href="/login" className="text-accent-text hover:underline">
+        <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
           ← Volver al inicio de sesión
         </Link>
       }

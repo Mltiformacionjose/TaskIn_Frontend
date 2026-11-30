@@ -1,47 +1,85 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { getReceivedInvitations } from "@/services/invitations";
 import { getNotifications } from "@/services/notifications";
 
-type InboxCounts = {
-  /** Invitaciones pendientes recibidas. */
-  invitations: number;
-  /** Avisos sin leer. */
-  unread: number;
-  refresh: () => void;
+type Counter = "invitations" | "unread";
+type Counts = Record<Counter, number>;
+
+type InboxCounts = Counts & {
+  /** Vuelve a pedir uno de los contadores, o los dos. */
+  refresh: (which?: Counter) => void;
+  /** Una pantalla que ya tiene los datos (Avisos, Invitaciones) da el número sin otra petición. */
+  report: (counts: Partial<Counts>) => void;
 };
 
-const InboxContext = createContext<InboxCounts>({ invitations: 0, unread: 0, refresh: () => {} });
+const InboxContext = createContext<InboxCounts>({ invitations: 0, unread: 0, refresh: () => {}, report: () => {} });
 
 /** Contadores de la barra lateral («Invitaciones» y «Notificaciones»). */
 export function useInboxCounts(): InboxCounts {
   return useContext(InboxContext);
 }
 
+/** Un contador se vuelve a pedir al cambiar de pantalla si tiene más de esto (paso 3, 2026-11-27). */
+const FRESH_MS = 30_000;
+
+/** La pantalla que ya pide esos datos y los da con `report`. */
+const OWNER_PATH: Record<Counter, string> = { invitations: "/invitations", unread: "/notifications" };
+
+const FETCH: Record<Counter, () => Promise<number>> = {
+  invitations: () => getReceivedInvitations().then((list) => list.length),
+  unread: () => getNotifications().then((list) => list.filter((n) => !n.read_at).length),
+};
+
 /**
- * Pide los contadores al entrar y en cada cambio de pantalla. Si la petición
- * falla, los contadores se quedan como estaban: son una ayuda, no un dato
- * crítico.
+ * Antes se pedían las dos listas completas en cada cambio de pantalla (dos peticiones por clic).
+ * Ahora cada contador se pide al entrar, al cambiar de pantalla solo si tiene más de 30 s, al
+ * volver a la pestaña y tras una acción (`refresh`). En Avisos e Invitaciones lo da la propia
+ * pantalla (`report`). Si una petición falla, el contador se queda como estaba: es una ayuda.
  */
 export function InboxCountsProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [counts, setCounts] = useState({ invitations: 0, unread: 0 });
-  const [version, setVersion] = useState(0);
+  const [counts, setCounts] = useState<Counts>({ invitations: 0, unread: 0 });
+  const fetchedAt = useRef<Record<Counter, number>>({ invitations: 0, unread: 0 });
 
+  const load = useCallback((which: Counter[]) => {
+    for (const counter of which) {
+      fetchedAt.current[counter] = Date.now();
+      FETCH[counter]()
+        .then((n) => setCounts((c) => ({ ...c, [counter]: n })))
+        .catch(() => {
+          fetchedAt.current[counter] = 0;
+        });
+    }
+  }, []);
+
+  const refresh = useCallback((which?: Counter) => load(which ? [which] : ["invitations", "unread"]), [load]);
+
+  const report = useCallback((partial: Partial<Counts>) => {
+    for (const counter of Object.keys(partial) as Counter[]) fetchedAt.current[counter] = Date.now();
+    setCounts((c) => ({ ...c, ...partial }));
+  }, []);
+
+  // Al cambiar de pantalla: solo lo que esté viejo y no lo dé la propia pantalla.
   useEffect(() => {
-    let active = true;
-    Promise.all([getReceivedInvitations(), getNotifications()])
-      .then(([invitations, notifications]) => {
-        if (active) setCounts({ invitations: invitations.length, unread: notifications.filter((n) => !n.read_at).length });
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [pathname, version]);
+    const now = Date.now();
+    load(
+      (["invitations", "unread"] as Counter[]).filter(
+        (c) => pathname !== OWNER_PATH[c] && now - fetchedAt.current[c] > FRESH_MS,
+      ),
+    );
+  }, [pathname, load]);
 
-  const refresh = useCallback(() => setVersion((v) => v + 1), []);
-  return <InboxContext.Provider value={{ ...counts, refresh }}>{children}</InboxContext.Provider>;
+  // Al volver a la pestaña puede haber avisos nuevos.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") load(["invitations", "unread"]);
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [load]);
+
+  return <InboxContext.Provider value={{ ...counts, refresh, report }}>{children}</InboxContext.Provider>;
 }

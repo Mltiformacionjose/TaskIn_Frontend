@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -50,14 +50,14 @@ function InvitationCard({ invitation, onDone }: { invitation: Invitation; onDone
         <Button
           variant="ghost"
           disabled={pending !== null}
-          aria-label={`Rechazar la invitación a ${invitation.list_name}`}
+          aria-label={`Rechazar invitación a ${invitation.list_name}`}
           onClick={() => respond("reject")}
         >
           {pending === "reject" ? "Rechazando…" : "Rechazar"}
         </Button>
         <Button
           disabled={pending !== null}
-          aria-label={`Aceptar la invitación a ${invitation.list_name}`}
+          aria-label={`Aceptar invitación a ${invitation.list_name}`}
           onClick={() => respond("accept")}
         >
           {pending === "accept" ? "Aceptando…" : "Aceptar invitación"}
@@ -73,16 +73,27 @@ function InvitationCard({ invitation, onDone }: { invitation: Invitation; onDone
  */
 export function InvitationsScreen() {
   const router = useRouter();
-  const { refresh: refreshCounts } = useInboxCounts();
+  const { report: reportCounts, refresh: refreshCounts } = useInboxCounts();
   const [message, setMessage] = useState<{ tone: "danger" | "success"; text: string } | null>(null);
   const { load, reload } = useLoad(getReceivedInvitations);
 
+  // El contador de la barra lateral sale de estos mismos datos: sin otra petición.
+  useEffect(() => {
+    if (load.status === "ready") reportCounts({ invitations: load.data.length });
+  }, [load, reportCounts]);
+
   const done = (error?: string, acceptedListId?: number) => {
-    reload();
-    refreshCounts();
-    if (error) setMessage({ tone: "danger", text: error });
-    else if (acceptedListId) router.push(`/lists/${acceptedListId}`);
-    else setMessage({ tone: "success", text: "Invitación rechazada." });
+    if (error) {
+      reload();
+      setMessage({ tone: "danger", text: error });
+    } else if (acceptedListId) {
+      // Esta pantalla se cierra al ir a la lista: el contador se pide aparte.
+      refreshCounts("invitations");
+      router.push(`/lists/${acceptedListId}`);
+    } else {
+      reload();
+      setMessage({ tone: "success", text: "Invitación rechazada." });
+    }
   };
 
   return (

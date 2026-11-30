@@ -77,7 +77,7 @@ export function ListsScreen() {
       {created && (
         <Alert tone="success">
           Lista «{created.name}» creada.{" "}
-          <Link href={`/lists/${created.id}`} className="font-semibold text-accent-text hover:underline">
+          <Link href={`/lists/${created.id}`} className="font-semibold text-accent-text underline underline-offset-2 hover:decoration-2">
             Abrir la lista
           </Link>
           <Button variant="ghost" className="ml-3 px-2.5 py-1.5" onClick={() => setCreated(null)}>

@@ -15,7 +15,7 @@ export default function RegisterPage() {
       footer={
         <>
           ¿Ya tienes cuenta?{" "}
-          <Link href="/login" className="text-accent-text hover:underline">
+          <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
             Iniciar sesión
           </Link>
         </>

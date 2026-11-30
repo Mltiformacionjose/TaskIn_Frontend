@@ -138,7 +138,7 @@ export function ParticipantsScreen({ listId }: { listId: number }) {
           <>
             {header}
             {actionError && <Alert>{actionError}</Alert>}
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
               <div className="flex flex-col gap-5">
                 <Panel
                   title="Invitar a una persona"
@@ -225,7 +225,7 @@ export function ParticipantsScreen({ listId }: { listId: number }) {
                 </Panel>
               </div>
 
-              <div className="flex flex-col gap-5">
+              <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @2xl:grid-cols-2 @4xl:grid-cols-[minmax(0,1fr)]">
                 <Panel title="Permisos del propietario">
                   <ul className="flex flex-col gap-2 text-sm">
                     <li>✓ Invitar a nuevos participantes</li>

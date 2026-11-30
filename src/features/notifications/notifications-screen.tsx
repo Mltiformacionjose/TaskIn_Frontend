@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -82,7 +82,7 @@ function NotificationItem({ notification, onToggle }: { notification: Notificati
       </div>
       <div className="flex flex-wrap gap-2">
         {info.href && (
-          <Link href={info.href} className="rounded-[9px] px-3 py-2 text-xs font-bold text-accent-text hover:underline">
+          <Link href={info.href} className="rounded-[9px] px-3 py-2 text-xs font-bold text-accent-text underline underline-offset-2 hover:decoration-2">
             {info.cta}
           </Link>
         )}
@@ -103,11 +103,16 @@ export function NotificationsScreen() {
   const [filter, setFilter] = useState<Filter>("all");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const { refresh: refreshCounts } = useInboxCounts();
+  const { report: reportCounts } = useInboxCounts();
   const { load, reload } = useLoad(getNotifications);
 
   const notifications = load.status === "ready" ? load.data : [];
   const unread = notifications.filter((n) => !n.read_at);
+
+  // El contador de la barra lateral sale de estos mismos datos: sin otra petición.
+  useEffect(() => {
+    if (load.status === "ready") reportCounts({ unread: load.data.filter((n) => !n.read_at).length });
+  }, [load, reportCounts]);
 
   const run = async (action: () => Promise<unknown>) => {
     setError(null);
@@ -119,7 +124,6 @@ export function NotificationsScreen() {
     } finally {
       setPending(false);
       reload();
-      refreshCounts();
     }
   };
 
@@ -171,7 +175,7 @@ export function NotificationsScreen() {
               )}
               <p className="mt-4 text-xs leading-normal text-muted">
                 Las notificaciones se generan según tus preferencias generales. Al desactivarlas en{" "}
-                <Link href="/settings" className="text-accent-text hover:underline">
+                <Link href="/settings" className="text-accent-text underline underline-offset-2 hover:decoration-2">
                   Ajustes
                 </Link>
                 , no se generan avisos nuevos. La recuperación de contraseña seguirá funcionando.

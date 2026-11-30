@@ -6,6 +6,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { LoadState } from "@/components/ui/load-state";
 import { Panel } from "@/components/ui/panel";
+import { InstallSetting } from "@/features/install/install-app";
 import { Segmented } from "@/components/ui/segmented";
 import { useSession } from "@/features/auth/session-provider";
 import { useLoad } from "@/hooks/use-load";
@@ -179,6 +180,9 @@ export function SettingsScreen() {
         </Panel>
         <Panel title="Apariencia" description="Elige cómo se ve TaskIn.">
           <AppearanceSetting />
+        </Panel>
+        <Panel title="Aplicación" description="Abre TaskIn desde un acceso directo, como cualquier otro programa.">
+          <InstallSetting />
         </Panel>
         <Panel title="Cuenta" description="Tu nombre de usuario y el correo con el que entras.">
           <ProfileForm />

@@ -11,15 +11,20 @@ export default function PrivateLayout({ children }: LayoutProps<"/">) {
     <SessionProvider>
       <InboxCountsProvider>
         <ToastProvider>
-          <div className="flex min-h-screen flex-col bg-canvas md:flex-row">
+          <div className="flex min-h-screen flex-col bg-canvas lg:flex-row">
             <Sidebar />
-            <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:pt-10 md:pb-[26px]">
-              <VerifyEmailBanner />
-              {children}
-              <p className="mt-7 text-xs text-muted">
-                TaskIn · El uso de la aplicación está sujeto a sus términos de uso. · Pulsa{" "}
-                <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los atajos de teclado.
-              </p>
+            <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:pt-10 lg:pb-[26px]">
+              {/* En pantallas muy anchas, el contenido no pasa de 1440 px: filas y textos legibles.
+                  @container: las pantallas reparten columnas según el ancho real del contenido, no el de la
+                  ventana. Con la barra lateral, a 1024 px quedan ~700 px, lo mismo que en una tableta vertical. */}
+              <div className="@container mx-auto w-full max-w-[1440px]">
+                <VerifyEmailBanner />
+                {children}
+                <p className="mt-7 text-xs text-muted">
+                  TaskIn · El uso de la aplicación está sujeto a sus términos de uso. · Pulsa{" "}
+                  <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los atajos de teclado.
+                </p>
+              </div>
             </main>
           </div>
           <KeyboardShortcuts />

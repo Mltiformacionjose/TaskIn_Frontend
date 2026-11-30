@@ -129,7 +129,7 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
         defaultValue={state.values.description ?? ""}
         error={state.errors.description}
       />
-      <div className="grid gap-[18px] md:grid-cols-2">
+      <div className="grid gap-[18px] @2xl:grid-cols-2">
         <TextField
           label={dateRequired ? "Fecha de vencimiento *" : "Fecha de vencimiento"}
           optional={!dateRequired}

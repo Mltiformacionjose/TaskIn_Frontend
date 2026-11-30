@@ -17,7 +17,7 @@ export default function PublicError({ error, retry }: { error: unknown; retry: (
       title="Algo ha fallado"
       description="No se pudo mostrar esta pantalla."
       footer={
-        <Link href="/login" className="text-accent-text hover:underline">
+        <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
           Ir a iniciar sesión
         </Link>
       }

@@ -15,7 +15,7 @@ export function Panel({ title, description, actions, className, children, ...pro
   return (
     <section className={cn("rounded-panel border border-line bg-panel p-[22px]", className)} {...props}>
       {hasHeader && (
-        <header className="mb-4 flex items-center justify-between gap-3.5">
+        <header className="mb-4 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {title && <h2 className="text-base font-bold">{title}</h2>}
             {description && <p className="mt-1.5 text-xs leading-normal text-muted">{description}</p>}

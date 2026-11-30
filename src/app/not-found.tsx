@@ -13,7 +13,7 @@ export default function NotFound() {
         title="Página no encontrada"
         description="La dirección no existe o ha cambiado."
         footer={
-          <Link href="/" className="text-accent-text hover:underline">
+          <Link href="/" className="text-accent-text underline underline-offset-2 hover:decoration-2">
             Volver al inicio
           </Link>
         }

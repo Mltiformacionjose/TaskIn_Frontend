@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useSession } from "@/features/auth/session-provider";
 import { useInboxCounts } from "@/features/inbox/inbox-counts";
+import { InstallSidebarButton } from "@/features/install/install-app";
 import { cn } from "@/lib/cn";
 
 type NavItem = { href: string; label: string; glyph: string; counter?: "invitations" | "unread" };
@@ -34,7 +36,7 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-1.5 rounded-[9px] px-2 py-2 text-sm whitespace-nowrap md:my-[3px] md:gap-[13px] md:px-[13px] md:py-[13px]",
+        "flex items-center gap-1.5 rounded-[9px] px-2 py-2 text-sm whitespace-nowrap lg:my-[3px] lg:gap-[13px] lg:px-[13px] lg:py-[13px]",
         active ? "bg-accent-tint text-fg" : "text-muted hover:bg-accent-tint hover:text-fg",
       )}
     >
@@ -63,24 +65,44 @@ function initials(name: string) {
 export function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useSession();
+  // Barra superior (móvil y tableta): si queda algo a la derecha, el borde se difumina para que
+  // se note que se puede desplazar. En escritorio es la barra lateral y no hace falta.
+  const bar = useRef<HTMLElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    el.addEventListener("scroll", check, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", check);
+    };
+  }, []);
 
   return (
-    <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-line bg-sidebar px-3 py-2.5 md:min-h-screen md:w-[248px] md:flex-col md:items-stretch md:gap-0 md:overflow-visible md:border-b-0 md:px-4 md:pt-[27px] md:pb-[18px]">
-      <p className="mr-2 text-[15px] font-extrabold tracking-[0.04em] md:mx-3 md:text-[22px]">TASKIN</p>
-      <p className="mx-3 mt-1.5 mb-8 hidden text-xs tracking-[0.08em] text-muted md:block">ORGANIZACIÓN PERSONAL</p>
-      <p className="mx-3 mb-3.5 hidden text-xs font-bold tracking-[0.08em] text-muted md:block">MENÚ PRINCIPAL</p>
+    <aside
+      ref={bar}
+      data-more={more || undefined}
+      className="relative flex data-more:[mask-image:linear-gradient(to_right,#000_calc(100%-48px),transparent)] lg:data-more:[mask-image:none] shrink-0 items-center gap-1 overflow-x-auto border-b border-line bg-sidebar px-3 py-2.5 lg:min-h-screen lg:w-[248px] lg:flex-col lg:items-stretch lg:gap-0 lg:overflow-visible lg:border-b-0 lg:px-4 lg:pt-[27px] lg:pb-[18px]">
+      <p className="mr-2 text-[15px] font-extrabold tracking-[0.04em] lg:mx-3 lg:text-[22px]">TASKIN</p>
+      <p className="mx-3 mt-1.5 mb-8 hidden text-xs tracking-[0.08em] text-muted lg:block">ORGANIZACIÓN PERSONAL</p>
+      <p className="mx-3 mb-3.5 hidden text-xs font-bold tracking-[0.08em] text-muted lg:block">MENÚ PRINCIPAL</p>
 
-      <nav aria-label="Principal" className="flex items-center gap-0.5 md:flex-col md:items-stretch md:gap-0">
+      <nav aria-label="Principal" className="flex items-center gap-0.5 lg:flex-col lg:items-stretch lg:gap-0">
         {MAIN_NAV.map((item) => (
           <NavLink key={item.href} item={item} pathname={pathname} />
         ))}
       </nav>
 
-      <div className="flex items-center md:mt-auto md:block md:border-t md:border-line md:pt-[18px]">
+      <div className="flex items-center lg:mt-auto lg:block lg:border-t lg:border-line lg:pt-[18px]">
         <nav aria-label="Cuenta">
           <NavLink item={SETTINGS} pathname={pathname} />
         </nav>
-        <div className="hidden items-center gap-2.5 px-2.5 pt-3 md:flex">
+        <div className="hidden items-center gap-2.5 px-2.5 pt-3 lg:flex">
           <span
             aria-hidden="true"
             className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-chip text-xs font-bold"
@@ -92,10 +114,11 @@ export function Sidebar() {
             <small className="block truncate text-xs text-muted">{user.email}</small>
           </div>
         </div>
+        <InstallSidebarButton />
         <button
           type="button"
           onClick={logout}
-          className="ml-1 cursor-pointer rounded-[9px] px-2 py-2 text-sm whitespace-nowrap text-muted hover:text-fg md:mt-2 md:ml-0 md:px-[13px]"
+          className="ml-1 cursor-pointer rounded-[9px] px-2 py-2 text-sm whitespace-nowrap text-muted hover:text-fg lg:mt-2 lg:ml-0 lg:px-[13px]"
         >
           Cerrar sesión
         </button>
