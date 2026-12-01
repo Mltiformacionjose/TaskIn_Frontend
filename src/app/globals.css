@@ -140,3 +140,21 @@ body {
 [data-theme="dark"] .only-light {
   display: none;
 }
+
+/* Detalle al completar una tarea (Celebration, 2026-12-01). */
+@keyframes taskin-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  35% { transform: scale(1.06); opacity: 1; }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes taskin-spark {
+  0% { transform: rotate(var(--spark-angle)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--spark-angle)) translateY(-26px) scale(0.2); opacity: 0; }
+}
+.taskin-pop { animation: taskin-pop 1.4s ease-out both; }
+.taskin-spark { animation: taskin-spark 0.7s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .taskin-pop { animation: none; }
+  .taskin-spark { display: none; }
+}

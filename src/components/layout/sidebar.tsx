@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "@/features/auth/session-provider";
 import { useInboxCounts } from "@/features/inbox/inbox-counts";
+import { openCommandPalette } from "@/features/command-palette/command-palette";
 import { InstallSidebarButton } from "@/features/install/install-app";
 import { cn } from "@/lib/cn";
 
@@ -14,6 +15,7 @@ type NavItem = { href: string; label: string; glyph: string; counter?: "invitati
 // «Invitaciones» cuenta las pendientes recibidas; «Notificaciones», los avisos sin leer.
 const MAIN_NAV: NavItem[] = [
   { href: "/", label: "Inicio", glyph: "⌂" },
+  { href: "/today", label: "Hoy", glyph: "◷" },
   { href: "/lists", label: "Mis listas", glyph: "▤" },
   { href: "/stats", label: "Estadísticas", glyph: "▥" },
   { href: "/invitations", label: "Invitaciones", glyph: "✉", counter: "invitations" },
@@ -91,6 +93,20 @@ export function Sidebar() {
       <p className="mr-2 text-[15px] font-extrabold tracking-[0.04em] lg:mx-3 lg:text-[22px]">TASKIN</p>
       <p className="mx-3 mt-1.5 mb-8 hidden text-xs tracking-[0.08em] text-muted lg:block">ORGANIZACIÓN PERSONAL</p>
       <p className="mx-3 mb-3.5 hidden text-xs font-bold tracking-[0.08em] text-muted lg:block">MENÚ PRINCIPAL</p>
+
+      {/* Paleta de comandos (2026-12-01): también con Ctrl+K desde cualquier pantalla. */}
+      <button
+        type="button"
+        onClick={openCommandPalette}
+        aria-keyshortcuts="Control+K Meta+K"
+        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] border border-line px-2 py-2 text-sm whitespace-nowrap text-muted hover:text-fg lg:mx-0 lg:mb-3 lg:gap-[13px] lg:px-[13px] lg:py-2.5"
+      >
+        <span aria-hidden="true" className="w-[18px] text-center">
+          ⌕
+        </span>
+        Buscar o crear
+        <kbd className="ml-auto hidden rounded border border-line px-1.5 text-xs lg:inline">Ctrl K</kbd>
+      </button>
 
       <nav aria-label="Principal" className="flex items-center gap-0.5 lg:flex-col lg:items-stretch lg:gap-0">
         {MAIN_NAV.map((item) => (

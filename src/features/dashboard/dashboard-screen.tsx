@@ -15,6 +15,7 @@ import { LIST_TYPE_LABEL, plural } from "@/features/lists/list-summary";
 import { TASK_STATUS } from "@/features/tasks/status";
 import { TaskViews, VIEW_OPTIONS, type TaskView } from "@/features/tasks/task-views";
 import { useLoad } from "@/hooks/use-load";
+import { WelcomeChecklist } from "./welcome-checklist";
 import { formatShortDate } from "@/lib/dates";
 import { getSettings } from "@/services/auth";
 import { getDashboard } from "@/services/dashboard";
@@ -166,6 +167,7 @@ export function DashboardScreen() {
         }
       />
       <div className="flex flex-col gap-5">
+        {load.status === "ready" && <WelcomeChecklist lists={load.data.lists} />}
         <LoadState load={load} loading="Cargando resumen…" onRetry={reload}>
           {({ dashboard }) => (
             <>

@@ -304,3 +304,9 @@ export type ApiErrorBody = {
     fields?: string[];
   };
 };
+
+/** GET /search (paleta Ctrl+K, 2026-12-01): hasta 8 listas y 8 tareas de mis listas. */
+export type SearchResult = {
+  lists: { id: Id; name: string; list_type: ListType; is_default: boolean }[];
+  tasks: { id: Id; list_id: Id; list_name: string; title: string; due_date: string | null; status: TaskStatus }[];
+};

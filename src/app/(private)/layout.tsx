@@ -1,8 +1,10 @@
 import { LegalLinks } from "@/components/layout/site-footer";
 import { Sidebar } from "@/components/layout/sidebar";
+import { Celebration } from "@/components/ui/celebration";
 import { ToastProvider } from "@/components/ui/toast";
 import { SessionProvider } from "@/features/auth/session-provider";
 import { VerifyEmailBanner } from "@/features/auth/verify-email-banner";
+import { CommandPalette } from "@/features/command-palette/command-palette";
 import { InboxCountsProvider } from "@/features/inbox/inbox-counts";
 import { KeyboardShortcuts } from "@/features/shortcuts/keyboard-shortcuts";
 
@@ -32,6 +34,8 @@ export default function PrivateLayout({ children }: LayoutProps<"/">) {
             </main>
           </div>
           <KeyboardShortcuts />
+          <CommandPalette />
+          <Celebration />
         </ToastProvider>
       </InboxCountsProvider>
     </SessionProvider>

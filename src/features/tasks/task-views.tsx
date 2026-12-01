@@ -7,6 +7,7 @@ import { Pill } from "@/components/ui/pill";
 import { cn } from "@/lib/cn";
 import { formatShortDate, isOverdue, todayIso } from "@/lib/dates";
 import { errorMessage } from "@/services/errors";
+import { celebrate } from "@/lib/celebrate";
 import { updateTask } from "@/services/tasks";
 import type { ListMember, Task, TaskStatus } from "@/types/api";
 import { STATUS_ORDER, TASK_STATUS } from "./status";
@@ -44,6 +45,7 @@ async function changeStatus(task: Task, status: TaskStatus, onChanged: (error?: 
   if (status === task.status) return;
   try {
     await updateTask(task.id, { status });
+    if (status === "done" && task.status !== "done") celebrate();
     onChanged();
   } catch (error) {
     onChanged(errorMessage(error));

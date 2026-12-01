@@ -73,7 +73,7 @@ for (const theme of THEMES) {
       const trashed = await mk("Borrador", null);
       await api(page).delete(`/tasks/${trashed.id}`);
 
-      for (const path of ["/", "/lists", `/lists/${list.id}`, `/lists/${list.id}/tasks/new`, `/lists/${list.id}/tasks/${t1.id}`, `/lists/${list.id}/participants`, "/invitations", "/notifications", "/settings", "/stats", "/trash"]) {
+      for (const path of ["/", "/today", "/lists", `/lists/${list.id}`, `/lists/${list.id}/tasks/new`, `/lists/${list.id}/tasks/${t1.id}`, `/lists/${list.id}/participants`, "/invitations", "/notifications", "/settings", "/stats", "/trash"]) {
         await page.goto(path);
         await run(path.replace(String(list.id), ":id").replace(String(t1.id), ":task"));
       }
@@ -94,6 +94,12 @@ for (const theme of THEMES) {
       await page.waitForLoadState("networkidle");
       await page.keyboard.press("?");
       await run("diálogo Atajos");
+      // Paleta Ctrl+K con resultados (crear, listas, tareas y pantallas).
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("Control+k");
+      await page.getByRole("combobox", { name: "Busca o escribe una tarea nueva" }).fill("re");
+      await page.getByRole("dialog", { name: "Buscar o crear" }).getByRole("option").nth(1).waitFor();
+      await run("paleta Ctrl+K");
 
       await guestPage.close();
       const report = findings.map((f) => `${f.page}: ${f.id} (${f.impact}) — ${f.help}\n    ${f.nodes.join("\n    ")}`);

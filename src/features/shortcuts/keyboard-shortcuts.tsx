@@ -10,6 +10,7 @@ import { getLists } from "@/services/lists";
 /** «g» seguida de una tecla: ir a una pantalla. */
 const GO_TO: Record<string, { href: string; label: string }> = {
   i: { href: "/", label: "Inicio" },
+  h: { href: "/today", label: "Hoy" },
   l: { href: "/lists", label: "Mis listas" },
   e: { href: "/stats", label: "Estadísticas" },
   v: { href: "/invitations", label: "Invitaciones" },
@@ -106,6 +107,7 @@ export function KeyboardShortcuts() {
         Atajos de teclado
       </h2>
       <dl className="mb-6 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2.5 text-sm">
+        <Shortcut keys={["Ctrl", "K"]}>Buscar, ir a una pantalla o crear una tarea escribiendo</Shortcut>
         <Shortcut keys={["n"]}>Nueva tarea (en la lista abierta o en «Mis tareas»)</Shortcut>
         <Shortcut keys={["/"]}>Ir al buscador de la pantalla, si lo hay</Shortcut>
         {Object.entries(GO_TO).map(([key, { label }]) => (
