@@ -105,9 +105,12 @@ export default function WelcomePage() {
             <Link href="/login" className={buttonClasses("ghost")}>
               Iniciar sesión
             </Link>
-            <Link href="/register" className={buttonClasses("primary")}>
-              Crear una cuenta
-            </Link>
+            {/* En móviles estrechos no cabe junto a «Iniciar sesión»; el mismo botón está en la portada, justo debajo. */}
+            <span className="max-[419px]:hidden">
+              <Link href="/register" className={buttonClasses("primary")}>
+                Crear una cuenta
+              </Link>
+            </span>
           </nav>
         </div>
       </header>
