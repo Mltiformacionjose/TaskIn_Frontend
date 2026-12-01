@@ -75,8 +75,9 @@ export default function TermsPage() {
         </p>
         <p>
           La aplicación y la base de datos funcionan en servidores de Vercel y Neon situados en Frankfurt (Alemania).
-          En esta versión, TaskIn no envía correos: los mensajes de confirmación o recuperación quedan en los registros
-          técnicos del servidor, que solo consulta el responsable del proyecto.
+          Los correos de TaskIn (confirmar tu dirección, recuperar la contraseña y, si los tienes activados en
+          Ajustes, los avisos de tareas asignadas o vencidas) se envían desde una cuenta de Gmail del proyecto, a
+          través de los servidores de Google. Solo se usa tu correo para enviártelos.
         </p>
       </section>
 
