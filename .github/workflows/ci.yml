@@ -59,7 +59,7 @@ jobs:
       - name: Descargar el backend
         uses: actions/checkout@v4
         with:
-          repository: Mltiformacionjose/Nexora_Backend
+          repository: Mltiformacionjose/TaskIn_Backend
           path: backend
       - uses: actions/setup-python@v5
         with:
