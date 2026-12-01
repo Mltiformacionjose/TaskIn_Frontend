@@ -14,7 +14,7 @@ export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 export const LIMITS = {
   usernameMax: 50, // users.username varchar(50)
   emailMax: 255, // users.email varchar(255)
-  passwordMin: 12, // propuesta de NEX-DOC-007 (RN-01, CA-01)
+  passwordMin: 8, // propuesta de NEX-DOC-007 (RN-01, CA-01)
   passwordMax: 128, // límite de la API (app/schemas/accounts.py)
   taskTitleMax: 150, // tasks.title varchar(150)
   taskDescriptionMax: 2000, // límite de la API (P-32); la columna es text
