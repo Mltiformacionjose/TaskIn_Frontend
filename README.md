@@ -85,6 +85,21 @@ e2e/                pruebas Playwright y sus utilidades (helpers.ts)
 
 Todas las llamadas pasan por `src/services/` (JSON, sesión por cookie `HttpOnly`, `credentials: "include"`). Hay una función por ruta del contrato (`TaskIn-Documentation/11-backend/API_CONTRACT.md`, 42 rutas); los tipos de `src/types/api.ts` copian sus respuestas. El backend solo acepta peticiones que cambian datos desde `FRONTEND_ORIGIN` (CORS y CSRF, AT-04): usa `localhost`, no `127.0.0.1`.
 
+## Despliegue en Vercel
+
+El frontend y el backend son **dos proyectos de Vercel**, uno por repositorio, los dos en Frankfurt (`fra1`, `vercel.json`), la misma región que Neon.
+
+El navegador solo habla con el dominio del frontend: Next.js reenvía `/api/v1/*` a la API (`API_PROXY_TARGET`, en `next.config.ts`). Así la cookie de sesión (`HttpOnly`, `SameSite=Lax`) es del mismo dominio; con la API en otro dominio `*.vercel.app`, el navegador no la enviaría.
+
+Vercel → Add New → Project → este repositorio (Framework: Next.js, carpeta raíz: la del repositorio). Variables de entorno:
+
+| Variable | Valor |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | `/api/v1` |
+| `API_PROXY_TARGET` | `https://<dominio-del-backend>` (sin barra final) |
+
+Para probar este modo en local: `$env:E2E_PROXY="1"; npx playwright test` (el CI lo hace así en cada cambio).
+
 ## Documentación
 
 Este repositorio no contiene documentación (petición de la profesora; ADR-0002 v0.2). Toda la documentación del proyecto, incluida la técnica del frontend, está en la carpeta independiente **TaskIn-Documentation**: `10-frontend/` (arquitectura, estructura, pruebas y demás) y el resto de carpetas (requisitos, flujos, dominio, diseño, decisiones).

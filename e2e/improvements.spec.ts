@@ -72,7 +72,10 @@ test("las páginas llevan cabeceras de seguridad", async ({ page }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
-  expect(headers["content-security-policy"]).toContain(new URL(process.env.E2E_API_URL!).origin);
+  // La página puede llamar a la API: en otro origen (local) o en el mismo, a través del proxy (Vercel).
+  const apiOrigin = new URL(process.env.E2E_API_URL!).origin;
+  const sameOrigin = apiOrigin === new URL(response!.url()).origin;
+  expect(headers["content-security-policy"]).toContain(sameOrigin ? "connect-src 'self'" : apiOrigin);
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 

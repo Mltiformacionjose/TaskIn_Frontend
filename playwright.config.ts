@@ -44,7 +44,11 @@ const E2E_DATABASE_URL = e2eDatabaseUrl();
 // las pruebas tiene que ser la de la base de pruebas, nunca la del `.env`.
 const E2E_DATABASE_URL_UNPOOLED = process.env.E2E_DATABASE_URL_UNPOOLED ?? E2E_DATABASE_URL;
 
-process.env.E2E_API_URL = API_URL;
+// E2E_PROXY=1: como en Vercel, el navegador llama a /api/v1 del propio frontend y Next lo reenvía
+// a la API (API_PROXY_TARGET, next.config.ts). Las ayudas de las pruebas también pasan por ahí.
+const PROXY = process.env.E2E_PROXY === "1";
+
+process.env.E2E_API_URL = PROXY ? `${WEB_URL}/api/v1` : API_URL;
 process.env.E2E_WEB_URL = WEB_URL;
 
 export default defineConfig({
@@ -79,7 +83,9 @@ export default defineConfig({
       url: WEB_URL + "/login",
       reuseExistingServer: false,
       timeout: 240_000,
-      env: { NEXT_PUBLIC_API_URL: API_URL },
+      env: PROXY
+        ? { NEXT_PUBLIC_API_URL: "/api/v1", API_PROXY_TARGET: `http://localhost:${API_PORT}` }
+        : { NEXT_PUBLIC_API_URL: API_URL },
     },
   ],
 });

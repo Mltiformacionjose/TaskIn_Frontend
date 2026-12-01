@@ -39,6 +39,14 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+/**
+ * Despliegue (Vercel, 2026-11-30): el navegador llama a /api/v1 en el mismo dominio y Next lo
+ * reenvía a la API (API_PROXY_TARGET, p. ej. https://taskin-api.vercel.app). La cookie de sesión
+ * es SameSite=Lax: con la API en otro dominio *.vercel.app el navegador no la enviaría. En local
+ * no se define y el frontend llama directamente a NEXT_PUBLIC_API_URL.
+ */
+const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
@@ -47,6 +55,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  async rewrites() {
+    return apiProxyTarget ? [{ source: "/api/v1/:path*", destination: `${apiProxyTarget}/api/v1/:path*` }] : [];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

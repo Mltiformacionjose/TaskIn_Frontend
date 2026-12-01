@@ -2,6 +2,8 @@
 # 1. checks: lint, tipos y compilación.
 # 2. e2e: las pruebas de Playwright contra el backend real, descargado de su
 #    repositorio (público) y con un PostgreSQL 18 temporal (base taskin_e2e).
+#    En modo proxy (E2E_PROXY=1): el navegador llama a /api/v1 del frontend y
+#    Next lo reenvía a la API, como en Vercel.
 name: CI
 
 on:
@@ -31,7 +33,8 @@ jobs:
 
   e2e:
     needs: checks
-    runs-on: ubuntu-latest
+    # ubuntu-latest es ya Ubuntu 26.04, donde esta versión de Playwright no instala Chromium.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:18
@@ -48,6 +51,7 @@ jobs:
           --health-retries 10
     env:
       CI: "true"
+      E2E_PROXY: "1"
       BACKEND_DIR: ${{ github.workspace }}/backend
       E2E_DATABASE_URL: postgresql+psycopg://taskin:taskin@localhost:5432/taskin_e2e
     steps:
