@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
   if (state.sent) {
     return (
       <Alert tone="success">
-        Si existe una cuenta con esa dirección, recibirás instrucciones para restablecer tu contraseña.
+        Si existe una cuenta con esa dirección, recibirás instrucciones para restablecer tu contraseña. Si no lo ves en unos minutos, mira en la carpeta de spam.
       </Alert>
     );
   }

@@ -21,7 +21,7 @@ export function VerifyEmailBanner() {
     setMessage(null);
     try {
       await resendVerification();
-      setMessage({ ok: true, text: `Te hemos enviado un enlace nuevo a ${user.email}.` });
+      setMessage({ ok: true, text: `Te hemos enviado un enlace nuevo a ${user.email}. Si no lo ves en unos minutos, mira en la carpeta de spam.` });
     } catch (error) {
       setMessage({ ok: false, text: errorMessage(error) });
     } finally {

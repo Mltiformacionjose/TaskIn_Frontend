@@ -49,7 +49,8 @@ export function RegisterForm() {
     return (
       <>
         <Alert tone="success">
-          Cuenta creada. Ya puedes iniciar sesión, <strong>{state.created}</strong>.
+          Cuenta creada. Ya puedes iniciar sesión, <strong>{state.created}</strong>. Te hemos enviado un enlace para
+          confirmar tu correo: si no lo ves en unos minutos, mira en la carpeta de spam.
         </Alert>
         <ButtonLink href="/login" className="w-full">
           Ir a iniciar sesión

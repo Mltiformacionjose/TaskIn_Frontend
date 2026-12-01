@@ -19,7 +19,7 @@ test("aviso de correo sin confirmar, reenvío y enlace no válido", async ({ pag
   const banner = page.getByRole("region", { name: "Correo sin confirmar" });
   await expect(banner).toContainText(me.email);
   await banner.getByRole("button", { name: "Reenviar enlace" }).click();
-  await expect(banner.getByRole("status")).toHaveText(`Te hemos enviado un enlace nuevo a ${me.email}.`);
+  await expect(banner.getByRole("status")).toHaveText(`Te hemos enviado un enlace nuevo a ${me.email}. Si no lo ves en unos minutos, mira en la carpeta de spam.`);
 
   await page.goto("/settings");
   await expect(page.getByText("Sin confirmar: revisa tu bandeja", { exact: false })).toBeVisible();

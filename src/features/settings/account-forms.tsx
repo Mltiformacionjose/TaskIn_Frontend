@@ -82,10 +82,10 @@ export function ProfileForm() {
           onChange={(e) => setEmail(e.target.value)}
           hint={
             emailChanges
-              ? "Te enviaremos un enlace para confirmar el correo nuevo."
+              ? "Te enviaremos un enlace para confirmar el correo nuevo. Si no lo ves, mira en la carpeta de spam."
               : user.email_verified
                 ? "✓ Correo confirmado."
-                : "Sin confirmar: revisa tu bandeja o pide otro enlace en el aviso de arriba."
+                : "Sin confirmar: revisa tu bandeja (también la carpeta de spam) o pide otro enlace en el aviso de arriba."
           }
           error={state.errors.email}
           required
