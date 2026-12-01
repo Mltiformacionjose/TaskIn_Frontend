@@ -7,7 +7,7 @@ type AuthCardProps = {
   /** Enlace inferior («¿Ya tienes cuenta?…»). */
   footer?: ReactNode;
   /** Texto legal o aclaración final. */
-  note: string;
+  note: ReactNode;
   children: ReactNode;
 };
 

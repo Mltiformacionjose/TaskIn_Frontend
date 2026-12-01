@@ -48,7 +48,7 @@ for (const theme of THEMES) {
       const overflow: string[] = [];
       const run = (label: string) => audit(page, label, theme, vp.name, findings, overflow);
 
-      for (const path of ["/", "/login", "/register", "/forgot-password", "/reset-password?token=x", "/verify-email?token=x", "/account-deleted", "/no-existe"]) {
+      for (const path of ["/", "/terminos", "/accesibilidad", "/login", "/register", "/forgot-password", "/reset-password?token=x", "/verify-email?token=x", "/account-deleted", "/no-existe"]) {
         await page.goto(path);
         await run(path.split("?")[0]);
       }

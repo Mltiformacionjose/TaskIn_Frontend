@@ -1,3 +1,4 @@
+import { LegalLinks } from "@/components/layout/site-footer";
 import { Sidebar } from "@/components/layout/sidebar";
 import { ToastProvider } from "@/components/ui/toast";
 import { SessionProvider } from "@/features/auth/session-provider";
@@ -20,10 +21,13 @@ export default function PrivateLayout({ children }: LayoutProps<"/">) {
               <div className="@container mx-auto w-full max-w-[1440px]">
                 <VerifyEmailBanner />
                 {children}
-                <p className="mt-7 text-xs text-muted">
-                  TaskIn · El uso de la aplicación está sujeto a sus términos de uso. · Pulsa{" "}
-                  <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los atajos de teclado.
-                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+                  <p>
+                    TaskIn · Pulsa <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los
+                    atajos de teclado.
+                  </p>
+                  <LegalLinks />
+                </div>
               </div>
             </main>
           </div>

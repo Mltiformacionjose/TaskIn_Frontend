@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signIn } from "./helpers";
+import { PASSWORD, registerPerson, signIn } from "./helpers";
 
 // Portada para visitantes (2026-12-01): `/` sin sesión explica TaskIn e invita a registrarse
 // (src/proxy.ts); con sesión, `/` sigue siendo el Inicio.
@@ -24,4 +24,14 @@ test("con sesión, / sigue siendo el Inicio", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Hola, ${me.username}`);
   await expect(page.getByText("Qué puedes hacer con TaskIn")).toHaveCount(0);
+});
+
+test("desde la portada, iniciar sesión lleva al Inicio (no a la portada guardada)", async ({ page }) => {
+  const person = await registerPerson(page.request);
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Iniciar sesión" }).click();
+  await page.getByLabel("Correo electrónico").fill(person.email);
+  await page.getByLabel("Contraseña").fill(PASSWORD);
+  await page.getByRole("button", { name: "Iniciar sesión" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Hola, ${person.username}`);
 });

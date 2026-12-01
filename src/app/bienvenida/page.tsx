@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonClasses } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -231,20 +232,7 @@ export default function WelcomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:px-6">
-          <p>© 2026 TaskIn</p>
-          <p>
-            <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
-              Iniciar sesión
-            </Link>
-            {" · "}
-            <Link href="/register" className="text-accent-text underline underline-offset-2 hover:decoration-2">
-              Crear una cuenta
-            </Link>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

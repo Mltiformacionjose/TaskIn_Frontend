@@ -20,7 +20,15 @@ export default function LoginPage() {
           </Link>
         </>
       }
-      note="Al continuar aceptas los términos de uso de TaskIn."
+      note={
+        <>
+          Al continuar aceptas los{" "}
+          <Link href="/terminos" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+            términos de uso
+          </Link>{" "}
+          de TaskIn.
+        </>
+      }
     >
       <LoginForm />
     </AuthCard>
