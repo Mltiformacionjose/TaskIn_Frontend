@@ -94,7 +94,7 @@ test("nueva contraseña: sin enlace, contraseñas distintas y enlace no válido"
   await page.goto("/reset-password?token=inventado");
   await page.getByLabel("Nueva contraseña").fill("corta");
   await page.getByRole("button", { name: "Cambiar contraseña" }).click();
-  await expect(page.getByText("La contraseña debe tener al menos 12 caracteres.")).toBeVisible();
+  await expect(page.getByText("La contraseña debe tener al menos 8 caracteres.")).toBeVisible();
 
   await page.getByLabel("Nueva contraseña").fill("una-contraseña-larga");
   await page.getByLabel("Repite la contraseña").fill("otra-contraseña-larga");
