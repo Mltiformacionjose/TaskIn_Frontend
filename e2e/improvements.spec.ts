@@ -63,7 +63,9 @@ test("una dirección inexistente muestra la página 404 de TaskIn", async ({ pag
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1, name: "Página no encontrada" })).toBeVisible();
   await page.getByRole("link", { name: "Volver al inicio" }).click();
-  await expect(page).toHaveURL(/\/login$/);
+  // Sin sesión, el inicio es la portada (2026-12-01).
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tus tareas y las de tu equipo, en un solo sitio");
 });
 
 test("las páginas llevan cabeceras de seguridad", async ({ page }) => {
