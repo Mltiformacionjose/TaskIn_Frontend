@@ -52,15 +52,15 @@ test("kanban: columnas por estado; mover con el selector y arrastrando", async (
   await page.getByRole("button", { name: "Kanban" }).click();
 
   const column = (name: string) => page.getByRole("region", { name: new RegExp(`^${name}: `) });
-  await expect(column("Por hacer").getByRole("article")).toHaveCount(2);
+  await expect(column("Por hacer").getByRole("listitem")).toHaveCount(2);
 
   await column("Por hacer").getByLabel("Estado de «Primera»").selectOption("in_progress");
-  await expect(column("En progreso").getByRole("article")).toHaveText(/Primera/);
+  await expect(column("En progreso").getByRole("listitem")).toHaveText(/Primera/);
 
-  await column("Por hacer").getByRole("article").filter({ hasText: "Segunda" }).dragTo(column("Hecha"));
-  await expect(column("Hecha").getByRole("article")).toHaveText(/Segunda/);
-  await expect(column("Hecha").getByRole("article")).toContainText("completada");
-  await expect(column("Por hacer").getByRole("article")).toHaveCount(0);
+  await column("Por hacer").getByRole("listitem").filter({ hasText: "Segunda" }).dragTo(column("Hecha"));
+  await expect(column("Hecha").getByRole("listitem")).toHaveText(/Segunda/);
+  await expect(column("Hecha").getByRole("listitem")).toContainText("completada");
+  await expect(column("Por hacer").getByRole("listitem")).toHaveCount(0);
 });
 
 test("filtro por responsable en una lista compartida", async ({ page, browser }) => {
@@ -107,5 +107,5 @@ test("dashboard: «Mis tareas» separa creadas y asignadas, con su lista", async
   await expect(rows.getByRole("link")).toHaveText(["Me la asigna Luis"]);
 
   await panel.getByRole("button", { name: "Kanban" }).click();
-  await expect(panel.getByRole("article")).toContainText(list.name);
+  await expect(panel.getByRole("listitem")).toContainText(list.name);
 });

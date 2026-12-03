@@ -6,6 +6,7 @@ import { useActionState, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { TextField } from "@/components/ui/field";
@@ -49,6 +50,7 @@ function InviteForm({ listId, onInvited }: { listId: number; onInvited: () => vo
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state} />
       {state.sent && <Alert tone="success">Invitación enviada a {state.sent}.</Alert>}
       <TextField
         key={state.sent ?? "form"}

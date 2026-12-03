@@ -115,7 +115,7 @@ export default function WelcomePage() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="contenido" tabIndex={-1} className="flex-1">
         <section
           aria-labelledby="hero-title"
           className="bg-[radial-gradient(circle_at_50%_0%,var(--glow)_0,var(--canvas)_60%)]"

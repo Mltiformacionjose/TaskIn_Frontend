@@ -14,7 +14,7 @@ export default function AccessibilityPage() {
   return (
     <InfoPage
       title="Accesibilidad"
-      updated="1 de diciembre de 2026"
+      updated="3 de diciembre de 2026"
       intro={
         <>
           <strong>Objetivo: WCAG 2.2, nivel AA.</strong> Esta página explica qué se ha comprobado y qué falta. No es una
@@ -36,6 +36,9 @@ export default function AccessibilityPage() {
         <h2>Qué puedes esperar</h2>
         <ul>
           <li>Todo se puede usar con el teclado, con el foco siempre visible. Pulsa <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los atajos.</li>
+          <li>Con lector de pantalla: «Saltar al contenido» al principio de cada página, el nombre de la lista o la tarea en el título, y avisos hablados al filtrar o cambiar el estado de una tarea. El foco no se pierde al completarla.</li>
+          <li>Si un formulario tiene errores, el foco va al primer campo que hay que corregir.</li>
+          <li>Los atajos de una sola tecla se pueden desactivar en Ajustes → Accesibilidad.</li>
           <li>Texto y controles con contraste suficiente (nivel AA) en modo claro y oscuro. El modo sigue al de tu dispositivo o lo eliges en Ajustes.</li>
           <li>Los enlaces dentro de un texto van subrayados: no se distinguen solo por el color.</li>
           <li>Los gráficos de estadísticas tienen también sus datos en tablas para lectores de pantalla.</li>

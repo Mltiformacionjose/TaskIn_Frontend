@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type DragEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/pill";
+import { announce, keepFocus } from "@/lib/announce";
 import { cn } from "@/lib/cn";
 import { formatShortDate, isOverdue, todayIso } from "@/lib/dates";
 import { errorMessage } from "@/services/errors";
@@ -45,6 +46,7 @@ async function changeStatus(task: Task, status: TaskStatus, onChanged: (error?: 
   if (status === task.status) return;
   try {
     await updateTask(task.id, { status });
+    announce(`«${task.title}»: ${TASK_STATUS[status].label}.`);
     if (status === "done" && task.status !== "done") celebrate();
     onChanged();
   } catch (error) {
@@ -72,11 +74,15 @@ export function StatusSelect({ task, onChanged }: { task: Task; onChanged: (erro
   const [pending, setPending] = useState(false);
   return (
     <select
+      id={`status-of-${task.id}`}
       aria-label={`Estado de «${task.title}»`}
       value={task.status}
-      disabled={pending}
+      // Sin `disabled`: un control desactivado pierde el foco del teclado.
+      aria-busy={pending}
       onChange={async (e) => {
+        if (pending) return;
         setPending(true);
+        keepFocus(`status-of-${task.id}`);
         await changeStatus(task, e.target.value as TaskStatus, onChanged);
         setPending(false);
       }}
@@ -162,7 +168,10 @@ export function TaskListView({ tasks, members, showList, onChanged }: ViewProps)
 /* ---------------- Calendario (WF-011) ---------------- */
 
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-const WEEKDAYS = ["LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"];
+const WEEKDAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"].map((full) => ({
+  full,
+  short: full.slice(0, 3).toUpperCase(),
+}));
 
 function iso(year: number, month: number, day: number) {
   return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -220,8 +229,9 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
           <thead>
             <tr>
               {WEEKDAYS.map((d) => (
-                <th key={d} scope="col" className="pb-2 font-normal text-muted">
-                  {d}
+                <th key={d.short} scope="col" className="pb-2 font-normal text-muted">
+                  <span aria-hidden="true">{d.short}</span>
+                  <span className="sr-only">{d.full}</span>
                 </th>
               ))}
             </tr>
@@ -263,6 +273,10 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
                                   )}
                                 >
                                   {task.title}
+                                  {/* Lo que se ve por el color o el tachado, también en texto (WCAG 1.4.1). */}
+                                  <span className="sr-only">
+                                    {task.status === "done" ? " (hecha)" : isOverdue(task.due_date, task.status, today) ? " (vencida)" : ""}
+                                  </span>
                                 </Link>
                               </li>
                             ))}
@@ -347,8 +361,9 @@ export function TaskKanbanView({ tasks, members, showList, onChanged }: ViewProp
                 <Pill tone={TASK_STATUS[status].tone}>{TASK_STATUS[status].label}</Pill>
                 <span className="text-muted">{column.length}</span>
               </h3>
+              <ul className="flex flex-col gap-2.5">
               {column.map((task) => (
-                <article
+                <li
                   key={task.id}
                   draggable
                   onDragStart={(e) => {
@@ -376,8 +391,9 @@ export function TaskKanbanView({ tasks, members, showList, onChanged }: ViewProp
                     {members ? <Assignees task={task} members={members} /> : <span />}
                     <StatusSelect task={task} onChanged={onChanged} />
                   </div>
-                </article>
+                </li>
               ))}
+              </ul>
             </section>
           );
         })}

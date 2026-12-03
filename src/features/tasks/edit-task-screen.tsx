@@ -8,6 +8,7 @@ import { LoadState } from "@/components/ui/load-state";
 import { Panel } from "@/components/ui/panel";
 import { useToast } from "@/components/ui/toast";
 import { useSession } from "@/features/auth/session-provider";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 import { useLoad } from "@/hooks/use-load";
 import { formatDate } from "@/lib/dates";
 import { ApiError } from "@/services/errors";
@@ -46,6 +47,8 @@ export function EditTaskScreen({ listId, taskId }: { listId: number; taskId: num
 
   const backToList = () => router.push(`/lists/${listId}`);
 
+
+  useDocumentTitle(load.status === "ready" ? load.data.task.title : null);
   return (
     <LoadState load={load} loading="Cargando tarea…" onRetry={reload}>
       {({ list, members, task, history }) => {

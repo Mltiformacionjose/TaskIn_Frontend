@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 import { readThemePreference, saveThemePreference, type ThemePreference } from "@/lib/theme";
 import { getSettings, updateSettings } from "@/services/auth";
 import { DeleteAccountForm, PasswordForm, ProfileForm } from "./account-forms";
+import { saveShortcutsEnabled, shortcutsEnabled } from "@/lib/shortcuts";
 import { errorMessage } from "@/services/errors";
 import type { Settings } from "@/types/api";
 
@@ -73,6 +74,38 @@ function NotificationsSwitch({ initial }: { initial: Settings }) {
         no se generarán avisos retroactivos.
       </p>
     </>
+  );
+}
+
+/** WCAG 2.1.4: los atajos de una sola tecla se pueden desactivar. */
+function ShortcutsSetting() {
+  const [enabled, setEnabled] = useState(shortcutsEnabled);
+  const toggle = () => {
+    saveShortcutsEnabled(!enabled);
+    setEnabled(!enabled);
+  };
+  return (
+    <div className="flex items-start justify-between gap-5">
+      <div>
+        <p id="shortcuts-label" className="text-sm font-semibold">
+          Atajos de una sola tecla
+        </p>
+        <p id="shortcuts-hint" className="mt-1 text-xs leading-normal text-muted">
+          Desactívalos si usas un lector de pantalla o control por voz y chocan con los suyos. Ctrl+K sigue funcionando.
+        </p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={enabled}
+        aria-labelledby="shortcuts-label"
+        aria-describedby="shortcuts-hint"
+        onClick={toggle}
+        className={cn("relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors", enabled ? "bg-accent" : "bg-chip")}
+      >
+        <span aria-hidden="true" className={cn("absolute top-1 h-5 w-5 rounded-full bg-fg transition-all", enabled ? "left-6" : "left-1")} />
+      </button>
+    </div>
   );
 }
 
@@ -180,6 +213,9 @@ export function SettingsScreen() {
         </Panel>
         <Panel title="Apariencia" description="Elige cómo se ve TaskIn.">
           <AppearanceSetting />
+        </Panel>
+        <Panel title="Accesibilidad" description="Ajustes para lectores de pantalla y control por voz.">
+          <ShortcutsSetting />
         </Panel>
         <Panel title="Aplicación" description="Abre TaskIn desde un acceso directo, como cualquier otro programa.">
           <InstallSetting />

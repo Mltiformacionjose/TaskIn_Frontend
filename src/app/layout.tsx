@@ -34,7 +34,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Paso 4: guarda el aviso de instalación del navegador, que llega antes que React. */}
         <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Lo primero con Tab: salta el menú (WCAG 2.4.1). */}
+        <a
+          href="#contenido"
+          className="sr-only rounded-lg bg-accent-strong px-4 py-3 text-sm font-bold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-3"
+        >
+          Saltar al contenido
+        </a>
+        {children}</body>
     </html>
   );
 }

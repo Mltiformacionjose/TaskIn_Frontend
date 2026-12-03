@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { LIMITS, validateNewPassword } from "@/lib/validation";
@@ -59,6 +60,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state} />
       {state.formError && (
         <Alert>
           {state.formError}

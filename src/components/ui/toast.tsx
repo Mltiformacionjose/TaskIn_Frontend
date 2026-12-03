@@ -76,6 +76,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <div
             key={toast.id}
+            onFocus={() => {
+              hovered.current = true;
+            }}
+            onBlur={() => {
+              hovered.current = false;
+            }}
             onMouseEnter={() => {
               hovered.current = true;
             }}

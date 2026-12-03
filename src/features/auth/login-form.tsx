@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { hasErrors, validateLogin, type FieldErrors } from "@/lib/validation";
@@ -42,6 +43,7 @@ export function LoginForm() {
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state.errors} />
       {state.formError && <Alert>{state.formError}</Alert>}
       <TextField
         label="Correo electrónico"

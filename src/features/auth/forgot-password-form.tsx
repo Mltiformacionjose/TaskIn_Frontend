@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { LIMITS, validateLogin } from "@/lib/validation";
@@ -37,6 +38,7 @@ export function ForgotPasswordForm() {
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state} />
       {state.formError && <Alert>{state.formError}</Alert>}
       <TextField
         label="Correo electrónico"

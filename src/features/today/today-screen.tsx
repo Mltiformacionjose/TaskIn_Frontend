@@ -10,6 +10,7 @@ import { Panel } from "@/components/ui/panel";
 import { useToast } from "@/components/ui/toast";
 import { useSession } from "@/features/auth/session-provider";
 import { useLoad } from "@/hooks/use-load";
+import { announce, keepFocus } from "@/lib/announce";
 import { celebrate } from "@/lib/celebrate";
 import { notifyDataChanged } from "@/lib/data-events";
 import { formatShortDate, todayIso } from "@/lib/dates";
@@ -46,8 +47,10 @@ export function TodayScreen() {
   );
 
   const setStatus = async (task: MyTask, status: TaskStatus) => {
+    keepFocus(`today-${task.id}`);
     try {
       await updateTask(task.id, { status });
+      if (status !== "done") announce(`«${task.title}» vuelve a estar pendiente.`);
       if (status === "done") {
         celebrate();
         toast.show({
@@ -170,6 +173,7 @@ function Section({
             <li key={task.id} className="flex items-center gap-3 border-b border-line py-2.5 last:border-b-0">
               <button
                 type="button"
+                id={`today-${task.id}`}
                 onClick={() => onStatus(task, done ? "todo" : "done")}
                 aria-label={done ? `Marcar «${task.title}» como pendiente` : `Completar «${task.title}»`}
                 className={

@@ -2,6 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
@@ -50,6 +51,7 @@ function ListForm({ onCreated, onCancel }: { onCreated: (list: TaskList) => void
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state.errors} />
       {state.formError && <Alert>{state.formError}</Alert>}
       <TextField
         label="Nombre *"

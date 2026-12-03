@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { useSession } from "@/features/auth/session-provider";
@@ -60,6 +61,7 @@ export function ProfileForm() {
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state.errors} />
       {state.saved && <Alert tone="success">Datos de la cuenta guardados.</Alert>}
       {state.formError && <Alert>{state.formError}</Alert>}
       <div className="grid gap-x-4 sm:grid-cols-2">
@@ -147,6 +149,7 @@ export function PasswordForm() {
 
   return (
     <form action={formAction} noValidate key={state.round}>
+      <FocusInvalid errors={state.errors} />
       {state.done && (
         <Alert tone="success">Contraseña cambiada. Se han cerrado tus sesiones en otros dispositivos.</Alert>
       )}
@@ -214,6 +217,7 @@ export function DeleteAccountForm() {
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state} />
       {state.formError && <Alert>{state.formError}</Alert>}
       <ul className="mb-4 list-disc pl-5 text-xs leading-relaxed text-muted">
         <li>Se borran tu cuenta, tus listas personales (con sus tareas), lo que tengas en la papelera y tus avisos.</li>

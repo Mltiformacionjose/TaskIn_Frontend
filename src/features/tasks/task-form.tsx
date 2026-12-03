@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { Pill } from "@/components/ui/pill";
@@ -98,6 +99,7 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state.errors} />
       {state.formError && (
         <Alert>
           {state.formError}

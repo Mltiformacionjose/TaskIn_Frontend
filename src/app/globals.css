@@ -126,7 +126,7 @@ body {
   background: var(--canvas);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 0.875rem; /* 14 px; crece si la persona agranda la letra del navegador */
 }
 
 /* Accesibilidad: foco visible en todos los controles (NEX-DOC-007 §3 y §21). */
@@ -161,7 +161,32 @@ body {
 }
 .taskin-pop { animation: taskin-pop 1.4s ease-out both; }
 .taskin-spark { animation: taskin-spark 0.7s ease-out both; }
+/* El contenido recibe el foco al saltar a él, pero no es un control: sin marco. */
+main:focus-visible {
+  outline: none;
+}
+
+/* Contraste alto de Windows: se pierden los fondos, así que lo activo lleva marco. */
+@media (forced-colors: active) {
+  [aria-pressed="true"],
+  [aria-current="page"],
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [role="switch"],
+  [role="progressbar"] {
+    border: 1px solid CanvasText;
+  }
+  [role="switch"] > span,
+  [role="progressbar"] > div {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
   .taskin-pop { animation: none; }
   .taskin-spark { display: none; }
 }

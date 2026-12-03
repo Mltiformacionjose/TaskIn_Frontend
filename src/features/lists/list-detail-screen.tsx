@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,9 @@ import { useSession } from "@/features/auth/session-provider";
 import { ExportCalendarButton } from "@/features/tasks/export-calendar-button";
 import { STATUS_ORDER, TASK_STATUS } from "@/features/tasks/status";
 import { TaskViews, VIEW_OPTIONS, type TaskView } from "@/features/tasks/task-views";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 import { useLoad } from "@/hooks/use-load";
+import { announce } from "@/lib/announce";
 import { deleteList, getList, getMembers, leaveList, restoreList } from "@/services/lists";
 import { getTasks } from "@/services/tasks";
 import type { ListMember, Task, TaskList, TaskStatus } from "@/types/api";
@@ -29,6 +31,8 @@ type StatusFilter = "all" | TaskStatus;
 /** Filtro por responsable: todas, sin responsable o el id de un miembro. */
 type AssigneeFilter = "all" | "none" | number;
 type Data = { list: TaskList; members: ListMember[]; all: Task[] };
+
+const SELECT = "rounded-[9px] border border-line bg-panel-2 px-2.5 py-2 text-xs text-fg outline-none focus-visible:border-accent";
 
 function initials(name: string) {
   return name.slice(0, 2).toUpperCase();
@@ -77,6 +81,22 @@ export function ListDetailScreen({ listId }: { listId: number }) {
     () => (filter === "all" ? Promise.resolve(null) : getTasks(listId, filter)),
     `${listId}/${filter}`,
   );
+
+  const visible = (tasks: Task[]) =>
+    tasks.filter(
+      (t) => assignee === "all" || (assignee === "none" ? t.assignee_ids.length === 0 : t.assignee_ids.includes(assignee)),
+    );
+
+  useDocumentTitle(load.status === "ready" ? load.data.list.name : null);
+
+  // Al filtrar, los lectores de pantalla oyen cuántas tareas quedan (WCAG 4.1.3).
+  const filtering = filter !== "all" || assignee !== "all";
+  const [touched, setTouched] = useState(false);
+  const count =
+    load.status === "ready" && filtered.load.status === "ready" ? visible(filtered.load.data ?? load.data.all).length : null;
+  useEffect(() => {
+    if (touched && count !== null) announce(plural(count, "tarea") + (filtering ? " con estos filtros." : " en total."));
+  }, [touched, count, filtering, filter, assignee]);
 
   const refresh = (error?: string) => {
     setActionError(error ?? null);
@@ -192,7 +212,10 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                     <Segmented
                       label="Filtrar por estado"
                       value={filter}
-                      onChange={setFilter}
+                      onChange={(v) => {
+                        setTouched(true);
+                        setFilter(v);
+                      }}
                       options={[
                         { value: "all", label: "Todas" },
                         ...STATUS_ORDER.map((s) => ({ value: s, label: TASK_STATUS[s].label })),
@@ -204,9 +227,10 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                         value={String(assignee)}
                         onChange={(e) => {
                           const v = e.target.value;
+                          setTouched(true);
                           setAssignee(v === "all" || v === "none" ? v : Number(v));
                         }}
-                        className="rounded-[9px] border border-line bg-panel-2 px-2.5 py-2 text-xs text-fg outline-none focus-visible:border-accent"
+                        className={SELECT}
                       >
                         <option value="all">Responsable: todos</option>
                         <option value="none">Sin responsable</option>
@@ -222,17 +246,11 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                 <LoadState load={filtered.load} loading="Cargando tareas…" onRetry={filtered.reload}>
                   {(byStatus) => {
                     const loaded = byStatus ?? all;
-                    const tasks = loaded.filter((t) =>
-                      assignee === "all"
-                        ? true
-                        : assignee === "none"
-                          ? t.assignee_ids.length === 0
-                          : t.assignee_ids.includes(assignee),
-                    );
+                    const tasks = visible(loaded);
                     if (tasks.length === 0 && view !== "calendar") {
                       return (
                         <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">
-                          {loaded.length === 0 && filter === "all"
+                          {all.length === 0
                             ? "Esta lista aún no tiene tareas. Crea la primera con «Nueva tarea»."
                             : "No hay tareas con estos filtros."}
                         </p>

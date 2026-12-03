@@ -2,6 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
+import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { LIMITS, hasErrors, validateListCreate, type FieldErrors } from "@/lib/validation";
@@ -54,6 +55,7 @@ function EditListForm({ list, onSaved, onCancel }: { list: TaskList; onSaved: (l
 
   return (
     <form action={formAction} noValidate>
+      <FocusInvalid errors={state.errors} />
       {state.formError && <Alert>{state.formError}</Alert>}
       <TextField
         label="Nombre *"

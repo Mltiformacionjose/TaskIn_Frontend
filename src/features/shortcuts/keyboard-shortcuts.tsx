@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import { shortcutsEnabled } from "@/lib/shortcuts";
 import { errorMessage } from "@/services/errors";
 import { getLists } from "@/services/lists";
 
@@ -24,6 +25,7 @@ const SEQUENCE_MS = 1500;
 
 /** No se interfiere con la escritura ni con los diálogos abiertos. */
 function shouldIgnore(event: KeyboardEvent): boolean {
+  if (!shortcutsEnabled()) return true;
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return true;
   const target = event.target as HTMLElement | null;
   if (target?.closest("input, textarea, select, [contenteditable='true']")) return true;
@@ -118,7 +120,7 @@ export function KeyboardShortcuts() {
         <Shortcut keys={["?"]}>Mostrar esta ayuda</Shortcut>
         <Shortcut keys={["Esc"]}>Cerrar un diálogo</Shortcut>
       </dl>
-      <p className="mb-5 text-xs text-muted">No funcionan mientras escribes en un campo.</p>
+      <p className="mb-5 text-xs text-muted">No funcionan mientras escribes en un campo. Los de una sola tecla se desactivan en Ajustes → Accesibilidad.</p>
       <div className="flex justify-end">
         <Button variant="secondary" onClick={() => dialogRef.current?.close()}>
           Cerrar
