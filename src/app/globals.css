@@ -135,6 +135,13 @@ body {
   outline-offset: 2px;
 }
 
+/* Móvil y tableta: lo que recibe el foco no queda debajo de las barras fijas (WCAG 2.4.11). */
+@media (width < 64rem) {
+  html:has([data-mobile-nav]) {
+    scroll-padding-block: 72px 88px;
+  }
+}
+
 /* Imágenes con una versión por tema (portada, 2026-12-01): solo se ve la del tema activo. */
 [data-theme="light"] .only-dark,
 [data-theme="dark"] .only-light {

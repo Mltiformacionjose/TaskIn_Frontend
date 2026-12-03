@@ -14,7 +14,7 @@ export function InstallSidebarButton() {
     <button
       type="button"
       onClick={install}
-      className="ml-1 flex cursor-pointer items-center gap-1.5 rounded-[9px] px-2 py-2 text-sm whitespace-nowrap text-accent-text hover:bg-accent-tint lg:mt-2 lg:ml-0 lg:w-full lg:gap-[13px] lg:px-[13px]"
+      className="mt-2 flex w-full cursor-pointer items-center gap-[13px] rounded-[9px] px-[13px] py-2 text-sm whitespace-nowrap text-accent-text hover:bg-accent-tint"
     >
       <span aria-hidden="true" className="w-[18px] text-center">
         ⤓

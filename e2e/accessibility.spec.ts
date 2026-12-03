@@ -94,6 +94,12 @@ for (const theme of THEMES) {
       await page.waitForLoadState("networkidle");
       await page.keyboard.press("?");
       await run("diálogo Atajos");
+      // Menú «Más» de la navegación inferior (móvil y tableta).
+      if (vp.width < 1024) {
+        await page.keyboard.press("Escape");
+        await page.getByRole("navigation", { name: "Principal" }).getByRole("button", { name: /^Más/ }).click();
+        await run("diálogo Más");
+      }
       // Paleta Ctrl+K con resultados (crear, listas, tareas y pantallas).
       await page.keyboard.press("Escape");
       await page.keyboard.press("Control+k");
