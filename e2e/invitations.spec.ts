@@ -6,7 +6,7 @@ import { api, createList, signIn, unique } from "./helpers";
 async function inviteFromScreen(page: Page, listId: number, identifier: string) {
   await page.goto(`/lists/${listId}/participants`);
   await page.getByLabel("Correo electrónico o nombre de usuario").fill(identifier);
-  await page.getByRole("button", { name: "＋ Enviar invitación" }).click();
+  await page.getByRole("button", { name: "Enviar invitación" }).click();
 }
 
 test("invitar por correo, aceptar y aparecer como participante", async ({ page, browser }) => {
@@ -61,14 +61,14 @@ test("errores al invitar: persona inexistente, el propio propietario y duplicada
   await expect(page.getByText("No hay ninguna cuenta con ese correo o usuario.")).toBeVisible();
 
   await page.getByLabel("Correo electrónico o nombre de usuario").fill(owner.username);
-  await page.getByRole("button", { name: "＋ Enviar invitación" }).click();
+  await page.getByRole("button", { name: "Enviar invitación" }).click();
   await expect(page.getByText("Esa persona ya participa en la lista.")).toBeVisible();
 
   await page.getByLabel("Correo electrónico o nombre de usuario").fill(guest.username);
-  await page.getByRole("button", { name: "＋ Enviar invitación" }).click();
+  await page.getByRole("button", { name: "Enviar invitación" }).click();
   await expect(page.getByText(`Invitación enviada a ${guest.username}.`)).toBeVisible();
   await page.getByLabel("Correo electrónico o nombre de usuario").fill(guest.username);
-  await page.getByRole("button", { name: "＋ Enviar invitación" }).click();
+  await page.getByRole("button", { name: "Enviar invitación" }).click();
   await expect(page.getByText("Esa persona ya tiene una invitación pendiente.")).toBeVisible();
 });
 

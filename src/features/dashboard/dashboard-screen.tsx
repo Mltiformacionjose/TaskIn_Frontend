@@ -163,7 +163,7 @@ export function DashboardScreen() {
         title={`Hola, ${user.username}`}
         description="Este es el resumen de tus tareas."
         actions={
-          defaultList && <ButtonLink href={`/lists/${defaultList.id}/tasks/new`}>＋ Crear tarea</ButtonLink>
+          defaultList && <ButtonLink href={`/lists/${defaultList.id}/tasks/new`}><span aria-hidden="true">＋</span> Crear tarea</ButtonLink>
         }
       />
       <div className="flex flex-col gap-5">
@@ -244,7 +244,7 @@ function DashboardPanels({ dashboard, lists, dueSoonDays }: Data) {
           title="Mis listas"
           actions={
             <Link href="/lists" className="text-sm text-accent-text underline underline-offset-2 hover:decoration-2">
-              Ver todas →
+              Ver todas <span aria-hidden="true">→</span>
             </Link>
           }
         >

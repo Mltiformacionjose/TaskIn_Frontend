@@ -130,7 +130,7 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                   <Badge>{LIST_TYPE_LABEL[list.list_type]}</Badge>
                   {shared && isOwner && (
                     <ButtonLink href={`/lists/${list.id}/participants`} variant="secondary">
-                      ＋ Invitar
+                      <span aria-hidden="true">＋</span> Invitar
                     </ButtonLink>
                   )}
                   {isOwner && <EditListDialog list={list} onSaved={() => refresh()} />}
@@ -202,7 +202,7 @@ export function ListDetailScreen({ listId }: { listId: number }) {
                       filename={`taskin-lista-${list.id}.ics`}
                       loadTasks={() => getTasks(list.id).then((ts) => ts.map((t) => ({ ...t, list_name: list.name })))}
                     />
-                    <ButtonLink href={`/lists/${list.id}/tasks/new`}>＋ Nueva tarea</ButtonLink>
+                    <ButtonLink href={`/lists/${list.id}/tasks/new`}><span aria-hidden="true">＋</span> Nueva tarea</ButtonLink>
                   </div>
                 }
               >

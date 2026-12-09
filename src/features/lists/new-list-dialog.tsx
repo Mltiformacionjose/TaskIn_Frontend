@@ -135,7 +135,7 @@ export function NewListDialog({ onCreated }: { onCreated: (list: TaskList) => vo
 
   return (
     <>
-      <Button onClick={open}>＋ Nueva lista</Button>
+      <Button onClick={open}><span aria-hidden="true">＋</span> Nueva lista</Button>
       <dialog
         ref={dialogRef}
         aria-labelledby="new-list-title"

@@ -121,7 +121,9 @@ function WeeklyChart({ weeks }: { weeks: WeekStats[] }) {
           })}
         </svg>
       </div>
-      <table className="sr-only">
+      {/* sr-only va en un div: en una <table> el overflow no recorta y la tabla ensancha la página (zoom 400 %). */}
+      <div className="sr-only">
+      <table>
         <caption>Tareas creadas y completadas por semana</caption>
         <thead>
           <tr>
@@ -140,6 +142,7 @@ function WeeklyChart({ weeks }: { weeks: WeekStats[] }) {
           ))}
         </tbody>
       </table>
+      </div>
     </>
   );
 }
@@ -212,7 +215,9 @@ function EvolutionChart({ weeks }: { weeks: WeekStats[] }) {
         </text>
       </svg>
       </div>
-      <table className="sr-only">
+      {/* sr-only va en un div: en una <table> el overflow no recorta y la tabla ensancha la página (zoom 400 %). */}
+      <div className="sr-only">
+      <table>
         <caption>Tareas pendientes y acciones por semana</caption>
         <thead>
           <tr>
@@ -231,6 +236,7 @@ function EvolutionChart({ weeks }: { weeks: WeekStats[] }) {
           ))}
         </tbody>
       </table>
+      </div>
     </>
   );
 }

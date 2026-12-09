@@ -85,7 +85,7 @@ for (const theme of THEMES) {
       }
       // Diálogos.
       await page.goto("/lists");
-      await page.getByRole("button", { name: "＋ Nueva lista" }).click();
+      await page.getByRole("button", { name: "Nueva lista" }).click();
       await run("diálogo Nueva lista");
       await page.goto(`/lists/${list.id}/tasks/${t1.id}`);
       await page.getByRole("button", { name: "Eliminar tarea" }).click();

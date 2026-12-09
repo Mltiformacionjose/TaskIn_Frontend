@@ -42,7 +42,7 @@ test("«Crear tarea» abre el formulario en «Mis tareas»", async ({ page }) =>
   await signIn(page, "dash");
   const listId = await defaultListId(page);
   await page.goto("/");
-  await page.getByRole("link", { name: "＋ Crear tarea" }).click();
+  await page.getByRole("link", { name: "Crear tarea", exact: true }).click();
 
   await expect(page).toHaveURL(new RegExp(`/lists/${listId}/tasks/new$`));
 });

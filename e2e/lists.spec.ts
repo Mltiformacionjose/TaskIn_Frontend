@@ -17,7 +17,7 @@ test("crear una lista compartida la muestra con 0 tareas y 1 participante", asyn
   await signIn(page, "lists");
   const name = unique("Proyecto");
   await page.goto("/lists");
-  await page.getByRole("button", { name: "＋ Nueva lista" }).click();
+  await page.getByRole("button", { name: "Nueva lista" }).click();
   const dialog = page.getByRole("dialog", { name: "Nueva lista" });
   await dialog.getByLabel("Nombre *").fill(name);
   await dialog.getByText("Compartida", { exact: true }).click();
@@ -31,7 +31,7 @@ test("crear una lista compartida la muestra con 0 tareas y 1 participante", asyn
 test("el nombre vacío se rechaza antes de enviar", async ({ page }) => {
   await signIn(page, "lists");
   await page.goto("/lists");
-  await page.getByRole("button", { name: "＋ Nueva lista" }).click();
+  await page.getByRole("button", { name: "Nueva lista" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Crear lista" }).click();
 
   await expect(page.getByText("El nombre de la lista es obligatorio.")).toBeVisible();

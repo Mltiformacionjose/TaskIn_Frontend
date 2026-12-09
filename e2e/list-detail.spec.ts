@@ -61,7 +61,7 @@ test("crear una tarea en una lista personal no ofrece responsables", async ({ pa
   await signIn(page, "detail");
   const listId = await defaultListId(page);
   await page.goto(`/lists/${listId}`);
-  await page.getByRole("link", { name: "＋ Nueva tarea" }).click();
+  await page.getByRole("link", { name: "Nueva tarea" }).click();
 
   await expect(page.getByRole("group", { name: /Responsables/ })).toHaveCount(0);
   await page.getByLabel("Título *").fill("Comprar libros");
@@ -128,7 +128,7 @@ test("el propietario elimina su lista; un participante no ve esa acción", async
   await memberPage.goto(`/lists/${list.id}`);
   await expect(memberPage.getByRole("heading", { level: 1, name: list.name })).toBeVisible();
   await expect(memberPage.getByRole("button", { name: "Eliminar lista" })).toHaveCount(0);
-  await expect(memberPage.getByRole("link", { name: "＋ Invitar" })).toHaveCount(0);
+  await expect(memberPage.getByRole("link", { name: "Invitar", exact: true })).toHaveCount(0);
   await memberPage.close();
 
   await page.goto(`/lists/${list.id}`);

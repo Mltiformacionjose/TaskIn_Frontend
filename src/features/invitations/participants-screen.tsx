@@ -65,7 +65,7 @@ function InviteForm({ listId, onInvited }: { listId: number; onInvited: () => vo
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted">ⓘ La invitación quedará pendiente hasta que la otra persona la acepte.</p>
         <Button type="submit" disabled={pending}>
-          {pending ? "Enviando…" : "＋ Enviar invitación"}
+          {pending ? "Enviando…" : <><span aria-hidden="true">＋</span> Enviar invitación</>}
         </Button>
       </div>
     </form>

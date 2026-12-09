@@ -55,7 +55,7 @@ test("una lista que exige fecha límite no deja crear tareas sin fecha", async (
   await signIn(page, "strict");
   const name = unique("Entregas");
   await page.goto("/lists");
-  await page.getByRole("button", { name: "＋ Nueva lista" }).click();
+  await page.getByRole("button", { name: "Nueva lista" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Nombre *").fill(name);
   await dialog.getByLabel("Exigir fecha límite").check();
@@ -63,7 +63,7 @@ test("una lista que exige fecha límite no deja crear tareas sin fecha", async (
 
   await page.getByRole("link", { name }).first().click();
   await expect(page.getByText("Fecha límite obligatoria en cada tarea")).toBeVisible();
-  await page.getByRole("link", { name: "＋ Nueva tarea" }).click();
+  await page.getByRole("link", { name: "Nueva tarea" }).click();
   await page.getByLabel("Título *").fill("Memoria");
   await page.getByRole("button", { name: "Crear tarea" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Esta lista exige fecha límite en cada tarea." })).toBeVisible();

@@ -27,7 +27,7 @@ test("editar una lista personal y convertirla en compartida", async ({ page }) =
   const name = unique("Hogar");
 
   await page.goto(`/lists/${list.id}`);
-  await expect(page.getByRole("link", { name: "＋ Invitar" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Invitar", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Editar lista" }).click();
   const dialog = page.getByRole("dialog", { name: "Editar lista" });
   await dialog.getByLabel("Nombre *").fill(name);
@@ -37,7 +37,7 @@ test("editar una lista personal y convertirla en compartida", async ({ page }) =
 
   await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
   await expect(page.getByRole("paragraph").filter({ hasText: "Tareas de casa" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "＋ Invitar" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Invitar", exact: true })).toBeVisible();
 
   // Ya es compartida: no se ofrece volver a personal.
   await page.getByRole("button", { name: "Editar lista" }).click();
@@ -97,7 +97,7 @@ test("transferir la propiedad a un participante", async ({ page, browser }) => {
 
   await guest.page.goto(`/lists/${list.id}`);
   await expect(guest.page.getByRole("button", { name: "Editar lista" })).toBeVisible();
-  await expect(guest.page.getByRole("link", { name: "＋ Invitar" })).toBeVisible();
+  await expect(guest.page.getByRole("link", { name: "Invitar", exact: true })).toBeVisible();
   await guest.page.close();
 });
 
