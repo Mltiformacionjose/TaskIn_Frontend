@@ -2,7 +2,7 @@
  * Tokens de diseño de TaskIn, tomados del prototipo (prototype.html, NEX-DOC-007 §2.1, P-27).
  * Colores de Factoría F5: naranja #ea5729 y crema #fffffb.
  * Dos temas (mejora 12, P-28): oscuro (por defecto, el del prototipo) y claro. El script de
- * app/layout.tsx pone data-theme en <html> antes de pintar, según la preferencia guardada
+ * app/layout.jsx pone data-theme en <html> antes de pintar, según la preferencia guardada
  * (Ajustes → Apariencia) o la del sistema. Todos los pares de texto y fondo cumplen WCAG AA.
  *
  * Fase B (2026-12-11): sin Tailwind. Cada componente tiene sus estilos en su propio

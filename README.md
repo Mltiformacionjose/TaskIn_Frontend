@@ -20,7 +20,7 @@
 <p align="center">
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-estricto-3178c6?logo=typescript&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-JSDoc%20%2B%20checkJs-f7df1e?logo=javascript&logoColor=black">
   <img alt="CSS Modules" src="https://img.shields.io/badge/CSS-Modules-663399?logo=css&logoColor=white">
   <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/accesibilidad-WCAG_2.2_AA-2e7d32">
   <img alt="Desplegado en Vercel" src="https://img.shields.io/badge/Vercel-Frankfurt-000?logo=vercel">
@@ -87,7 +87,7 @@ Este repositorio es el **frontend**: muestra la interfaz, recoge lo que hace la 
 
 ### Tecnologías
 
-Next.js 16.4.6 (App Router), React 19.3.0, TypeScript 5 (estricto), CSS Modules (un `nombre.module.css` junto a cada componente; colores y alturas de línea en `src/app/globals.css`), ESLint 9 y Playwright.
+Next.js 16.4.6 (App Router), React 19.3.0, JavaScript con tipos en JSDoc (comprobados con `checkJs` estricto en `jsconfig.json`), CSS Modules (un `nombre.module.css` junto a cada componente; colores y alturas de línea en `src/app/globals.css`), ESLint 9 y Playwright.
 
 > **Importante:** esta versión de Next.js tiene cambios incompatibles con las anteriores. Antes de escribir código, consulta la documentación incluida en `node_modules/next/dist/docs/` (ver `AGENTS.md`).
 
@@ -112,7 +112,7 @@ Abre `http://localhost:3000` y crea una cuenta en `/register`. Usa siempre `loca
 
 ```powershell
 npm run lint        # ESLint
-npm run typecheck   # TypeScript
+npm run typecheck   # tipos JSDoc (tsc con jsconfig.json, sin generar código)
 npm run build       # compilación de producción
 npm run start       # sirve la compilación
 npm run test:e2e    # pruebas de extremo a extremo con Playwright
@@ -147,7 +147,7 @@ src/lib/ types/     utilidades (fechas, añadir rápido, validaciones) y tipos d
 e2e/                pruebas Playwright y sus utilidades
 ```
 
-Todas las llamadas pasan por `src/services/` (JSON y sesión por cookie `HttpOnly`). Los tipos de `src/types/api.ts` copian las respuestas del contrato de la API (`TaskIn-Documentation/11-backend/API_CONTRACT.md`). El backend solo acepta cambios desde `FRONTEND_ORIGIN` (CORS y CSRF).
+Todas las llamadas pasan por `src/services/` (JSON y sesión por cookie `HttpOnly`). Los tipos de `src/types/api.js` (definiciones `@typedef`) copian las respuestas del contrato de la API (`TaskIn-Documentation/11-backend/API_CONTRACT.md`). El backend solo acepta cambios desde `FRONTEND_ORIGIN` (CORS y CSRF).
 </details>
 
 <details>
@@ -155,7 +155,7 @@ Todas las llamadas pasan por `src/services/` (JSON y sesión por cookie `HttpOnl
 
 El frontend y el backend son **dos proyectos de Vercel**, uno por repositorio, los dos en Frankfurt (`fra1`), la misma región que Neon.
 
-El navegador solo habla con el dominio del frontend: Next.js reenvía `/api/v1/*` a la API (`API_PROXY_TARGET`, en `next.config.ts`). Así la cookie de sesión (`SameSite=Lax`) es del mismo dominio. Con la API en otro dominio `*.vercel.app`, el navegador no la enviaría.
+El navegador solo habla con el dominio del frontend: Next.js reenvía `/api/v1/*` a la API (`API_PROXY_TARGET`, en `next.config.mjs`). Así la cookie de sesión (`SameSite=Lax`) es del mismo dominio. Con la API en otro dominio `*.vercel.app`, el navegador no la enviaría.
 
 Vercel → Add New → Project → este repositorio (Framework: Next.js), con `NEXT_PUBLIC_API_URL=/api/v1` y `API_PROXY_TARGET=https://<dominio-del-backend>`.
 </details>

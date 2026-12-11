@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc -p jsconfig.json --noEmit",
     "smoke:api": "node scripts/api-smoke.mjs",
     "demo:seed": "node scripts/demo-seed.mjs",
     "test:e2e": "playwright test"
