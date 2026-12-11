@@ -1,0 +1,45 @@
+.card {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel);
+  border-radius: .75rem;
+  padding: 1rem;
+}
+
+@media (width >= 40rem) {
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+.label {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.value {
+  margin-top: .5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: var(--leading-2xl);
+}
+
+@media (width >= 40rem) {
+  .value {
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+}
+
+.danger {
+  color: var(--danger-text);
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: .25rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}

@@ -10,6 +10,7 @@ import { useInboxCounts } from "@/features/inbox/inbox-counts";
 import { InstallSidebarButton } from "@/features/install/install-app";
 import { cn } from "@/lib/cn";
 import { isActive, MAIN_NAV, NavLink, SETTINGS, type NavItem } from "./sidebar";
+import styles from "./mobile-nav.module.css";
 
 // Navegación de móvil y tableta (2026-12-03, petición del desarrollador): lo más usado, abajo, al
 // alcance del pulgar; arriba, solo la búsqueda. El resto está en «Más».
@@ -17,15 +18,13 @@ const TAB_LABELS: Record<string, string> = { "/": "Inicio", "/today": "Hoy", "/l
 const TABS = MAIN_NAV.filter((item) => item.href in TAB_LABELS);
 const MORE: NavItem[] = [...MAIN_NAV.filter((item) => !(item.href in TAB_LABELS)), SETTINGS];
 
-const TAB = "flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[9px] text-xs";
-
 function TabContent({ glyph, label, count, active }: { glyph: string; label: string; count: number; active: boolean }) {
   return (
     <>
-      <span aria-hidden="true" className={cn("relative text-lg leading-none", active && "text-accent-text")}>
+      <span aria-hidden="true" className={cn(styles.tabIcon, active && styles.tabIconActive)}>
         {glyph}
         {count > 0 && (
-          <span className="absolute -top-1.5 left-full rounded-full bg-accent-strong px-1.5 py-0.5 text-[10px] leading-none font-bold text-on-accent">
+          <span className={styles.tabBadge}>
             {count > 99 ? "99+" : count}
           </span>
         )}
@@ -39,12 +38,12 @@ function TabContent({ glyph, label, count, active }: { glyph: string; label: str
 /** Barra superior de móvil y tableta: el nombre y la búsqueda (abre la paleta). */
 export function MobileTopBar() {
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-sidebar px-4 py-2.5 lg:hidden">
-      <p className="text-[15px] font-extrabold tracking-[0.04em]">TASKIN</p>
+    <header className={styles.topBar}>
+      <p className={styles.brand}>TASKIN</p>
       <button
         type="button"
         onClick={openCommandPalette}
-        className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-[9px] border border-line bg-panel px-3.5 text-left text-sm text-muted hover:text-fg"
+        className={styles.searchButton}
       >
         <span aria-hidden="true">⌕</span>
         Buscar o crear
@@ -77,9 +76,9 @@ export function MobileNav() {
       <nav
         data-mobile-nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-sidebar px-2 pt-1 pb-[max(4px,env(safe-area-inset-bottom))] lg:hidden"
+        className={styles.nav}
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-5 gap-1">
+        <ul className={styles.tabs}>
           {TABS.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -87,7 +86,7 @@ export function MobileNav() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn(TAB, active ? "bg-accent-tint font-bold text-fg" : "text-muted hover:text-fg")}
+                  className={cn(styles.tab, active ? styles.tabActive : styles.tabIdle)}
                 >
                   <TabContent
                     glyph={item.glyph}
@@ -104,7 +103,7 @@ export function MobileNav() {
               type="button"
               aria-haspopup="dialog"
               onClick={() => dialog.current?.showModal()}
-              className={cn(TAB, moreActive ? "bg-accent-tint font-bold text-fg" : "text-muted hover:text-fg")}
+              className={cn(styles.tab, moreActive ? styles.tabActive : styles.tabIdle)}
             >
               <TabContent glyph="⋯" label="Más" count={counts.invitations} active={moreActive} />
             </button>
@@ -116,30 +115,30 @@ export function MobileNav() {
         ref={dialog}
         aria-label="Más opciones"
         onClick={(event) => event.target === dialog.current && dialog.current.close()}
-        className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-xl overflow-y-auto rounded-t-[17px] border border-line bg-panel p-0 text-fg backdrop:bg-black/60"
+        className={styles.sheet}
       >
-        <div className="p-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-          <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
-            <div className="min-w-0">
-              <strong className="block truncate text-sm">{user.username}</strong>
-              <small className="block truncate text-xs text-muted">{user.email}</small>
+        <div className={styles.sheetBody}>
+          <div className={styles.sheetHeader}>
+            <div className={styles.person}>
+              <strong className={styles.personName}>{user.username}</strong>
+              <small className={styles.personEmail}>{user.email}</small>
             </div>
             <Button variant="secondary" onClick={() => dialog.current?.close()}>
               Cerrar
             </Button>
           </div>
           {/* Pulsar la pantalla en la que ya se está no cambia la ruta: se cierra aquí. */}
-          <nav aria-label="Más pantallas" className="py-2" onClick={() => dialog.current?.close()}>
+          <nav aria-label="Más pantallas" className={styles.sheetNav} onClick={() => dialog.current?.close()}>
             {MORE.map((item) => (
               <NavLink key={item.href} item={item} pathname={pathname} />
             ))}
           </nav>
-          <div className="border-t border-line pt-2">
+          <div className={styles.sheetFooter}>
             <InstallSidebarButton />
             <button
               type="button"
               onClick={logout}
-              className="min-h-11 w-full cursor-pointer rounded-[9px] px-[13px] text-left text-sm text-muted hover:text-fg"
+              className={styles.logout}
             >
               Cerrar sesión
             </button>

@@ -1,0 +1,17 @@
+@media (hover: hover) {
+  .crumbLink:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.details {
+  grid-template-columns: auto 1fr;
+  gap: .625rem 1rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: grid;
+}
+
+.term {
+  color: var(--muted);
+}

@@ -8,6 +8,7 @@ import { openCommandPalette } from "@/features/command-palette/command-palette";
 import { InstallSidebarButton } from "@/features/install/install-app";
 import { cn } from "@/lib/cn";
 import { initials } from "@/components/ui/avatar";
+import styles from "./sidebar.module.css";
 
 export type NavItem = { href: string; label: string; glyph: string; counter?: "invitations" | "unread" };
 
@@ -38,16 +39,16 @@ export function NavLink({ item, pathname }: { item: NavItem; pathname: string })
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "my-[3px] flex items-center gap-[13px] rounded-[9px] px-[13px] py-[13px] text-sm whitespace-nowrap",
-        active ? "bg-accent-tint text-fg" : "text-muted hover:bg-accent-tint hover:text-fg",
+        styles.link,
+        active ? styles.linkActive : styles.linkIdle,
       )}
     >
-      <span aria-hidden="true" className={cn("w-[18px] text-center", active ? "text-accent-text" : "text-muted")}>
+      <span aria-hidden="true" className={cn(styles.icon, active ? styles.iconActive : styles.iconIdle)}>
         {item.glyph}
       </span>
       {item.label}
       {count > 0 && (
-        <span className="ml-auto rounded-full bg-accent-strong px-2 py-0.5 text-xs font-bold text-on-accent">
+        <span className={styles.badge}>
           <span aria-hidden="true">{count}</span>
           <span className="sr-only">({count} sin revisar)</span>
         </span>
@@ -65,52 +66,52 @@ export function Sidebar() {
   const { user, logout } = useSession();
 
   return (
-    <aside className="hidden min-h-screen w-[248px] shrink-0 flex-col bg-sidebar px-4 pt-[27px] pb-[18px] lg:flex">
-      <p className="mx-3 text-[22px] font-extrabold tracking-[0.04em]">TASKIN</p>
-      <p className="mx-3 mt-1.5 mb-8 text-xs tracking-[0.08em] text-muted">ORGANIZACIÓN PERSONAL</p>
-      <p className="mx-3 mb-3.5 text-xs font-bold tracking-[0.08em] text-muted">MENÚ PRINCIPAL</p>
+    <aside className={styles.sidebar}>
+      <p className={styles.brand}>TASKIN</p>
+      <p className={styles.tagline}>ORGANIZACIÓN PERSONAL</p>
+      <p className={styles.sectionTitle}>MENÚ PRINCIPAL</p>
 
       {/* Paleta de comandos (2026-12-01): también con Ctrl+K desde cualquier pantalla. */}
       <button
         type="button"
         onClick={openCommandPalette}
         aria-keyshortcuts="Control+K Meta+K"
-        className="mb-3 flex shrink-0 cursor-pointer items-center gap-[13px] rounded-[9px] border border-line px-[13px] py-2.5 text-sm whitespace-nowrap text-muted hover:text-fg"
+        className={styles.searchButton}
       >
-        <span aria-hidden="true" className="w-[18px] text-center">
+        <span aria-hidden="true" className={styles.icon}>
           ⌕
         </span>
         Buscar o crear
-        <kbd className="ml-auto rounded border border-line px-1.5 text-xs">Ctrl K</kbd>
+        <kbd className={styles.kbd}>Ctrl K</kbd>
       </button>
 
-      <nav aria-label="Principal" className="flex flex-col">
+      <nav aria-label="Principal" className={styles.nav}>
         {MAIN_NAV.map((item) => (
           <NavLink key={item.href} item={item} pathname={pathname} />
         ))}
       </nav>
 
-      <div className="mt-auto border-t border-line pt-[18px]">
+      <div className={styles.footer}>
         <nav aria-label="Cuenta">
           <NavLink item={SETTINGS} pathname={pathname} />
         </nav>
-        <div className="flex items-center gap-2.5 px-2.5 pt-3">
+        <div className={styles.person}>
           <span
             aria-hidden="true"
-            className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-chip text-xs font-bold"
+            className={styles.avatar}
           >
             {initials(user.username)}
           </span>
-          <div className="min-w-0">
-            <strong className="block truncate text-sm">{user.username}</strong>
-            <small className="block truncate text-xs text-muted">{user.email}</small>
+          <div className={styles.personText}>
+            <strong className={styles.personName}>{user.username}</strong>
+            <small className={styles.personEmail}>{user.email}</small>
           </div>
         </div>
         <InstallSidebarButton />
         <button
           type="button"
           onClick={logout}
-          className="mt-2 cursor-pointer rounded-[9px] px-[13px] py-2 text-sm whitespace-nowrap text-muted hover:text-fg"
+          className={styles.logout}
         >
           Cerrar sesión
         </button>

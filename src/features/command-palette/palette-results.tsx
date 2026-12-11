@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
 import type { PaletteItem } from "./palette-items";
+import styles from "./palette-results.module.css";
 
 type ResultsProps = {
   listboxId: string;
@@ -14,15 +15,15 @@ type ResultsProps = {
 export function PaletteResults({ listboxId, items, activeIndex, optionId, onHover, onChoose }: ResultsProps) {
   const sections = [...new Set(items.map((i) => i.section))];
   return (
-    <ul id={listboxId} role="listbox" aria-label="Resultados" className="max-h-[min(420px,55vh)] overflow-y-auto p-2">
+    <ul id={listboxId} role="listbox" aria-label="Resultados" className={styles.list}>
       {items.length === 0 && (
-        <li role="presentation" className="px-3 py-6 text-center text-sm text-muted">
+        <li role="presentation" className={styles.empty}>
           Sin resultados.
         </li>
       )}
       {sections.map((section) => (
         <li key={section} role="presentation">
-          <p aria-hidden="true" className="px-3 pt-2 pb-1 text-xs font-bold tracking-[0.06em] text-muted uppercase">
+          <p aria-hidden="true" className={styles.groupTitle}>
             {section}
           </p>
           <ul role="group" aria-label={section}>
@@ -56,14 +57,14 @@ function Option({ id, item, active, onHover, onChoose }: OptionProps) {
       aria-disabled={!item.run || undefined}
       onMouseMove={onHover}
       onClick={onChoose}
-      className={cn("flex cursor-pointer items-center gap-3 rounded-[9px] px-3 py-2.5 text-sm", active && "bg-accent-tint", !item.run && "cursor-default")}
+      className={cn(styles.option, active && styles.active, !item.run && styles.disabled)}
     >
-      <span aria-hidden="true" className="w-5 shrink-0 text-center text-accent-text">
+      <span aria-hidden="true" className={styles.icon}>
         {item.glyph}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold">{item.label}</span>
-        {item.hint && <span className="block truncate text-xs text-muted">{item.hint}</span>}
+      <span className={styles.text}>
+        <span className={styles.label}>{item.label}</span>
+        {item.hint && <span className={styles.hint}>{item.hint}</span>}
       </span>
     </li>
   );

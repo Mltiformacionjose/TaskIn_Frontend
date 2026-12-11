@@ -9,6 +9,7 @@ import { plural } from "@/features/lists/list-summary";
 import { removeMember } from "@/services/invitations";
 import { transferList } from "@/services/lists";
 import type { ListMember, TaskList } from "@/types/api";
+import styles from "./members-panel.module.css";
 
 type Run = (action: () => Promise<void>) => Promise<void>;
 
@@ -17,14 +18,14 @@ type MembersPanelProps = { list: TaskList; members: ListMember[]; currentUserId:
 /** Participantes actuales, con «Hacer propietario» y «Expulsar» para quien no es el propietario. */
 export function MembersPanel({ list, members, currentUserId, run }: MembersPanelProps) {
   return (
-    <Panel title="Participantes actuales" actions={<span className="text-sm text-muted">{plural(members.length, "persona")}</span>}>
-      <ul className="flex flex-col">
+    <Panel title="Participantes actuales" actions={<span className={styles.count}>{plural(members.length, "persona")}</span>}>
+      <ul className={styles.list}>
         {members.map((m) => (
-          <li key={m.user_id} className="flex flex-wrap items-center gap-3 border-b border-line py-3 last:border-b-0">
-            <Avatar name={m.username} className="h-9 w-9" />
-            <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+          <li key={m.user_id} className={styles.item}>
+            <Avatar name={m.username} className={styles.avatar} />
+            <span className={styles.name}>
               {m.username}
-              {m.user_id === currentUserId && <span className="font-normal text-muted"> · Tú</span>}
+              {m.user_id === currentUserId && <span className={styles.role}> · Tú</span>}
             </span>
             <Pill>{m.is_owner ? "Propietario" : "Participante"}</Pill>
             {!m.is_owner && <TransferButton list={list} member={m} />}
@@ -42,7 +43,7 @@ function TransferButton({ list, member }: { list: TaskList; member: ListMember }
     <ConfirmButton
       label="Hacer propietario"
       variant="secondary"
-      className="px-3 py-2"
+     
       title={`¿Transferir «${list.name}» a ${member.username}?`}
       confirmLabel="Transferir"
       pendingLabel="Transfiriendo…"
@@ -61,7 +62,7 @@ function RemoveButton({ list, member, run }: { list: TaskList; member: ListMembe
   return (
     <ConfirmButton
       label="Expulsar"
-      className="px-3 py-2"
+     
       title={`¿Expulsar a ${member.username}?`}
       confirmLabel="Expulsar"
       pendingLabel="Expulsando…"

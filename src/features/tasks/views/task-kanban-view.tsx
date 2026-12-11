@@ -9,6 +9,7 @@ import type { ListMember, TaskStatus } from "@/types/api";
 import { STATUS_ORDER, TASK_STATUS } from "../status";
 import { Assignees, StatusSelect } from "./task-bits";
 import { cardDetail, changeStatus, taskHref, type OnChanged, type ViewProps, type ViewTask } from "./view-model";
+import styles from "./task-kanban-view.module.css";
 
 /** Vista Kanban (WF-012): una columna por estado. Se mueve arrastrando o con el selector de cada tarjeta. */
 export function TaskKanbanView({ tasks, members, showList, onChanged }: ViewProps) {
@@ -24,10 +25,10 @@ export function TaskKanbanView({ tasks, members, showList, onChanged }: ViewProp
 
   return (
     <div>
-      <p className="mb-3 text-xs text-muted">
+      <p className={styles.hint}>
         Arrastra una tarjeta a otra columna o usa su selector de estado para moverla.
       </p>
-      <div className="relative grid grid-cols-[repeat(3,minmax(220px,1fr))] gap-4 overflow-x-auto pb-2">
+      <div className={styles.board}>
         {STATUS_ORDER.map((status) => {
           const column = tasks.filter((t) => t.status === status);
           return (
@@ -79,13 +80,13 @@ function Column({ status, count, highlighted, onDragOver, onDragLeave, onDrop, c
       }}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      className={cn("flex min-h-40 flex-col gap-2.5 rounded-xl border bg-panel-2 p-3", highlighted ? "border-accent" : "border-line")}
+      className={cn(styles.column, highlighted ? styles.columnActive : styles.columnIdle)}
     >
-      <h3 className="flex items-center justify-between text-sm font-bold">
+      <h3 className={styles.columnTitle}>
         <Pill tone={TASK_STATUS[status].tone}>{TASK_STATUS[status].label}</Pill>
-        <span className="text-muted">{count}</span>
+        <span className={styles.muted}>{count}</span>
       </h3>
-      <ul className="flex flex-col gap-2.5">{children}</ul>
+      <ul className={styles.cards}>{children}</ul>
     </section>
   );
 }
@@ -108,15 +109,15 @@ function Card({ task, members, showList, onChanged, dragging, onDrag }: CardProp
         onDrag(task.id);
       }}
       onDragEnd={() => onDrag(null)}
-      className={cn("cursor-grab rounded-lg border border-line bg-panel p-3", dragging && "opacity-50")}
+      className={cn(styles.card, dragging && styles.dragging)}
     >
-      <Link href={taskHref(task)} className="block text-sm font-semibold hover:underline">
+      <Link href={taskHref(task)} className={styles.cardLink}>
         {task.title}
       </Link>
-      <p className={cn("mt-1 text-xs", isOverdue(task.due_date, task.status) ? "text-danger-text" : "text-muted")}>
+      <p className={cn(styles.due, isOverdue(task.due_date, task.status) ? styles.overdue : styles.muted)}>
         {cardDetail(task, showList)}
       </p>
-      <div className="mt-2.5 flex items-center justify-between gap-2">
+      <div className={styles.cardFooter}>
         {members ? <Assignees task={task} members={members} /> : <span />}
         <StatusSelect task={task} onChanged={onChanged} />
       </div>

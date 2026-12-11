@@ -1,0 +1,31 @@
+.frame {
+  position: relative;
+  overflow-x: auto;
+}
+
+.chart {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.legend {
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: flex;
+}
+
+.legendItem {
+  align-items: center;
+  gap: .375rem;
+  display: flex;
+}
+
+.swatch {
+  border-radius: .25rem;
+  width: .625rem;
+  height: .625rem;
+}

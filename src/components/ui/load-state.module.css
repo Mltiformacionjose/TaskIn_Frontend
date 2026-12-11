@@ -1,0 +1,7 @@
+.message {
+  color: var(--muted);
+}
+
+.retry {
+  margin-left: .5rem;
+}

@@ -1,0 +1,34 @@
+.option {
+  cursor: pointer;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  border-radius: 9px;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-bottom: 19px;
+  padding: 13px;
+  display: flex;
+}
+
+.checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  margin-top: .125rem;
+}
+
+.title {
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: block;
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: .25rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  display: block;
+}

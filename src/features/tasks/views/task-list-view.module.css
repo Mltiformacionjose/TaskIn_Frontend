@@ -1,0 +1,71 @@
+.scroller {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.head {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.headRow {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+  text-align: left;
+}
+
+.headCell {
+  padding-bottom: .625rem;
+  font-weight: 400;
+}
+
+.row {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+}
+
+.row:last-child {
+  border-bottom-style: solid;
+  border-bottom-width: 0;
+}
+
+.cell {
+  padding-block: .75rem;
+  padding-right: .75rem;
+}
+
+.titleLink {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .titleLink:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.mutedCell {
+  padding-block: .75rem;
+  color: var(--muted);
+  padding-right: .75rem;
+}
+
+.nowrapCell {
+  padding-block: .75rem;
+  white-space: nowrap;
+  padding-right: .75rem;
+}
+
+.lastCell {
+  padding-block: .75rem;
+}

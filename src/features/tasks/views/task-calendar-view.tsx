@@ -7,6 +7,7 @@ import { addMonths, dayIso, groupByDate, MONTH_NAMES, monthOf, monthWeeks, WEEKD
 import { cn } from "@/lib/cn";
 import { isOverdue, todayIso } from "@/lib/dates";
 import { taskHref, type ViewProps, type ViewTask } from "./view-model";
+import styles from "./task-calendar-view.module.css";
 
 /** Vista Calendario (WF-011): las tareas con fecha en su día del mes; las demás, debajo. */
 export function TaskCalendarView({ tasks, showList }: ViewProps) {
@@ -17,8 +18,8 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-[15px] font-bold" aria-live="polite">
+      <div className={styles.header}>
+        <h3 className={styles.title} aria-live="polite">
           {title}
         </h3>
         <MonthNav
@@ -27,13 +28,13 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
           onNext={() => setCursor((c) => addMonths(c, 1))}
         />
       </div>
-      <p className="mb-3 text-xs text-muted">Los días muestran las tareas con fecha de vencimiento.</p>
-      <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[640px] table-fixed border-collapse text-xs" aria-label={`Calendario de ${title}`}>
+      <p className={styles.hint}>Los días muestran las tareas con fecha de vencimiento.</p>
+      <div className={styles.scroller}>
+        <table className={styles.calendar} aria-label={`Calendario de ${title}`}>
           <thead>
             <tr>
               {WEEKDAY_NAMES.map((d) => (
-                <th key={d.short} scope="col" className="pb-2 font-normal text-muted">
+                <th key={d.short} scope="col" className={styles.weekday}>
                   <span aria-hidden="true">{d.short}</span>
                   <span className="sr-only">{d.full}</span>
                 </th>
@@ -68,14 +69,14 @@ export function TaskCalendarView({ tasks, showList }: ViewProps) {
 
 function MonthNav({ onPrevious, onToday, onNext }: { onPrevious: () => void; onToday: () => void; onNext: () => void }) {
   return (
-    <div className="flex gap-2">
-      <Button variant="ghost" className="px-3 py-2" onClick={onPrevious} aria-label="Mes anterior">
+    <div className={styles.monthNav}>
+      <Button variant="ghost" onClick={onPrevious} aria-label="Mes anterior">
         ←
       </Button>
-      <Button variant="ghost" className="px-3 py-2" onClick={onToday}>
+      <Button variant="ghost" onClick={onToday}>
         Hoy
       </Button>
-      <Button variant="ghost" className="px-3 py-2" onClick={onNext} aria-label="Mes siguiente">
+      <Button variant="ghost" onClick={onNext} aria-label="Mes siguiente">
         →
       </Button>
     </div>
@@ -87,14 +88,14 @@ type DayCellProps = { day: number | null; isToday: boolean; tasks: ViewTask[]; t
 /** Un día del mes con sus tareas. `day` es null en los huecos de otro mes. */
 function DayCell({ day, isToday, tasks, today, showList }: DayCellProps) {
   return (
-    <td className={cn("h-24 border border-line p-1.5 align-top", !day && "bg-panel-2/40", isToday && "bg-accent-tint")}>
+    <td className={cn(styles.day, !day && styles.otherMonth, isToday && styles.today)}>
       {day && (
         <>
-          <span className={cn("block text-right", isToday ? "font-bold text-accent-text" : "text-muted")}>
+          <span className={cn(styles.dayNumber, isToday ? styles.todayNumber : styles.otherNumber)}>
             {day}
             {isToday && <span className="sr-only"> (hoy)</span>}
           </span>
-          <ul className="mt-1 flex flex-col gap-1">
+          <ul className={styles.dayTasks}>
             {tasks.map((task) => (
               <li key={task.id}>
                 <DayTask task={task} today={today} showList={showList} />
@@ -115,8 +116,8 @@ function DayTask({ task, today, showList }: { task: ViewTask; today: string; sho
       href={taskHref(task)}
       title={showList && task.list_name ? `${task.title} · ${task.list_name}` : task.title}
       className={cn(
-        "block truncate rounded-md px-1.5 py-1 hover:underline",
-        done ? "bg-chip text-muted line-through" : overdue ? "bg-danger-soft text-danger-text" : "bg-chip text-fg",
+        styles.task,
+        done ? styles.taskDone : overdue ? styles.taskOverdue : styles.taskTodo,
       )}
     >
       {task.title}
@@ -128,7 +129,7 @@ function DayTask({ task, today, showList }: { task: ViewTask; today: string; sho
 
 function UndatedTasks({ tasks }: { tasks: ViewTask[] }) {
   return (
-    <p className="mt-3 text-xs leading-normal text-muted">
+    <p className={styles.undatedHint}>
       {tasks.length === 0 ? (
         "Todas las tareas tienen fecha de vencimiento."
       ) : (
@@ -137,7 +138,7 @@ function UndatedTasks({ tasks }: { tasks: ViewTask[] }) {
           {tasks.map((task, i) => (
             <span key={task.id}>
               {i > 0 && " · "}
-              <Link href={taskHref(task)} className="text-fg hover:underline">
+              <Link href={taskHref(task)} className={styles.undatedLink}>
                 {task.title}
               </Link>
             </span>

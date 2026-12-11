@@ -10,13 +10,15 @@ import { useLoad } from "@/hooks/use-load";
 import { formatMoment } from "@/lib/dates";
 import { getActivity } from "@/services/lists";
 import type { Activity } from "@/types/api";
+import shared from "@/styles/shared.module.css";
+import styles from "./activity-panel.module.css";
 
 /** Nombre de quien hizo la acción; sin nombre si eliminó su cuenta (RF-07). */
 function Who({ name, me }: { name: string | null; me: boolean }) {
   return (
-    <strong className="font-semibold">
+    <strong className={styles.who}>
       {name ?? "Usuario eliminado"}
-      {me && <span className="font-normal text-muted"> (tú)</span>}
+      {me && <span className={styles.role}> (tú)</span>}
     </strong>
   );
 }
@@ -27,7 +29,7 @@ export function describeActivity(entry: Activity, listId: number, currentUserId:
   const target = <Who name={entry.target_username} me={entry.target_user_id === currentUserId} />;
   const task =
     entry.task_id !== null ? (
-      <Link href={`/lists/${listId}/tasks/${entry.task_id}`} className="text-accent-text underline underline-offset-2 hover:decoration-2">
+      <Link href={`/lists/${listId}/tasks/${entry.task_id}`} className={shared.link}>
         «{entry.task_title}»
       </Link>
     ) : (
@@ -67,13 +69,13 @@ export function describeActivity(entry: Activity, listId: number, currentUserId:
 
 export function ActivityList({ entries, listId, empty }: { entries: Activity[]; listId: number; empty: string }) {
   const { user } = useSession();
-  if (entries.length === 0) return <p className="text-sm text-muted">{empty}</p>;
+  if (entries.length === 0) return <p className={styles.empty}>{empty}</p>;
   return (
-    <ol className="flex flex-col">
+    <ol className={styles.list}>
       {entries.map((entry) => (
-        <li key={entry.id} className="border-b border-line py-2.5 text-sm leading-normal last:border-b-0">
+        <li key={entry.id} className={styles.item}>
           <p>{describeActivity(entry, listId, user.id)}</p>
-          <time dateTime={entry.created_at} className="text-xs text-muted">
+          <time dateTime={entry.created_at} className={styles.time}>
             {formatMoment(entry.created_at)}
           </time>
         </li>

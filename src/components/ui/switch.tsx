@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import styles from "./switch.module.css";
 
 type SwitchProps = {
   /** Base de los id del título y la ayuda (`{id}-label`, `{id}-hint`). */
@@ -13,12 +14,12 @@ type SwitchProps = {
 /** Interruptor con título y ayuda (rol `switch` de WAI-ARIA). */
 export function Switch({ id, label, hint, checked, disabled, onToggle }: SwitchProps) {
   return (
-    <div className="flex items-start justify-between gap-5">
+    <div className={styles.row}>
       <div>
-        <p id={`${id}-label`} className="text-sm font-semibold">
+        <p id={`${id}-label`} className={styles.label}>
           {label}
         </p>
-        <p id={`${id}-hint`} className="mt-1 text-xs leading-normal text-muted">
+        <p id={`${id}-hint`} className={styles.hint}>
           {hint}
         </p>
       </div>
@@ -31,11 +32,11 @@ export function Switch({ id, label, hint, checked, disabled, onToggle }: SwitchP
         disabled={disabled}
         onClick={onToggle}
         className={cn(
-          "relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors disabled:opacity-60",
-          checked ? "bg-accent" : "bg-chip",
+          styles.switch,
+          checked ? styles.on : styles.off,
         )}
       >
-        <span aria-hidden="true" className={cn("absolute top-1 h-5 w-5 rounded-full bg-fg transition-all", checked ? "left-6" : "left-1")} />
+        <span aria-hidden="true" className={cn(styles.thumb, checked ? styles.thumbOn : styles.thumbOff)} />
       </button>
     </div>
   );

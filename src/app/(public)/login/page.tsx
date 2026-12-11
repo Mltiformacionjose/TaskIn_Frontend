@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/features/auth/auth-card";
 import { LoginForm } from "@/features/auth/login-form";
+import shared from "@/styles/shared.module.css";
 
 export const metadata: Metadata = { title: "Iniciar sesión · TaskIn" };
 
@@ -15,7 +16,7 @@ export default function LoginPage() {
       footer={
         <>
           ¿Todavía no tienes cuenta?{" "}
-          <Link href="/register" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+          <Link href="/register" className={shared.link}>
             Crear una cuenta
           </Link>
         </>
@@ -23,7 +24,7 @@ export default function LoginPage() {
       note={
         <>
           Al continuar aceptas los{" "}
-          <Link href="/terminos" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+          <Link href="/terminos" className={shared.link}>
             términos de uso
           </Link>{" "}
           de TaskIn.

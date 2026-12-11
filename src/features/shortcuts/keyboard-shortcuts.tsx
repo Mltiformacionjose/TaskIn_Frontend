@@ -7,6 +7,7 @@ import { useToast } from "@/components/ui/toast";
 import { shortcutsEnabled } from "@/lib/shortcuts";
 import { errorMessage } from "@/services/errors";
 import { getLists } from "@/services/lists";
+import styles from "./keyboard-shortcuts.module.css";
 
 /** «g» seguida de una tecla: ir a una pantalla. */
 const GO_TO: Record<string, { href: string; label: string }> = {
@@ -103,12 +104,12 @@ export function KeyboardShortcuts() {
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto w-[min(480px,calc(100%-32px))] rounded-[17px] border border-line bg-panel p-[30px] text-fg shadow-[0_22px_75px_var(--shadow)] backdrop:bg-black/60"
+      className={styles.dialog}
     >
-      <h2 id={titleId} className="mb-4 text-xl font-bold">
+      <h2 id={titleId} className={styles.title}>
         Atajos de teclado
       </h2>
-      <dl className="mb-6 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2.5 text-sm">
+      <dl className={styles.list}>
         <Shortcut keys={["Ctrl", "K"]}>Buscar, ir a una pantalla o crear una tarea escribiendo</Shortcut>
         <Shortcut keys={["n"]}>Nueva tarea (en la lista abierta o en «Mis tareas»)</Shortcut>
         <Shortcut keys={["/"]}>Ir al buscador de la pantalla, si lo hay</Shortcut>
@@ -120,8 +121,8 @@ export function KeyboardShortcuts() {
         <Shortcut keys={["?"]}>Mostrar esta ayuda</Shortcut>
         <Shortcut keys={["Esc"]}>Cerrar un diálogo</Shortcut>
       </dl>
-      <p className="mb-5 text-xs text-muted">No funcionan mientras escribes en un campo. Los de una sola tecla se desactivan en Ajustes → Accesibilidad.</p>
-      <div className="flex justify-end">
+      <p className={styles.note}>No funcionan mientras escribes en un campo. Los de una sola tecla se desactivan en Ajustes → Accesibilidad.</p>
+      <div className={styles.actions}>
         <Button variant="secondary" onClick={() => dialogRef.current?.close()}>
           Cerrar
         </Button>
@@ -133,14 +134,14 @@ export function KeyboardShortcuts() {
 function Shortcut({ keys, children }: { keys: string[]; children: ReactNode }) {
   return (
     <>
-      <dt className="flex gap-1">
+      <dt className={styles.keys}>
         {keys.map((k, i) => (
-          <kbd key={i} className="min-w-[26px] rounded-md border border-line bg-panel-2 px-1.5 py-0.5 text-center text-xs font-semibold">
+          <kbd key={i} className={styles.kbd}>
             {k}
           </kbd>
         ))}
       </dt>
-      <dd className="text-muted">{children}</dd>
+      <dd className={styles.description}>{children}</dd>
     </>
   );
 }

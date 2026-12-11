@@ -1,12 +1,29 @@
-@import "tailwindcss";
-
 /*
  * Tokens de diseño de TaskIn, tomados del prototipo (prototype.html, NEX-DOC-007 §2.1, P-27).
  * Colores de Factoría F5: naranja #ea5729 y crema #fffffb.
  * Dos temas (mejora 12, P-28): oscuro (por defecto, el del prototipo) y claro. El script de
  * app/layout.tsx pone data-theme en <html> antes de pintar, según la preferencia guardada
  * (Ajustes → Apariencia) o la del sistema. Todos los pares de texto y fondo cumplen WCAG AA.
+ *
+ * Fase B (2026-12-11): sin Tailwind. Cada componente tiene sus estilos en su propio
+ * `nombre.module.css` y usa estas variables. Aquí solo queda lo global: colores de los dos
+ * temas, letra, foco visible, `.sr-only`, contraste alto y movimiento reducido.
+ * El reset del navegador está en reset.css.
  */
+:root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /*
+   * Altura de línea de cada tamaño de letra (xs 12 px → 16 px, sm 14 px → 20 px, lg 18 px → 28 px,
+   * 2xl 24 px → 32 px). Van como fracción exacta y en variable: escritas a mano, el minificador las
+   * redondea (1.33333) y las líneas pierden medio píxel.
+   */
+  --leading-xs: calc(1 / 0.75);
+  --leading-sm: calc(1.25 / 0.875);
+  --leading-lg: calc(1.75 / 1.125);
+  --leading-2xl: calc(2 / 1.5);
+}
+
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
@@ -88,45 +105,24 @@
   --shadow: #2b1d162e;
 }
 
-@theme inline {
-  --color-canvas: var(--canvas);
-  --color-sidebar: var(--sidebar);
-  --color-panel: var(--panel);
-  --color-panel-2: var(--panel-2);
-  --color-line: var(--line);
-  --color-chip: var(--chip);
-
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-tint: var(--accent-tint);
-  --color-accent-text: var(--accent-text);
-  --color-accent-border: var(--accent-border);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-strong-hover: var(--accent-strong-hover);
-  --color-on-accent: var(--on-accent);
-
-  --color-info: var(--info);
-  --color-success: var(--success);
-  --color-progress: var(--progress);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
-  --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
-  --color-danger-text: var(--danger-text);
-
-  --radius-panel: 13px;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
 body {
   background: var(--canvas);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 0.875rem; /* 14 px; crece si la persona agranda la letra del navegador */
+}
+
+/* Texto solo para lectores de pantalla: no se ve, pero se lee. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 /* Accesibilidad: foco visible en todos los controles (NEX-DOC-007 §3 y §21). */
@@ -148,19 +144,6 @@ body {
   display: none;
 }
 
-/* Detalle al completar una tarea (Celebration, 2026-12-01). */
-@keyframes taskin-pop {
-  0% { transform: scale(0.6); opacity: 0; }
-  35% { transform: scale(1.06); opacity: 1; }
-  80% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(1); opacity: 0; }
-}
-@keyframes taskin-spark {
-  0% { transform: rotate(var(--spark-angle)) translateY(0) scale(1); opacity: 1; }
-  100% { transform: rotate(var(--spark-angle)) translateY(-26px) scale(0.2); opacity: 0; }
-}
-.taskin-pop { animation: taskin-pop 1.4s ease-out both; }
-.taskin-spark { animation: taskin-spark 0.7s ease-out both; }
 /* El contenido recibe el foco al saltar a él, pero no es un control: sin marco. */
 main:focus-visible {
   outline: none;
@@ -187,6 +170,4 @@ main:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; }
-  .taskin-pop { animation: none; }
-  .taskin-spark { display: none; }
 }

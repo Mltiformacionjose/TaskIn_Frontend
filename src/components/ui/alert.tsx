@@ -1,11 +1,12 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import styles from "./alert.module.css";
 
 export type AlertTone = "danger" | "success";
 
 const tones: Record<AlertTone, string> = {
-  danger: "border-danger/40 bg-danger-soft text-danger-text",
-  success: "border-success/40 bg-success/10 text-fg",
+  danger: styles.danger,
+  success: styles.success,
 };
 
 type AlertProps = HTMLAttributes<HTMLDivElement> & {
@@ -21,7 +22,7 @@ export function Alert({ tone = "danger", className, ...props }: AlertProps) {
   return (
     <div
       role={tone === "danger" ? "alert" : "status"}
-      className={cn("mb-[17px] rounded-lg border px-3.5 py-3 text-sm leading-normal", tones[tone], className)}
+      className={cn(styles.alert, tones[tone], className)}
       {...props}
     />
   );

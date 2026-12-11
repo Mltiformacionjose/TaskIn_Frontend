@@ -1,0 +1,52 @@
+.page {
+  background-color: var(--canvas);
+  flex-direction: column;
+  min-height: 100vh;
+  display: flex;
+}
+
+.header {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+}
+
+.headerContent {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  display: flex;
+}
+
+@media (width >= 40rem) {
+  .headerContent {
+    padding-inline: 1.5rem;
+  }
+}
+
+.brand {
+  letter-spacing: .04em;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: var(--leading-lg);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: 3rem;
+  padding-inline: 1rem;
+}
+
+@media (width >= 40rem) {
+  .main {
+    padding-inline: 1.5rem;
+  }
+}

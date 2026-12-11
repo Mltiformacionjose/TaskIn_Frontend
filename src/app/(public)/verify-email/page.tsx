@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AuthCard } from "@/features/auth/auth-card";
 import { VerifyEmailScreen } from "@/features/auth/verify-email-screen";
+import shared from "@/styles/shared.module.css";
 
 export const metadata: Metadata = { title: "Confirmar correo · TaskIn" };
 
@@ -14,14 +15,14 @@ export default function VerifyEmailPage({ searchParams }: PageProps<"/verify-ema
       title="Confirmar el correo"
       description="El enlace sirve una sola vez y caduca a las 24 horas."
       footer={
-        <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+        <Link href="/login" className={shared.link}>
           ← Ir al inicio de sesión
         </Link>
       }
       note="Puedes usar TaskIn mientras tanto; confirmar el correo te asegura poder recuperar la cuenta."
     >
       {/* Con Cache Components la consulta es un dato de la petición: se lee dentro de Suspense. */}
-      <Suspense fallback={<p role="status" className="text-muted">Cargando…</p>}>
+      <Suspense fallback={<p role="status" className={shared.muted}>Cargando…</p>}>
         <VerifyForm searchParams={searchParams} />
       </Suspense>
     </AuthCard>

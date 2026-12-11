@@ -12,6 +12,7 @@ import { InviteForm } from "./participants/invite-form";
 import { MembersPanel } from "./participants/members-panel";
 import { OwnerInfo, PendingPanel } from "./participants/pending-panel";
 import { canManageParticipants, useParticipants } from "./participants/use-participants";
+import styles from "./participants-screen.module.css";
 
 /**
  * WF-005 Gestionar participantes (RF-11, RF-12, RF-14, RF-15). Solo para el propietario de una
@@ -42,8 +43,8 @@ export function ParticipantsScreen({ listId }: { listId: number }) {
     <>
       <ParticipantsHeader list={list} />
       {actionError && <Alert>{actionError}</Alert>}
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
-        <div className="flex flex-col gap-5">
+      <div className={styles.layout}>
+        <div className={styles.column}>
           <Panel title="Invitar a una persona" description="Busca a un usuario registrado por correo electrónico o nombre de usuario.">
             <InviteForm listId={list.id} onInvited={reload} />
           </Panel>
@@ -61,11 +62,11 @@ function ParticipantsHeader({ list }: { list: TaskList }) {
     <PageHeader
       eyebrow={
         <>
-          <Link href="/lists" className="hover:underline">
+          <Link href="/lists" className={styles.crumbLink}>
             Mis listas
           </Link>{" "}
           /{" "}
-          <Link href={`/lists/${list.id}`} className="hover:underline">
+          <Link href={`/lists/${list.id}`} className={styles.crumbLink}>
             {list.name}
           </Link>
         </>

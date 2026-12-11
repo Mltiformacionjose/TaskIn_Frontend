@@ -1,0 +1,72 @@
+.region {
+  pointer-events: none;
+  inset-inline: 1rem;
+  z-index: 50;
+  justify-content: flex-end;
+  display: flex;
+  position: fixed;
+  bottom: 5rem;
+}
+
+@media (width >= 48rem) {
+  .region {
+    inset-inline: auto;
+    right: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .region {
+    bottom: 1.5rem;
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 22px 75px var(--shadow);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: .75rem;
+  align-items: center;
+  gap: .75rem;
+  padding-block: .75rem;
+  padding-inline: 1rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+.error {
+  border-color: color-mix(in oklab, var(--danger) 40%, transparent);
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.info {
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  color: var(--fg);
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.close {
+  cursor: pointer;
+  color: var(--muted);
+  border-radius: .375rem;
+  padding-inline: .375rem;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--fg);
+  }
+}

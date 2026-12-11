@@ -10,6 +10,7 @@ import { ListHeader } from "./detail/list-header";
 import { ListDetailsPanel, MembersPanel } from "./detail/list-side-panels";
 import { ListTasksPanel } from "./detail/list-tasks-panel";
 import { useListDetail } from "./detail/use-list-detail";
+import styles from "./list-detail-screen.module.css";
 
 /**
  * WF-003 Detalle de lista (RF-21, RF-23, RF-24): resumen, tareas filtradas por estado y por
@@ -32,7 +33,7 @@ export function ListDetailScreen({ listId }: { listId: number }) {
     <>
       <ListHeader list={list} isOwner={isOwner} taskCount={all.length} onSaved={() => detail.refresh()} />
 
-      <section aria-label="Resumen de la lista" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-[18px] [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
+      <section aria-label="Resumen de la lista" className={styles.stats}>
         <StatCard label="Tareas totales" value={all.length} hint="En esta lista" />
         <StatCard label="Completadas" value={done} hint={`${percentOf(done, all.length)} % del total`} />
         <StatCard label="Pendientes" value={all.length - done} hint="Por hacer o en curso" />
@@ -40,11 +41,11 @@ export function ListDetailScreen({ listId }: { listId: number }) {
 
       {detail.actionError && <Alert>{detail.actionError}</Alert>}
 
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.9fr)_minmax(250px,0.8fr)]">
+      <div className={styles.layout}>
         <ListTasksPanel list={list} members={members} all={all} currentUserId={user.id} detail={detail} />
 
         {/* Debajo de las tareas (tableta): Participantes y Detalles en dos columnas y el historial a lo ancho. */}
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @2xl:grid-flow-row-dense @2xl:grid-cols-2 @2xl:[&>*:nth-child(2)]:col-span-2 @4xl:grid-cols-[minmax(0,1fr)] @4xl:[&>*:nth-child(2)]:col-span-1">
+        <div className={styles.side}>
           <MembersPanel list={list} members={members} currentUserId={user.id} canManage={shared && isOwner} />
           <ActivityPanel listId={list.id} refreshKey={detail.version} />
           <ListDetailsPanel list={list} members={members} currentUserId={user.id} />

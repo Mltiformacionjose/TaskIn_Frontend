@@ -12,6 +12,8 @@ import { getTasks } from "@/services/tasks";
 import type { ListMember, Task, TaskList } from "@/types/api";
 import { parseAssignee, type AssigneeFilter, type StatusFilter } from "./list-detail-model";
 import type { useListDetail } from "./use-list-detail";
+import shared from "@/styles/shared.module.css";
+import styles from "./list-tasks-panel.module.css";
 
 type Detail = ReturnType<typeof useListDetail>;
 
@@ -31,7 +33,7 @@ export function ListTasksPanel({ list, members, all, currentUserId, detail }: Li
       title="Tareas"
       description="Ordenadas por fecha de vencimiento; las que no tienen fecha, al final."
       actions={
-        <div className="flex flex-wrap justify-end gap-2.5">
+        <div className={styles.actions}>
           <ExportCalendarButton
             calendarName={`TaskIn · ${list.name}`}
             filename={`taskin-lista-${list.id}.ics`}
@@ -41,7 +43,7 @@ export function ListTasksPanel({ list, members, all, currentUserId, detail }: Li
         </div>
       }
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={styles.toolbar}>
         <Segmented label="Vista de las tareas" value={detail.view} onChange={detail.setView} options={VIEW_OPTIONS} />
         <TaskFilters
           filter={detail.filter}
@@ -69,7 +71,7 @@ type TaskFiltersProps = {
 
 function TaskFilters({ filter, onFilter, assignee, onAssignee, members, currentUserId }: TaskFiltersProps) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={styles.filters}>
       <Segmented
         label="Filtrar por estado"
         value={filter}
@@ -99,7 +101,7 @@ function TaskResults({ detail, all, members }: { detail: Detail; all: Task[]; me
   const tasks = detail.visibleTasks(load.data, all);
   if (tasks.length === 0 && detail.view !== "calendar") {
     return (
-      <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">
+      <p className={shared.empty}>
         {all.length === 0 ? "Esta lista aún no tiene tareas. Crea la primera con «Nueva tarea»." : "No hay tareas con estos filtros."}
       </p>
     );

@@ -1,0 +1,24 @@
+.layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 1.25rem;
+  display: grid;
+}
+
+@container (width >= 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, .9fr);
+  }
+}
+
+.column {
+  flex-direction: column;
+  gap: 1.25rem;
+  display: flex;
+}
+
+@media (hover: hover) {
+  .crumbLink:hover {
+    text-decoration-line: underline;
+  }
+}

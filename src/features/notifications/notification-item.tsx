@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatMoment } from "@/lib/dates";
 import type { Notification } from "@/types/api";
+import styles from "./notification-item.module.css";
 
 /** Texto de cada tipo de aviso (NEX-DOC-001 §7, alcance del MVP). */
 export function describe(n: Notification): { glyph: string; title: string; text: string; kind: string; href?: string; cta?: string } {
@@ -45,33 +46,33 @@ export function NotificationItem({ notification, onToggle }: { notification: Not
   return (
     <li
       className={cn(
-        "flex flex-wrap items-start gap-[13px] rounded-xl border p-4",
-        unread ? "border-accent-border bg-accent-tint" : "border-line bg-panel-2",
+        styles.item,
+        unread ? styles.unread : styles.read,
       )}
     >
       <span
         aria-hidden="true"
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] bg-panel text-lg text-accent-text"
+        className={styles.icon}
       >
         {info.glyph}
       </span>
-      <div className="min-w-0 flex-1">
-        <strong className="block text-sm">
+      <div className={styles.body}>
+        <strong className={styles.title}>
           {info.title}
           {unread && <span className="sr-only"> (sin leer)</span>}
         </strong>
-        <p className="mt-1 text-sm text-fg">{info.text}</p>
-        <small className="mt-1 block text-xs text-muted">
+        <p className={styles.text}>{info.text}</p>
+        <small className={styles.time}>
           {formatMoment(notification.created_at)} · {info.kind}
         </small>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className={styles.actions}>
         {info.href && (
-          <Link href={info.href} className="rounded-[9px] px-3 py-2 text-xs font-bold text-accent-text underline underline-offset-2 hover:decoration-2">
+          <Link href={info.href} className={styles.openLink}>
             {info.cta}
           </Link>
         )}
-        <Button variant="ghost" className="px-3 py-2" onClick={() => onToggle(unread)}>
+        <Button variant="ghost" onClick={() => onToggle(unread)}>
           {unread ? "Marcar como leída" : "Marcar como no leída"}
         </Button>
       </div>

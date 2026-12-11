@@ -9,6 +9,7 @@ import { DeleteAccountForm } from "./delete-account-form";
 import { PasswordForm } from "./password-form";
 import { AppearanceSetting, NotificationSettings, ShortcutsSetting } from "./preferences";
 import { ProfileForm } from "./profile-form";
+import styles from "./settings-screen.module.css";
 
 /** WF-010 Ajustes (RF-02, RF-04, RF-05, RF-07, RF-27, RF-36): avisos, vencimientos, cuenta, contraseña, sesión y baja. */
 export function SettingsScreen() {
@@ -17,7 +18,7 @@ export function SettingsScreen() {
   return (
     <>
       <PageHeader eyebrow="Cuenta" title="Ajustes" description="Configura tus preferencias de TaskIn." />
-      <div className="grid max-w-3xl gap-5">
+      <div className={styles.screen}>
         <Panel title="Notificaciones" description="Controla cómo recibes avisos relacionados con tus listas y tareas.">
           <NotificationSettings />
         </Panel>
@@ -37,17 +38,17 @@ export function SettingsScreen() {
           <PasswordForm />
         </Panel>
         <Panel title="Sesión" description="Protege el acceso a tu cuenta.">
-          <div className="flex items-center justify-between gap-5 border-b border-line pb-4">
+          <div className={styles.row}>
             <div>
-              <p className="text-sm font-semibold">Duración de sesión</p>
-              <p className="mt-1 text-xs text-muted">Las sesiones caducan siete días después del inicio de sesión.</p>
+              <p className={styles.label}>Duración de sesión</p>
+              <p className={styles.hint}>Las sesiones caducan siete días después del inicio de sesión.</p>
             </div>
-            <span className="text-sm text-muted">7 días</span>
+            <span className={styles.value}>7 días</span>
           </div>
-          <div className="flex items-center justify-between gap-5 pt-4">
+          <div className={styles.lastRow}>
             <div>
-              <p className="text-sm font-semibold">Cerrar sesión</p>
-              <p className="mt-1 text-xs text-muted">Finaliza la sesión en este dispositivo.</p>
+              <p className={styles.label}>Cerrar sesión</p>
+              <p className={styles.hint}>Finaliza la sesión en este dispositivo.</p>
             </div>
             <Button variant="secondary" onClick={logout}>
               Cerrar sesión

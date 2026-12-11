@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/field";
 import { LIMITS, validateLogin } from "@/lib/validation";
 import { requestPasswordReset } from "@/services/auth";
 import { errorMessage } from "@/services/errors";
+import styles from "./forgot-password-form.module.css";
 
 type ForgotState = { email: string; error?: string; formError?: string; sent?: boolean };
 
@@ -51,7 +52,7 @@ export function ForgotPasswordForm() {
         error={state.error}
         required
       />
-      <Button type="submit" className="mt-[5px] w-full" disabled={pending}>
+      <Button type="submit" className={styles.submit} disabled={pending}>
         {pending ? "Enviando…" : "Enviar instrucciones"}
       </Button>
     </form>

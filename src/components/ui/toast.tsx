@@ -2,7 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { errorMessage } from "@/services/errors";
+import { cn } from "@/lib/cn";
 import { Button } from "./button";
+import styles from "./toast.module.css";
 
 type ToastAction = {
   label: string;
@@ -68,11 +70,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <div
-        role="status"
-        aria-live="polite"
-        className="pointer-events-none fixed inset-x-4 bottom-20 z-50 flex justify-end md:inset-x-auto md:right-6 lg:bottom-6"
-      >
+      <div role="status" aria-live="polite" className={styles.region}>
         {toast && (
           <div
             key={toast.id}
@@ -88,14 +86,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             onMouseLeave={() => {
               hovered.current = false;
             }}
-            className={
-              "pointer-events-auto flex w-full max-w-[460px] items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-[0_22px_75px_var(--shadow)] " +
-              (toast.tone === "danger" ? "border-danger/40 bg-danger-soft text-danger-text" : "border-line bg-panel-2 text-fg")
-            }
+            className={cn(styles.toast, toast.tone === "danger" ? styles.error : styles.info)}
           >
-            <p className="min-w-0 flex-1 leading-normal">{toast.message}</p>
+            <p className={styles.message}>{toast.message}</p>
             {toast.action && (
-              <Button variant="secondary" className="px-3 py-2" onClick={runAction} disabled={pending}>
+              <Button variant="secondary" onClick={runAction} disabled={pending}>
                 {pending ? "Un momento…" : toast.action.label}
               </Button>
             )}
@@ -103,7 +98,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={close}
               aria-label="Cerrar aviso"
-              className="cursor-pointer rounded-md px-1.5 text-lg leading-none text-muted hover:text-fg"
+              className={styles.close}
             >
               ×
             </button>

@@ -1,0 +1,39 @@
+.who {
+  font-weight: 600;
+}
+
+.role {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.list {
+  flex-direction: column;
+  display: flex;
+}
+
+.item {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+  padding-block: .625rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.item:last-child {
+  border-bottom-style: solid;
+  border-bottom-width: 0;
+}
+
+.time {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}

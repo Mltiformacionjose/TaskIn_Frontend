@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonClasses } from "@/components/ui/button";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "TaskIn · Tus tareas y las de tu equipo, en un solo sitio",
@@ -67,11 +68,11 @@ const STEPS = [
 /** Captura de la aplicación en el tema activo, dentro de un marco de ventana. */
 function Shot({ name, alt, preload = false }: { name: string; alt: string; preload?: boolean }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-panel shadow-[0_24px_60px_-20px_var(--shadow)]">
-      <div aria-hidden="true" className="flex gap-1.5 border-b border-line px-3 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-line" />
-        <span className="h-2.5 w-2.5 rounded-full bg-line" />
-        <span className="h-2.5 w-2.5 rounded-full bg-line" />
+    <div className={styles.shot}>
+      <div aria-hidden="true" className={styles.shotBar}>
+        <span className={styles.shotDot} />
+        <span className={styles.shotDot} />
+        <span className={styles.shotDot} />
       </div>
       <Image
         src={`/landing/${name}-oscuro.png`}
@@ -80,7 +81,7 @@ function Shot({ name, alt, preload = false }: { name: string; alt: string; prelo
         height={900}
         sizes="(min-width: 1024px) 960px, 100vw"
         preload={preload}
-        className="only-dark h-auto w-full"
+        className={`${styles.shotImage} only-dark`}
       />
       <Image
         src={`/landing/${name}-claro.png`}
@@ -89,7 +90,7 @@ function Shot({ name, alt, preload = false }: { name: string; alt: string; prelo
         height={900}
         sizes="(min-width: 1024px) 960px, 100vw"
         preload={preload}
-        className="only-light h-auto w-full"
+        className={`${styles.shotImage} only-light`}
       />
     </div>
   );
@@ -97,16 +98,16 @@ function Shot({ name, alt, preload = false }: { name: string; alt: string; prelo
 
 export default function WelcomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <header className="border-b border-line">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <p className="text-lg font-extrabold tracking-[0.04em]">TASKIN</p>
-          <nav aria-label="Cuenta" className="flex items-center gap-2">
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div className={styles.headerContent}>
+          <p className={styles.brand}>TASKIN</p>
+          <nav aria-label="Cuenta" className={styles.nav}>
             <Link href="/login" className={buttonClasses("ghost")}>
               Iniciar sesión
             </Link>
             {/* En móviles estrechos no cabe junto a «Iniciar sesión»; el mismo botón está en la portada, justo debajo. */}
-            <span className="max-[419px]:hidden">
+            <span className={styles.wideOnly}>
               <Link href="/register" className={buttonClasses("primary")}>
                 Crear una cuenta
               </Link>
@@ -115,31 +116,31 @@ export default function WelcomePage() {
         </div>
       </header>
 
-      <main id="contenido" tabIndex={-1} className="flex-1">
+      <main id="contenido" tabIndex={-1} className={styles.main}>
         <section
           aria-labelledby="hero-title"
-          className="bg-[radial-gradient(circle_at_50%_0%,var(--glow)_0,var(--canvas)_60%)]"
+          className={styles.hero}
         >
-          <div className="mx-auto w-full max-w-6xl px-4 pt-14 pb-16 text-center sm:px-6 sm:pt-20">
-            <p className="text-xs font-extrabold tracking-[0.09em] text-accent-text uppercase">
+          <div className={styles.heroContent}>
+            <p className={styles.eyebrow}>
               Organización personal y en equipo
             </p>
-            <h1 id="hero-title" className="mx-auto mt-4 max-w-3xl text-4xl leading-tight font-bold tracking-[-0.03em] sm:text-5xl">
+            <h1 id="hero-title" className={styles.title}>
               Tus tareas y las de tu equipo, en un solo sitio
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className={styles.lead}>
               Crea listas, reparte tareas con responsables y fechas, y mira de un vistazo qué está pendiente y qué se
               retrasa. Sin instalar nada: funciona en el navegador.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/register" className={buttonClasses("primary", "px-6 py-3.5 text-sm")}>
+            <div className={styles.actions}>
+              <Link href="/register" className={buttonClasses("primary", styles.bigButton)}>
                 Crear una cuenta
               </Link>
-              <Link href="/login" className={buttonClasses("secondary", "px-6 py-3.5 text-sm")}>
+              <Link href="/login" className={buttonClasses("secondary", styles.bigButton)}>
                 Ya tengo cuenta
               </Link>
             </div>
-            <div className="mx-auto mt-12 max-w-5xl text-left sm:mt-16">
+            <div className={styles.heroShot}>
               <Shot
                 name="inicio"
                 preload
@@ -149,41 +150,41 @@ export default function WelcomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="features-title" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="features-title" className="text-center text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+        <section aria-labelledby="features-title" className={styles.section}>
+          <h2 id="features-title" className={styles.sectionTitle}>
             Qué puedes hacer con TaskIn
           </h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={styles.features}>
             {FEATURES.map((f) => (
-              <li key={f.title} className="rounded-xl border border-line bg-panel p-6">
+              <li key={f.title} className={styles.card}>
                 <span
                   aria-hidden="true"
-                  className="grid h-10 w-10 place-items-center rounded-[9px] bg-accent-tint text-accent-text"
+                  className={styles.featureIcon}
                 >
                   {f.glyph}
                 </span>
-                <h3 className="mt-4 text-base font-bold">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
+                <h3 className={styles.cardTitle}>{f.title}</h3>
+                <p className={styles.cardText}>{f.text}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="showcase-title" className="border-y border-line bg-panel-2">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-            <h2 id="showcase-title" className="text-center text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+        <section aria-labelledby="showcase-title" className={styles.band}>
+          <div className={styles.section}>
+            <h2 id="showcase-title" className={styles.sectionTitle}>
               Hecha para trabajar en grupo
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted sm:text-base">
+            <p className={styles.sectionLead}>
               Cada lista compartida tiene sus responsables, su historial de cambios y sus propias estadísticas.
             </p>
-            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className={styles.shots}>
               <figure>
                 <Shot
                   name="kanban"
                   alt="Lista compartida en vista kanban, con las tareas repartidas en Por hacer, En progreso y Hecha"
                 />
-                <figcaption className="mt-3 text-center text-sm text-muted">
+                <figcaption className={styles.caption}>
                   Tablero kanban de una lista compartida
                 </figcaption>
               </figure>
@@ -192,12 +193,12 @@ export default function WelcomePage() {
                   name="estadisticas"
                   alt="Pantalla de estadísticas con el cumplimiento del periodo y la evolución semanal"
                 />
-                <figcaption className="mt-3 text-center text-sm text-muted">Estadísticas de cumplimiento</figcaption>
+                <figcaption className={styles.caption}>Estadísticas de cumplimiento</figcaption>
               </figure>
             </div>
-            <ul aria-label="También incluye" className="mt-10 flex flex-wrap justify-center gap-2.5">
+            <ul aria-label="También incluye" className={styles.chips}>
               {EXTRAS.map((e) => (
-                <li key={e} className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-sm">
+                <li key={e} className={styles.chip}>
                   {e}
                 </li>
               ))}
@@ -205,30 +206,30 @@ export default function WelcomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="steps-title" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="steps-title" className="text-center text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+        <section aria-labelledby="steps-title" className={styles.section}>
+          <h2 id="steps-title" className={styles.sectionTitle}>
             Empieza en tres pasos
           </h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          <ol className={styles.steps}>
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-xl border border-line bg-panel p-6">
+              <li key={s.title} className={styles.card}>
                 <span
                   aria-hidden="true"
-                  className="grid h-9 w-9 place-items-center rounded-full bg-accent-strong text-sm font-bold text-on-accent"
+                  className={styles.stepNumber}
                 >
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-base font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+                <h3 className={styles.cardTitle}>{s.title}</h3>
+                <p className={styles.cardText}>{s.text}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-12 rounded-2xl border border-accent-border bg-accent-tint px-6 py-10 text-center">
-            <h2 className="text-2xl font-bold tracking-[-0.02em]">Empieza a organizarte hoy</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+          <div className={styles.cta}>
+            <h2 className={styles.ctaTitle}>Empieza a organizarte hoy</h2>
+            <p className={styles.ctaText}>
               Crear una cuenta lleva un minuto. Tus listas personales son solo tuyas hasta que decidas compartirlas.
             </p>
-            <Link href="/register" className={buttonClasses("primary", "mt-6 px-6 py-3.5 text-sm")}>
+            <Link href="/register" className={buttonClasses("primary", styles.ctaButton)}>
               Crear una cuenta
             </Link>
           </div>

@@ -1,0 +1,87 @@
+.backLink {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .backLink:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .crumbLink:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 1.25rem;
+  display: grid;
+}
+
+@container (width >= 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, .9fr);
+  }
+}
+
+.retry {
+  margin-left: .5rem;
+}
+
+.tips {
+  flex-direction: column;
+  gap: 1rem;
+  display: flex;
+}
+
+.tip {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+  align-items: center;
+  gap: 13px;
+  padding-block: .75rem;
+  display: flex;
+}
+
+.tipIcon {
+  background-color: var(--panel-2);
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--accent-text);
+  border-radius: 9px;
+  place-items: center;
+  font-size: 1.125rem;
+  line-height: var(--leading-lg);
+  display: grid;
+}
+
+.tipTitle {
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: block;
+}
+
+.tipText {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.note {
+  color: var(--muted);
+  margin-top: .75rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.help {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}

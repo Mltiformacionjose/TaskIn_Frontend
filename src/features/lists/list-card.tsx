@@ -3,12 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { Pill } from "@/components/ui/pill";
 import type { ListSummary } from "@/types/api";
 import { LIST_TYPE_LABEL, listDescription, plural, progress } from "./list-summary";
+import styles from "./list-card.module.css";
 
 function ListIcon() {
   return (
     <span
       aria-hidden="true"
-      className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] bg-panel-2 text-lg text-accent-text"
+      className={styles.icon}
     >
       ▤
     </span>
@@ -18,8 +19,8 @@ function ListIcon() {
 function ProgressBar({ value }: { value: number }) {
   // Decorativa: el mismo dato se lee en el texto de recuentos.
   return (
-    <div aria-hidden="true" className="h-[5px] overflow-hidden rounded-[9px] bg-chip">
-      <span className="block h-full rounded-[9px] bg-accent" style={{ width: `${value}%` }} />
+    <div aria-hidden="true" className={styles.progress}>
+      <span className={styles.progressBar} style={{ width: `${value}%` }} />
     </div>
   );
 }
@@ -27,7 +28,7 @@ function ProgressBar({ value }: { value: number }) {
 function Counts({ list }: { list: ListSummary }) {
   const pending = list.task_count - list.done_count;
   return (
-    <p className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
+    <p className={styles.counts}>
       <span>{plural(list.task_count, "tarea")}</span>
       <span>{plural(list.done_count, "completada")}</span>
       <span>{plural(pending, "pendiente")}</span>
@@ -37,9 +38,9 @@ function Counts({ list }: { list: ListSummary }) {
 
 function Tags({ list }: { list: ListSummary }) {
   return (
-    <span className="flex flex-wrap items-center gap-2">
+    <span className={styles.tags}>
       <Badge>{LIST_TYPE_LABEL[list.list_type]}</Badge>
-      {list.is_default && <Pill className="py-1">Por defecto</Pill>}
+      {list.is_default && <Pill>Por defecto</Pill>}
     </span>
   );
 }
@@ -51,20 +52,20 @@ function Tags({ list }: { list: ListSummary }) {
  */
 export function ListCard({ list }: { list: ListSummary }) {
   return (
-    <article className="relative flex min-h-[210px] flex-col rounded-xl border border-line bg-panel p-5 transition-colors hover:border-accent-border">
+    <article className={styles.card}>
       <ListIcon />
-      <h3 className="mt-4 mb-2.5 text-[15px] font-bold">
-        <Link href={`/lists/${list.id}`} className="after:absolute after:inset-0 after:rounded-xl">
+      <h3 className={styles.title}>
+        <Link href={`/lists/${list.id}`} className={styles.cardLink}>
           {list.name}
         </Link>
       </h3>
       <Tags list={list} />
-      <p className="mt-3 mb-3.5 text-sm leading-normal text-fg">{listDescription(list)}</p>
-      <div className="mt-auto flex flex-col gap-2">
+      <p className={styles.description}>{listDescription(list)}</p>
+      <div className={styles.footer}>
         <ProgressBar value={progress(list)} />
         <Counts list={list} />
         {list.list_type === "shared" && (
-          <p className="text-xs text-muted">{plural(list.member_count, "participante")}</p>
+          <p className={styles.meta}>{plural(list.member_count, "participante")}</p>
         )}
       </div>
     </article>
@@ -74,25 +75,25 @@ export function ListCard({ list }: { list: ListSummary }) {
 /** Fila de WF-002 (vista Lista): la misma información, en una línea. */
 export function ListRow({ list }: { list: ListSummary }) {
   return (
-    <li className="relative grid items-center gap-x-4 gap-y-2 border-b border-line px-2 py-4 transition-colors hover:bg-panel-2 md:grid-cols-[minmax(200px,1.6fr)_minmax(150px,0.8fr)_minmax(220px,1.2fr)]">
-      <div className="flex min-w-0 items-center gap-[13px]">
+    <li className={styles.row}>
+      <div className={styles.rowMain}>
         <ListIcon />
-        <div className="min-w-0">
-          <h3 className="truncate text-sm font-bold">
-            <Link href={`/lists/${list.id}`} className="after:absolute after:inset-0">
+        <div className={styles.rowText}>
+          <h3 className={styles.rowTitle}>
+            <Link href={`/lists/${list.id}`} className={styles.rowLink}>
               {list.name}
             </Link>
           </h3>
-          <p className="truncate text-xs text-muted">{listDescription(list)}</p>
+          <p className={styles.rowDescription}>{listDescription(list)}</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={styles.tags}>
         <Tags list={list} />
         {list.list_type === "shared" && (
-          <span className="text-xs text-muted">{plural(list.member_count, "participante")}</span>
+          <span className={styles.meta}>{plural(list.member_count, "participante")}</span>
         )}
       </div>
-      <div className="flex flex-col gap-2">
+      <div className={styles.rowSide}>
         <ProgressBar value={progress(list)} />
         <Counts list={list} />
       </div>

@@ -2,14 +2,15 @@ import Link from "next/link";
 import type { ListMember } from "@/types/api";
 import { Assignees, DueDate, StatusSelect } from "./task-bits";
 import { taskHref, type OnChanged, type ViewProps, type ViewTask } from "./view-model";
+import styles from "./task-list-view.module.css";
 
 /** Vista Lista (WF-003): una tabla con una fila por tarea. */
 export function TaskListView({ tasks, members, showList, onChanged }: ViewProps) {
   return (
-    <div className="relative overflow-x-auto">
-      <table className="w-full min-w-[560px] text-sm">
-        <thead className="text-xs text-muted">
-          <tr className="border-b border-line text-left">
+    <div className={styles.scroller}>
+      <table className={styles.table}>
+        <thead className={styles.head}>
+          <tr className={styles.headRow}>
             <Heading>TAREA</Heading>
             {showList && <Heading>LISTA</Heading>}
             {members && <Heading>RESPONSABLES</Heading>}
@@ -29,7 +30,7 @@ export function TaskListView({ tasks, members, showList, onChanged }: ViewProps)
 
 function Heading({ children }: { children: string }) {
   return (
-    <th scope="col" className="pb-2.5 font-normal">
+    <th scope="col" className={styles.headCell}>
       {children}
     </th>
   );
@@ -39,22 +40,22 @@ type RowProps = { task: ViewTask; members?: ListMember[]; showList?: boolean; on
 
 function TaskRow({ task, members, showList, onChanged }: RowProps) {
   return (
-    <tr className="border-b border-line last:border-b-0">
-      <td className="py-3 pr-3">
-        <Link href={taskHref(task)} className="font-semibold hover:underline">
+    <tr className={styles.row}>
+      <td className={styles.cell}>
+        <Link href={taskHref(task)} className={styles.titleLink}>
           {task.title}
         </Link>
       </td>
-      {showList && <td className="py-3 pr-3 text-muted">{task.list_name}</td>}
+      {showList && <td className={styles.mutedCell}>{task.list_name}</td>}
       {members && (
-        <td className="py-3 pr-3">
+        <td className={styles.cell}>
           <Assignees task={task} members={members} />
         </td>
       )}
-      <td className="py-3 pr-3 whitespace-nowrap">
+      <td className={styles.nowrapCell}>
         <DueDate task={task} />
       </td>
-      <td className="py-3">
+      <td className={styles.lastCell}>
         <StatusSelect task={task} onChanged={onChanged} />
       </td>
     </tr>

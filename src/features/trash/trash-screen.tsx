@@ -11,6 +11,7 @@ import { useLoad } from "@/hooks/use-load";
 import { errorMessage } from "@/services/errors";
 import { getTrash } from "@/services/lists";
 import { Empty, ListRow, TaskRow, type Restore } from "./trash-rows";
+import styles from "./trash-screen.module.css";
 
 type Trash = Awaited<ReturnType<typeof getTrash>>;
 
@@ -58,16 +59,16 @@ export function TrashScreen() {
 /** Listas y tareas de la papelera, cada grupo en su panel. */
 function TrashPanels({ trash, currentUserId, restore }: { trash: Trash; currentUserId: number; restore: Restore }) {
   return (
-    <div className="grid gap-5">
+    <div className={styles.panels}>
       <Panel
         title="Listas"
         description="Tus listas eliminadas. Vuelven con sus tareas y participantes."
-        actions={<span className="text-sm whitespace-nowrap text-muted">{plural(trash.lists.length, "lista")}</span>}
+        actions={<span className={styles.count}>{plural(trash.lists.length, "lista")}</span>}
       >
         {trash.lists.length === 0 ? (
           <Empty>No tienes listas en la papelera.</Empty>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className={styles.list}>
             {trash.lists.map((list) => (
               <ListRow key={list.id} list={list} restore={restore} />
             ))}
@@ -77,18 +78,18 @@ function TrashPanels({ trash, currentUserId, restore }: { trash: Trash; currentU
       <Panel
         title="Tareas"
         description="Tareas eliminadas de tus listas. Cualquier participante puede recuperarlas."
-        actions={<span className="text-sm whitespace-nowrap text-muted">{plural(trash.tasks.length, "tarea")}</span>}
+        actions={<span className={styles.count}>{plural(trash.tasks.length, "tarea")}</span>}
       >
         {trash.tasks.length === 0 ? (
           <Empty>No hay tareas en la papelera.</Empty>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className={styles.list}>
             {trash.tasks.map((task) => (
               <TaskRow key={task.id} task={task} currentUserId={currentUserId} restore={restore} />
             ))}
           </ul>
         )}
-        <p className="mt-4 text-xs leading-normal text-muted">
+        <p className={styles.note}>
           Las tareas de una lista que está en la papelera no aparecen aquí: vuelven al recuperar la lista.
         </p>
       </Panel>

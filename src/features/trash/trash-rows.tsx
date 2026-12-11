@@ -9,6 +9,8 @@ import { formatLocalDate, formatMoment } from "@/lib/dates";
 import { restoreList } from "@/services/lists";
 import { restoreTask } from "@/services/tasks";
 import type { TrashList, TrashTask } from "@/types/api";
+import shared from "@/styles/shared.module.css";
+import styles from "./trash-rows.module.css";
 
 /** Ejecuta la recuperación y muestra `done` (o el error) encima de la papelera. */
 export type Restore = (action: () => Promise<unknown>, done: ReactNode) => Promise<void>;
@@ -29,10 +31,10 @@ function Row({
 }) {
   const [pending, setPending] = useState(false);
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-panel-2 p-4">
-      <div className="min-w-0 flex-1 basis-56">
-        <strong className="block text-sm break-words">{title}</strong>
-        <small className="text-xs leading-normal text-muted">{details}</small>
+    <li className={styles.row}>
+      <div className={styles.rowText}>
+        <strong className={styles.name}>{title}</strong>
+        <small className={styles.meta}>{details}</small>
       </div>
       {badge && <Badge>{badge}</Badge>}
       <Button
@@ -55,7 +57,7 @@ function Row({
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">{children}</p>;
+  return <p className={shared.empty}>{children}</p>;
 }
 
 /** «hace 5 minutos», «ayer», «el 12 nov 2026». */
@@ -81,7 +83,7 @@ export function ListRow({ list, restore }: { list: TrashList; restore: Restore }
           () => restoreList(list.id),
           <>
             Lista «{list.name}» recuperada.{" "}
-            <Link href={`/lists/${list.id}`} className="font-semibold underline">
+            <Link href={`/lists/${list.id}`} className={styles.strongLink}>
               Abrir la lista
             </Link>
           </>,
@@ -105,7 +107,7 @@ export function TaskRow({ task, currentUserId, restore }: { task: TrashTask; cur
       details={
         <>
           En{" "}
-          <Link href={`/lists/${task.list_id}`} className="text-accent-text underline underline-offset-2 hover:decoration-2">
+          <Link href={`/lists/${task.list_id}`} className={shared.link}>
             {task.list_name}
           </Link>{" "}
           · Eliminada por {deletedBy(task, currentUserId)} {when(task.deleted_at)} · Se borrará el {formatLocalDate(task.purge_at)}
@@ -116,7 +118,7 @@ export function TaskRow({ task, currentUserId, restore }: { task: TrashTask; cur
           () => restoreTask(task.id),
           <>
             Tarea «{task.title}» recuperada.{" "}
-            <Link href={`/lists/${task.list_id}/tasks/${task.id}`} className="font-semibold underline">
+            <Link href={`/lists/${task.list_id}/tasks/${task.id}`} className={styles.strongLink}>
               Abrir la tarea
             </Link>
           </>,

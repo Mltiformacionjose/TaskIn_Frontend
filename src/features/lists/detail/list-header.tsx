@@ -11,6 +11,7 @@ import { deleteList, leaveList, restoreList } from "@/services/lists";
 import type { TaskList } from "@/types/api";
 import { EditListDialog } from "../edit-list-dialog";
 import { LIST_TYPE_LABEL, plural } from "../list-summary";
+import styles from "./list-header.module.css";
 
 type ListHeaderProps = { list: TaskList; isOwner: boolean; taskCount: number; onSaved: () => void };
 
@@ -21,7 +22,7 @@ export function ListHeader({ list, isOwner, taskCount, onSaved }: ListHeaderProp
     <PageHeader
       eyebrow={
         <>
-          <Link href="/lists" className="hover:underline">
+          <Link href="/lists" className={styles.crumbLink}>
             Mis listas
           </Link>{" "}
           / {shared ? "Compartidas" : "Personales"}
@@ -30,7 +31,7 @@ export function ListHeader({ list, isOwner, taskCount, onSaved }: ListHeaderProp
       title={list.name}
       description={list.description ?? (list.is_default ? "Tus tareas que no pertenecen a otra lista." : undefined)}
       actions={
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className={styles.actions}>
           <Badge>{LIST_TYPE_LABEL[list.list_type]}</Badge>
           {shared && isOwner && (
             <ButtonLink href={`/lists/${list.id}/participants`} variant="secondary">

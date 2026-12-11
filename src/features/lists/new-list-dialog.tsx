@@ -5,12 +5,12 @@ import { Alert } from "@/components/ui/alert";
 import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
-import { cn } from "@/lib/cn";
 import { LIMITS, hasErrors, validateListCreate, type FieldErrors } from "@/lib/validation";
 import { ApiError, errorMessage } from "@/services/errors";
 import { createList } from "@/services/lists";
 import type { ListCreateInput, ListType, TaskList } from "@/types/api";
 import { DueDateRequiredOption } from "./due-date-option";
+import styles from "./new-list-dialog.module.css";
 
 type FormState = {
   values: ListCreateInput;
@@ -72,39 +72,35 @@ function ListForm({ onCreated, onCancel }: { onCreated: (list: TaskList) => void
         defaultValue={state.values.description ?? ""}
         error={state.errors.description}
       />
-      <fieldset className="mb-[19px]">
-        <legend className="mb-2 text-sm font-semibold">Tipo de lista</legend>
-        <div className="grid gap-2.5 sm:grid-cols-2">
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.legend}>Tipo de lista</legend>
+        <div className={styles.types}>
           {TYPES.map((type) => (
-            <label key={type.value} className="cursor-pointer">
+            <label key={type.value} className={styles.type}>
               <input
                 type="radio"
                 name="list_type"
                 value={type.value}
                 defaultChecked={state.values.list_type === type.value}
-                className="peer sr-only"
+                className="sr-only"
               />
               <span
-                className={cn(
-                  "block h-full rounded-[9px] border border-line bg-panel-2 p-[13px]",
-                  "peer-checked:border-accent peer-checked:bg-accent-tint",
-                  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
-                )}
+                className={styles.typeCard}
               >
-                <strong className="block text-sm">{type.label}</strong>
-                <small className="mt-1 block text-xs leading-normal text-muted">{type.hint}</small>
+                <strong className={styles.typeTitle}>{type.label}</strong>
+                <small className={styles.typeHint}>{type.hint}</small>
               </span>
             </label>
           ))}
         </div>
         {state.errors.list_type && (
-          <p role="alert" className="mt-[7px] text-xs text-danger-text">
+          <p role="alert" className={styles.error}>
             {state.errors.list_type}
           </p>
         )}
       </fieldset>
       <DueDateRequiredOption defaultChecked={Boolean(state.values.due_date_required)} />
-      <div className="mt-2.5 flex justify-end gap-2.5 border-t border-line pt-[18px]">
+      <div className={styles.actions}>
         <Button variant="ghost" onClick={onCancel}>
           Cancelar
         </Button>
@@ -139,12 +135,12 @@ export function NewListDialog({ onCreated }: { onCreated: (list: TaskList) => vo
       <dialog
         ref={dialogRef}
         aria-labelledby="new-list-title"
-        className="m-auto w-[min(480px,calc(100%-32px))] rounded-[17px] border border-line bg-panel p-[30px] text-fg shadow-[0_22px_75px_var(--shadow)] backdrop:bg-black/60"
+        className={styles.dialog}
       >
-        <h2 id="new-list-title" className="mb-1.5 text-xl font-bold">
+        <h2 id="new-list-title" className={styles.title}>
           Nueva lista
         </h2>
-        <p className="mb-6 text-sm leading-normal text-muted">Crea un espacio para organizar tus tareas.</p>
+        <p className={styles.description}>Crea un espacio para organizar tus tareas.</p>
         <ListForm
           key={formKey}
           onCancel={close}

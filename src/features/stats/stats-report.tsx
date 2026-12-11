@@ -8,15 +8,16 @@ import { Legend } from "./charts/chart-parts";
 import { EvolutionChart } from "./charts/evolution-chart";
 import { WeeklyChart } from "./charts/weekly-chart";
 import { ACTIONS_COLOR, COMPLETED_COLOR, CREATED_COLOR, mostlyLate, onTimeHint, OPEN_COLOR, percent } from "./stats-model";
+import styles from "./stats-report.module.css";
 
 /** El resultado de las estadísticas: totales, aviso, gráficos y repartos. */
 export function StatsReport({ data, currentUserId }: { data: Stats; currentUserId: number }) {
   return (
     <>
-      <p className="mb-4 text-sm text-muted">
+      <p className={styles.range}>
         Del {formatShortDate(data.start)} al {formatShortDate(data.end)}
       </p>
-      <section aria-label="Resumen del periodo" className="mb-5 grid grid-cols-2 gap-3 sm:gap-[18px] @2xl:grid-cols-4">
+      <section aria-label="Resumen del periodo" className={styles.totals}>
         <StatCard label="Creadas" value={data.created} hint="En el periodo" />
         <StatCard label="Completadas" value={data.completed} hint="En el periodo" />
         <StatCard label="Cumplimiento" value={percent(data.completion_rate)} hint={onTimeHint(data.on_time, data.late)} />
@@ -25,7 +26,7 @@ export function StatsReport({ data, currentUserId }: { data: Stats; currentUserI
       {mostlyLate(data.late, data.completion_rate) && (
         <Alert>Más de la mitad de las tareas con fecha del periodo se completaron tarde o siguen sin hacer.</Alert>
       )}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
+      <div className={styles.mainRow}>
         <Panel
           title="Evolución semanal"
           description="Tareas creadas y completadas cada semana."
@@ -34,7 +35,7 @@ export function StatsReport({ data, currentUserId }: { data: Stats; currentUserI
           <WeeklyChart weeks={data.weeks} />
         </Panel>
         {/* Debajo del gráfico (tableta), lado a lado: tienen poco contenido. */}
-        <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5 @2xl:grid-cols-2 @4xl:grid-cols-[minmax(0,1fr)]">
+        <div className={styles.sideColumn}>
           <Panel title="Estado actual">
             <StatusBar stats={data} />
           </Panel>
@@ -43,7 +44,7 @@ export function StatsReport({ data, currentUserId }: { data: Stats; currentUserI
           </Panel>
         </div>
       </div>
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
+      <div className={styles.bottomRow}>
         <Panel
           title="Pendientes y actividad"
           description="Tareas sin terminar al acabar cada semana y cambios hechos en tus listas."

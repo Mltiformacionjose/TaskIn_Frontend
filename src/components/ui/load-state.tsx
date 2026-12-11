@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Load } from "@/hooks/use-load";
 import { Alert } from "./alert";
 import { Button } from "./button";
+import styles from "./load-state.module.css";
 
 type LoadStateProps<T> = {
   load: Load<T>;
@@ -16,7 +17,7 @@ type LoadStateProps<T> = {
 export function LoadState<T>({ load, loading, onRetry, children }: LoadStateProps<T>) {
   if (load.status === "loading") {
     return (
-      <p role="status" className="text-muted">
+      <p role="status" className={styles.message}>
         {loading}
       </p>
     );
@@ -25,7 +26,7 @@ export function LoadState<T>({ load, loading, onRetry, children }: LoadStateProp
     return (
       <Alert>
         {load.message}{" "}
-        <Button variant="ghost" className="ml-2 px-2.5 py-1.5" onClick={onRetry}>
+        <Button variant="ghost" className={styles.retry} onClick={onRetry}>
           Reintentar
         </Button>
       </Alert>

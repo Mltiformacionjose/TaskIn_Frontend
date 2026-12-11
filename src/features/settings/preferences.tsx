@@ -11,6 +11,7 @@ import { readThemePreference, saveThemePreference, type ThemePreference } from "
 import { getSettings, updateSettings } from "@/services/auth";
 import { errorMessage } from "@/services/errors";
 import type { Settings } from "@/types/api";
+import styles from "./preferences.module.css";
 
 function NotificationsSwitch({ initial }: { initial: Settings }) {
   const [enabled, setEnabled] = useState(initial.notifications_enabled);
@@ -43,7 +44,7 @@ function NotificationsSwitch({ initial }: { initial: Settings }) {
         disabled={pending}
         onToggle={toggle}
       />
-      <p className="mt-4 text-xs leading-normal text-muted">
+      <p className={styles.note}>
         La recuperación de contraseña siempre se enviará, aunque desactives las notificaciones. Al volver a activarlas
         no se generarán avisos retroactivos.
       </p>
@@ -96,14 +97,14 @@ function DueSoonSetting({ initial }: { initial: Settings }) {
   };
 
   return (
-    <div className="mt-5 border-t border-line pt-5">
+    <div className={styles.section}>
       {message && <Alert tone={message.tone}>{message.text}</Alert>}
-      <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3">
-        <div className="min-w-0 flex-1 basis-60">
-          <label htmlFor="due-soon-days" className="text-sm font-semibold">
+      <div className={styles.setting}>
+        <div className={styles.settingText}>
+          <label htmlFor="due-soon-days" className={styles.label}>
             Antelación de «próximas a vencer»
           </label>
-          <p id="due-soon-hint" className="mt-1 text-xs leading-normal text-muted">
+          <p id="due-soon-hint" className={styles.hint}>
             Las tareas que vencen hoy o en estos días aparecen en «Próximas tareas» del inicio.
           </p>
         </div>
@@ -113,7 +114,7 @@ function DueSoonSetting({ initial }: { initial: Settings }) {
           value={days}
           disabled={pending}
           onChange={(e) => change(Number(e.target.value))}
-          className="rounded-lg border border-line bg-panel-2 px-3.5 py-2.5 text-sm text-fg outline-none focus-visible:border-accent disabled:opacity-60"
+          className={styles.select}
         >
           {options.map((value) => (
             <option key={value} value={value}>
@@ -140,10 +141,10 @@ export function AppearanceSetting() {
     saveThemePreference(next);
   };
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
-      <div className="min-w-0 flex-1 basis-60">
-        <p className="text-sm font-semibold">Tema</p>
-        <p className="mt-1 text-xs leading-normal text-muted">
+    <div className={styles.row}>
+      <div className={styles.settingText}>
+        <p className={styles.label}>Tema</p>
+        <p className={styles.hint}>
           «Sistema» sigue el modo claro u oscuro de tu dispositivo. Se guarda en este navegador.
         </p>
       </div>

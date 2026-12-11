@@ -12,6 +12,7 @@ import type { ListSummary, ListType, TaskList } from "@/types/api";
 import { ListCard, ListRow } from "./list-card";
 import { normalize, plural } from "./list-summary";
 import { NewListDialog } from "./new-list-dialog";
+import styles from "./lists-screen.module.css";
 
 type TypeFilter = "all" | ListType;
 type Layout = "grid" | "list";
@@ -77,17 +78,17 @@ export function ListsScreen() {
       {created && (
         <Alert tone="success">
           Lista «{created.name}» creada.{" "}
-          <Link href={`/lists/${created.id}`} className="font-semibold text-accent-text underline underline-offset-2 hover:decoration-2">
+          <Link href={`/lists/${created.id}`} className={styles.strongLink}>
             Abrir la lista
           </Link>
-          <Button variant="ghost" className="ml-3 px-2.5 py-1.5" onClick={() => setCreated(null)}>
+          <Button variant="ghost" className={styles.retry} onClick={() => setCreated(null)}>
             Cerrar aviso
           </Button>
         </Alert>
       )}
 
-      <div className="mb-[17px] flex flex-wrap items-center justify-between gap-3.5">
-        <div className="w-full max-w-[330px]">
+      <div className={styles.toolbar}>
+        <div className={styles.search}>
           <label htmlFor="list-search" className="sr-only">
             Buscar una lista por nombre
           </label>
@@ -97,7 +98,7 @@ export function ListsScreen() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="⌕  Buscar una lista..."
-            className="w-full rounded-lg border border-line bg-panel-2 px-3.5 py-[13px] text-fg outline-none placeholder:text-muted focus-visible:border-accent"
+            className={styles.searchInput}
           />
         </div>
         <Segmented
@@ -121,10 +122,10 @@ export function ListsScreen() {
         />
       </div>
 
-      <div className="mb-[17px] flex items-center justify-between gap-3.5">
-        <h2 className="text-[17px] font-bold">Tus espacios</h2>
+      <div className={styles.sectionHeader}>
+        <h2 className={styles.sectionTitle}>Tus espacios</h2>
         {load.status === "ready" && (
-          <span className="text-sm text-muted" aria-live="polite">
+          <span className={styles.count} aria-live="polite">
             {visible.length === lists.length
               ? plural(lists.length, "lista")
               : `${visible.length} de ${plural(lists.length, "lista")}`}
@@ -133,7 +134,7 @@ export function ListsScreen() {
       </div>
 
       {load.status === "loading" && (
-        <p role="status" className="text-muted">
+        <p role="status" className={styles.loading}>
           Cargando listas…
         </p>
       )}
@@ -143,7 +144,7 @@ export function ListsScreen() {
           {load.message}{" "}
           <Button
             variant="ghost"
-            className="ml-2 px-2.5 py-1.5"
+            className={styles.retryList}
             onClick={() => {
               setLoad({ status: "loading" });
               fetchLists();
@@ -155,7 +156,7 @@ export function ListsScreen() {
       )}
 
       {load.status === "ready" && visible.length === 0 && (
-        <div className="rounded-panel border border-dashed border-line p-8 text-center text-sm text-muted">
+        <div className={styles.empty}>
           {lists.length === 0
             ? "Todavía no tienes listas. Crea la primera con «Nueva lista»."
             : "Ninguna lista coincide con la búsqueda o el filtro."}
@@ -165,15 +166,15 @@ export function ListsScreen() {
       {load.status === "ready" &&
         visible.length > 0 &&
         (layout === "grid" ? (
-          <ul className="grid gap-[18px] sm:grid-cols-2 xl:grid-cols-3">
+          <ul className={styles.grid}>
             {visible.map((list) => (
-              <li key={list.id} className="grid">
+              <li key={list.id} className={styles.gridItem}>
                 <ListCard list={list} />
               </li>
             ))}
           </ul>
         ) : (
-          <ul className="rounded-panel border border-line bg-panel px-[22px] py-2">
+          <ul className={styles.rows}>
             {visible.map((list) => (
               <ListRow key={list.id} list={list} />
             ))}

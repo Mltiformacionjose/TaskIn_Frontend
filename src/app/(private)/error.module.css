@@ -1,0 +1,16 @@
+.panel {
+  max-width: 640px;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: .625rem;
+  display: flex;
+}
+
+.digest {
+  color: var(--muted);
+  margin-top: 1rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}

@@ -15,6 +15,8 @@ import { errorMessage } from "@/services/errors";
 import { getNotifications, markNotification } from "@/services/notifications";
 import type { Notification } from "@/types/api";
 import { NotificationItem } from "./notification-item";
+import shared from "@/styles/shared.module.css";
+import styles from "./notifications-screen.module.css";
 
 type Filter = "all" | "unread";
 
@@ -107,22 +109,22 @@ function NotificationsPanel({ all, unreadCount, filter, onFilter, onToggle }: Pa
           ]}
         />
       }
-      actions={<span className="text-sm text-muted">{plural(visible.length, "notificación", "notificaciones")}</span>}
+      actions={<span className={styles.count}>{plural(visible.length, "notificación", "notificaciones")}</span>}
     >
       {visible.length === 0 ? (
-        <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">
+        <p className={shared.empty}>
           {filter === "unread" ? "No tienes avisos sin leer." : "No tienes avisos de los últimos 30 días."}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className={styles.list}>
           {visible.map((n) => (
             <NotificationItem key={n.id} notification={n} onToggle={(read) => onToggle(n, read)} />
           ))}
         </ul>
       )}
-      <p className="mt-4 text-xs leading-normal text-muted">
+      <p className={styles.note}>
         Las notificaciones se generan según tus preferencias generales. Al desactivarlas en{" "}
-        <Link href="/settings" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+        <Link href="/settings" className={shared.link}>
           Ajustes
         </Link>
         , no se generan avisos nuevos. La recuperación de contraseña seguirá funcionando.

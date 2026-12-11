@@ -12,6 +12,7 @@ import type { Dashboard, ListSummary } from "@/types/api";
 import { DashboardPanels, DashboardTotals } from "./dashboard-panels";
 import { MyTasksPanel } from "./my-tasks-panel";
 import { WelcomeChecklist } from "./welcome-checklist";
+import styles from "./dashboard-screen.module.css";
 
 type Data = { dashboard: Dashboard; lists: ListSummary[]; dueSoonDays: number };
 
@@ -44,7 +45,7 @@ export function DashboardScreen() {
           defaultList && <ButtonLink href={`/lists/${defaultList.id}/tasks/new`}><span aria-hidden="true">＋</span> Crear tarea</ButtonLink>
         }
       />
-      <div className="flex flex-col gap-5">
+      <div className={styles.screen}>
         {data && <WelcomeChecklist lists={data.lists} />}
         {data ? <DashboardTotals dashboard={data.dashboard} /> : <LoadState load={load} loading="Cargando resumen…" onRetry={reload} />}
         {/* Fuera del bloque anterior: «Mis tareas» se pide a la vez que el resumen, no después. */}

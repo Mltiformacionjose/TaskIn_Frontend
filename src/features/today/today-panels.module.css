@@ -1,0 +1,181 @@
+.figures {
+  text-align: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  display: grid;
+}
+
+.progressBlock {
+  margin-top: 1rem;
+}
+
+.progressLabel {
+  color: var(--muted);
+  justify-content: space-between;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: flex;
+}
+
+.progress {
+  background-color: var(--line);
+  border-radius: 9999px;
+  height: .5rem;
+  margin-top: .375rem;
+  overflow: hidden;
+}
+
+.progressBar {
+  background-color: var(--success);
+  border-radius: 9999px;
+  height: 100%;
+  transition-property: width;
+  transition-duration: .15s;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+.tip {
+  color: var(--muted);
+  margin-top: 1rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+.kbd {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  border-radius: .25rem;
+  padding-inline: .25rem;
+  font-weight: 600;
+}
+
+.figure {
+  background-color: var(--panel-2);
+  border-radius: .75rem;
+  padding: .75rem;
+}
+
+.figureLabel {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.figureValue {
+  margin-top: .25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: var(--leading-2xl);
+}
+
+.danger {
+  color: var(--danger-text);
+}
+
+.count {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.list {
+  flex-direction: column;
+  display: flex;
+}
+
+.row {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+  align-items: center;
+  gap: .75rem;
+  padding-block: .625rem;
+  display: flex;
+}
+
+.row:last-child {
+  border-bottom-style: solid;
+  border-bottom-width: 0;
+}
+
+.check {
+  cursor: pointer;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: var(--leading-xs);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-duration: .15s;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  display: grid;
+}
+
+.checkDone {
+  border-color: var(--success);
+  background-color: var(--success);
+  color: var(--canvas);
+}
+
+.checkTodo {
+  border-color: var(--line);
+}
+
+@media (hover: hover) {
+  .checkTodo:hover {
+    border-color: var(--success);
+  }
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.taskLink {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+  display: block;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .taskLink:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.taskDone {
+  color: var(--muted);
+  text-decoration-line: line-through;
+}
+
+.meta {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: block;
+  overflow: hidden;
+}
+
+.due {
+  flex-shrink: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: var(--leading-xs);
+}
+
+.muted {
+  color: var(--muted);
+}

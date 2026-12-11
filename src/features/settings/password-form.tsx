@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/field";
 import { LIMITS, validateNewPassword } from "@/lib/validation";
 import { changePassword } from "@/services/auth";
 import { ApiError, errorMessage } from "@/services/errors";
+import styles from "./password-form.module.css";
 
 type PasswordState = {
   errors: { current_password?: string; new_password?: string; repeat?: string };
@@ -59,7 +60,7 @@ export function PasswordForm() {
         error={state.errors.current_password}
         required
       />
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className={styles.fields}>
         <TextField
           label="Nueva contraseña"
           name="new_password"
@@ -80,7 +81,7 @@ export function PasswordForm() {
           required
         />
       </div>
-      <div className="flex justify-end">
+      <div className={styles.actions}>
         <Button type="submit" disabled={pending}>
           {pending ? "Cambiando…" : "Cambiar contraseña"}
         </Button>

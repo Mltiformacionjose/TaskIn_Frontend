@@ -1,0 +1,35 @@
+.info {
+  background-color: var(--info);
+}
+
+.progress {
+  background-color: var(--progress);
+}
+
+.success {
+  background-color: var(--success);
+}
+
+.danger {
+  background-color: var(--danger);
+}
+
+.pill {
+  background-color: var(--chip);
+  white-space: nowrap;
+  color: var(--fg);
+  border-radius: 9999px;
+  align-items: center;
+  gap: 7px;
+  padding-block: .375rem;
+  padding-inline: .625rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: inline-flex;
+}
+
+.dot {
+  border-radius: 9999px;
+  width: 7px;
+  height: 7px;
+}

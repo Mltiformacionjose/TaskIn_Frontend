@@ -1,0 +1,68 @@
+.stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+}
+
+@media (width >= 40rem) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.stats > :last-child {
+  grid-column: span 2 / span 2;
+}
+
+@media (width >= 40rem) {
+  .stats > :last-child {
+    grid-column: span 1 / span 1;
+  }
+}
+
+.layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 1.25rem;
+  display: grid;
+}
+
+@container (width >= 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.9fr) minmax(250px, .8fr);
+  }
+}
+
+.side {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 1.25rem;
+  display: grid;
+}
+
+@container (width >= 42rem) {
+  .side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+  }
+}
+
+@container (width >= 56rem) {
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width >= 42rem) {
+  .side > :nth-child(2) {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@container (width >= 56rem) {
+  .side > :nth-child(2) {
+    grid-column: span 1 / span 1;
+  }
+}

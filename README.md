@@ -21,7 +21,7 @@
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-estricto-3178c6?logo=typescript&logoColor=white">
-  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white">
+  <img alt="CSS Modules" src="https://img.shields.io/badge/CSS-Modules-663399?logo=css&logoColor=white">
   <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/accesibilidad-WCAG_2.2_AA-2e7d32">
   <img alt="Desplegado en Vercel" src="https://img.shields.io/badge/Vercel-Frankfurt-000?logo=vercel">
 </p>
@@ -87,7 +87,7 @@ Este repositorio es el **frontend**: muestra la interfaz, recoge lo que hace la 
 
 ### Tecnologías
 
-Next.js 16.4.6 (App Router), React 19.3.0, TypeScript 5 (estricto), Tailwind CSS 4.3.3, ESLint 9 y Playwright.
+Next.js 16.4.6 (App Router), React 19.3.0, TypeScript 5 (estricto), CSS Modules (un `nombre.module.css` junto a cada componente; colores y alturas de línea en `src/app/globals.css`), ESLint 9 y Playwright.
 
 > **Importante:** esta versión de Next.js tiene cambios incompatibles con las anteriores. Antes de escribir código, consulta la documentación incluida en `node_modules/next/dist/docs/` (ver `AGENTS.md`).
 

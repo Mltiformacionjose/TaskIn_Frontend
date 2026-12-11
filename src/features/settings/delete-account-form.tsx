@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/field";
 import { LIMITS } from "@/lib/validation";
 import { deleteAccount } from "@/services/auth";
 import { ApiError, errorMessage } from "@/services/errors";
+import styles from "./delete-account-form.module.css";
 
 type DeleteState = { error?: string; formError?: string };
 
@@ -36,7 +37,7 @@ export function DeleteAccountForm() {
     <form action={formAction} noValidate>
       <FocusInvalid errors={state} />
       {state.formError && <Alert>{state.formError}</Alert>}
-      <ul className="mb-4 list-disc pl-5 text-xs leading-relaxed text-muted">
+      <ul className={styles.consequences}>
         <li>Se borran tu cuenta, tus listas personales (con sus tareas), lo que tengas en la papelera y tus avisos.</li>
         <li>Dejas de participar en las listas de otras personas; las tareas que creaste allí siguen, sin tu nombre.</li>
         <li>Si eres propietario de listas compartidas, antes tienes que transferirlas o eliminarlas.</li>
@@ -51,7 +52,7 @@ export function DeleteAccountForm() {
         error={state.error}
         required
       />
-      <div className="flex justify-end">
+      <div className={styles.actions}>
         <Button type="submit" variant="danger" disabled={pending}>
           {pending ? "Eliminando…" : "Eliminar mi cuenta"}
         </Button>

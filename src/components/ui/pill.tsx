@@ -1,13 +1,14 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import styles from "./pill.module.css";
 
 export type PillTone = "info" | "progress" | "success" | "danger";
 
 const dots: Record<PillTone, string> = {
-  info: "bg-info",
-  progress: "bg-progress",
-  success: "bg-success",
-  danger: "bg-danger",
+  info: styles.info,
+  progress: styles.progress,
+  success: styles.success,
+  danger: styles.danger,
 };
 
 type PillProps = HTMLAttributes<HTMLSpanElement> & {
@@ -23,12 +24,12 @@ export function Pill({ tone, className, children, ...props }: PillProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-[7px] rounded-full bg-chip px-2.5 py-1.5 text-xs whitespace-nowrap text-fg",
+        styles.pill,
         className,
       )}
       {...props}
     >
-      {tone && <span aria-hidden="true" className={cn("h-[7px] w-[7px] rounded-full", dots[tone])} />}
+      {tone && <span aria-hidden="true" className={cn(styles.dot, dots[tone])} />}
       {children}
     </span>
   );

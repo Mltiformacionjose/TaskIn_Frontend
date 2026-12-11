@@ -8,6 +8,7 @@ import { ActivityList } from "@/features/lists/activity-panel";
 import { EditTaskHeader, TaskInfoPanel } from "./edit/edit-task-parts";
 import { creatorName, useEditTask } from "./edit/use-edit-task";
 import { TaskForm } from "./task-form";
+import styles from "./edit-task-screen.module.css";
 
 /**
  * WF-004 en modo edición (RF-19, RF-22, RF-24): el mismo formulario, con los datos de la tarea y
@@ -25,7 +26,7 @@ export function EditTaskScreen({ listId, taskId }: { listId: number; taskId: num
   return (
     <>
       <EditTaskHeader list={list} task={task} />
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
+      <div className={styles.layout}>
         <Panel title="Información de la tarea" description="Cambia lo que necesites y guarda.">
           {/* La clave rehace el formulario con los datos nuevos al recargar tras un conflicto (RF-29). */}
           <TaskForm
@@ -38,7 +39,7 @@ export function EditTaskScreen({ listId, taskId }: { listId: number; taskId: num
             onReload={reload}
           />
         </Panel>
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @2xl:grid-cols-2 @4xl:grid-cols-[minmax(0,1fr)]">
+        <div className={styles.side}>
           <TaskInfoPanel list={list} task={task} creator={creatorName(task, members, user.id)} />
           {/* RF-31 y RF-32: quién cambió la tarea y su estado, y cuándo. */}
           <Panel title="Historial" description="Cambios de esta tarea, del más reciente al más antiguo.">

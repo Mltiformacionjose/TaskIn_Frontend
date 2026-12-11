@@ -1,0 +1,27 @@
+.link {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+  text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.empty {
+  border-style: dashed;
+  border-width: 1px;
+  border-color: var(--line);
+  text-align: center;
+  color: var(--muted);
+  border-radius: 13px;
+  padding: 1.5rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}

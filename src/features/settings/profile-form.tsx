@@ -9,6 +9,7 @@ import { useSession } from "@/features/auth/session-provider";
 import { LIMITS, hasErrors, validateProfile } from "@/lib/validation";
 import { updateProfile } from "@/services/auth";
 import { ApiError, errorMessage } from "@/services/errors";
+import styles from "./profile-form.module.css";
 
 type ProfileState = {
   username: string;
@@ -63,7 +64,7 @@ export function ProfileForm() {
       <FocusInvalid errors={state.errors} />
       {state.saved && <Alert tone="success">Datos de la cuenta guardados.</Alert>}
       {state.formError && <Alert>{state.formError}</Alert>}
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className={styles.fields}>
         <TextField
           label="Nombre de usuario"
           name="username"
@@ -103,7 +104,7 @@ export function ProfileForm() {
           error={state.errors.current_password}
         />
       )}
-      <div className="flex justify-end">
+      <div className={styles.actions}>
         <Button type="submit" disabled={pending}>
           {pending ? "Guardando…" : "Guardar cambios"}
         </Button>

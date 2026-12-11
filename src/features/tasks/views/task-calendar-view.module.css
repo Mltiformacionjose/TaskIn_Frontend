@@ -1,0 +1,132 @@
+.header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .75rem;
+  display: flex;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--muted);
+  margin-bottom: .75rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.scroller {
+  position: relative;
+  overflow-x: auto;
+}
+
+.calendar {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.weekday {
+  color: var(--muted);
+  padding-bottom: .5rem;
+  font-weight: 400;
+}
+
+.monthNav {
+  gap: .5rem;
+  display: flex;
+}
+
+.day {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  vertical-align: top;
+  height: 6rem;
+  padding: .375rem;
+}
+
+.otherMonth {
+  background-color: color-mix(in oklab, var(--panel-2) 40%, transparent);
+}
+
+.today {
+  background-color: var(--accent-tint);
+}
+
+.dayNumber {
+  text-align: right;
+  display: block;
+}
+
+.todayNumber {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.otherNumber {
+  color: var(--muted);
+}
+
+.dayTasks {
+  flex-direction: column;
+  gap: .25rem;
+  margin-top: .25rem;
+  display: flex;
+}
+
+.task {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: .375rem;
+  padding-block: .25rem;
+  padding-inline: .375rem;
+  display: block;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .task:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.taskDone {
+  background-color: var(--chip);
+  color: var(--muted);
+  text-decoration-line: line-through;
+}
+
+.taskOverdue {
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.taskTodo {
+  background-color: var(--chip);
+  color: var(--fg);
+}
+
+.undatedHint {
+  color: var(--muted);
+  margin-top: .75rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+.undatedLink {
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  .undatedLink:hover {
+    text-decoration-line: underline;
+  }
+}

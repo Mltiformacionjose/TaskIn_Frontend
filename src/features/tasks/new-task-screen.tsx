@@ -12,6 +12,8 @@ import { errorMessage } from "@/services/errors";
 import { getList, getMembers } from "@/services/lists";
 import type { ListMember, Task, TaskList } from "@/types/api";
 import { TaskForm } from "./task-form";
+import shared from "@/styles/shared.module.css";
+import styles from "./new-task-screen.module.css";
 
 type Loaded = { list: TaskList; members: ListMember[] };
 
@@ -41,7 +43,7 @@ export function NewTaskScreen({ listId }: { listId: number }) {
       <>
         <PageHeader title="Nueva tarea" />
         <Alert>{loadError}</Alert>
-        <Link href="/lists" className="text-sm text-accent-text underline underline-offset-2 hover:decoration-2">
+        <Link href="/lists" className={styles.backLink}>
           ← Volver a Mis listas
         </Link>
       </>
@@ -50,7 +52,7 @@ export function NewTaskScreen({ listId }: { listId: number }) {
 
   if (!data) {
     return (
-      <p role="status" className="text-muted">
+      <p role="status" className={shared.muted}>
         Cargando lista…
       </p>
     );
@@ -65,11 +67,11 @@ export function NewTaskScreen({ listId }: { listId: number }) {
       <PageHeader
         eyebrow={
           <>
-            <Link href="/lists" className="hover:underline">
+            <Link href="/lists" className={styles.crumbLink}>
               Mis listas
             </Link>{" "}
             /{" "}
-            <Link href={`/lists/${list.id}`} className="hover:underline">
+            <Link href={`/lists/${list.id}`} className={styles.crumbLink}>
               {list.name}
             </Link>{" "}
             / Tareas
@@ -80,12 +82,12 @@ export function NewTaskScreen({ listId }: { listId: number }) {
         actions={<Badge>{LIST_TYPE_LABEL[list.list_type]}</Badge>}
       />
 
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.9fr)]">
+      <div className={styles.layout}>
         <Panel title="Información de la tarea" description="Completa los datos principales para crearla.">
           {created && (
             <Alert tone="success">
               Tarea «{created.title}» creada.{" "}
-              <Button variant="ghost" className="ml-2 px-2.5 py-1.5" onClick={() => setCreated(null)}>
+              <Button variant="ghost" className={styles.retry} onClick={() => setCreated(null)}>
                 Cerrar aviso
               </Button>
             </Alert>
@@ -102,28 +104,28 @@ export function NewTaskScreen({ listId }: { listId: number }) {
           />
         </Panel>
 
-        <div className="flex flex-col gap-4">
+        <div className={styles.tips}>
           <Panel title="Se añadirá a">
-            <div className="flex items-center gap-[13px] border-b border-line py-3">
+            <div className={styles.tip}>
               <span
                 aria-hidden="true"
-                className="grid h-10 w-10 place-items-center rounded-[9px] bg-panel-2 text-lg text-accent-text"
+                className={styles.tipIcon}
               >
                 ▤
               </span>
               <div>
-                <strong className="block text-sm">{list.name}</strong>
-                <small className="text-xs text-muted">{LIST_TYPE_LABEL[list.list_type]}</small>
+                <strong className={styles.tipTitle}>{list.name}</strong>
+                <small className={styles.tipText}>{LIST_TYPE_LABEL[list.list_type]}</small>
               </div>
             </div>
-            <p className="mt-3 text-sm leading-normal text-muted">
+            <p className={styles.note}>
               Propietario: {owner ? names(owner) : "—"}
               {list.list_type === "shared" && <> · Participantes: {members.map(names).join(", ")}.</>}
             </p>
           </Panel>
           {list.list_type === "personal" && (
             <Panel title="Lista personal">
-              <p className="text-sm leading-normal text-muted">
+              <p className={styles.help}>
                 Las asignaciones solo están disponibles en listas compartidas.
               </p>
             </Panel>

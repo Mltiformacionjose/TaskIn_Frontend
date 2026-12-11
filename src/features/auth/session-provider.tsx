@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { getCurrentUser, logout as logoutRequest } from "@/services/auth";
 import { ApiError } from "@/services/errors";
 import type { User } from "@/types/api";
+import styles from "./session-provider.module.css";
 
 type Session = {
   user: User;
@@ -48,7 +49,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   if (failed) {
     return (
-      <p role="alert" className="grid min-h-screen place-items-center px-4 text-center text-muted">
+      <p role="alert" className={styles.message}>
         No se pudo comprobar tu sesión. Recarga la página para intentarlo de nuevo.
       </p>
     );
@@ -56,7 +57,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   if (!user) {
     return (
-      <p role="status" className="grid min-h-screen place-items-center text-muted">
+      <p role="status" className={styles.loading}>
         Comprobando sesión…
       </p>
     );

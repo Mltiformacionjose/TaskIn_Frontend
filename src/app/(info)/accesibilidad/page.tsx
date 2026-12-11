@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "../info-page";
+import shared from "@/styles/shared.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Accesibilidad · TaskIn" };
-
-const LINK = "text-accent-text underline underline-offset-2 hover:decoration-2";
 
 /**
  * Accesibilidad (2026-12-01). Cuenta lo que se ha comprobado de verdad (e2e/accessibility.spec.ts)
@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
       <section>
         <h2>Qué puedes esperar</h2>
         <ul>
-          <li>Todo se puede usar con el teclado, con el foco siempre visible. Pulsa <kbd className="rounded border border-line px-1 font-semibold">?</kbd> para ver los atajos.</li>
+          <li>Todo se puede usar con el teclado, con el foco siempre visible. Pulsa <kbd className={styles.kbd}>?</kbd> para ver los atajos.</li>
           <li>Con lector de pantalla: «Saltar al contenido» al principio de cada página, el nombre de la lista o la tarea en el título, y avisos hablados al filtrar o cambiar el estado de una tarea. El foco no se pierde al completarla.</li>
           <li>Si un formulario tiene errores, el foco va al primer campo que hay que corregir.</li>
           <li>Los atajos de una sola tecla se pueden desactivar en Ajustes → Accesibilidad.</li>
@@ -60,7 +60,7 @@ export default function AccessibilityPage() {
         <p>
           De momento TaskIn no tiene un canal de contacto ni de soporte: está previsto en próximas versiones. Consulta
           también los{" "}
-          <Link href="/terminos" className={LINK}>
+          <Link href="/terminos" className={shared.link}>
             términos de uso
           </Link>
           .

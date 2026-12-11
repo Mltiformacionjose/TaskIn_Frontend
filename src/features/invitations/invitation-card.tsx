@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/dates";
 import { errorMessage } from "@/services/errors";
 import { acceptInvitation, rejectInvitation } from "@/services/invitations";
 import type { Invitation } from "@/types/api";
+import styles from "./invitation-card.module.css";
 
 /** Una invitación recibida, con «Rechazar» y «Aceptar». `onDone` recibe el error o la lista aceptada. */
 export function InvitationCard({ invitation, onDone }: { invitation: Invitation; onDone: (error?: string, listId?: number) => void }) {
@@ -25,21 +26,21 @@ export function InvitationCard({ invitation, onDone }: { invitation: Invitation;
   };
 
   return (
-    <li className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-panel-2 p-4">
+    <li className={styles.card}>
       <span
         aria-hidden="true"
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] bg-accent-tint text-sm font-bold text-accent-text"
+        className={styles.icon}
       >
         {invitation.list_name.slice(0, 2).toUpperCase()}
       </span>
-      <div className="min-w-0 flex-1">
-        <strong className="block truncate text-sm">{invitation.list_name}</strong>
-        <small className="text-xs text-muted">
+      <div className={styles.text}>
+        <strong className={styles.name}>{invitation.list_name}</strong>
+        <small className={styles.meta}>
           Invitación de {invitation.owner_username} · {formatDate(invitation.created_at)}
         </small>
       </div>
       <Badge>Lista compartida</Badge>
-      <div className="flex gap-2">
+      <div className={styles.actions}>
         <Button
           variant="ghost"
           disabled={pending !== null}

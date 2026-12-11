@@ -1,0 +1,13 @@
+.header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  display: flex;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}

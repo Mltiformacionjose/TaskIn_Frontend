@@ -9,6 +9,7 @@ import { useToast } from "@/components/ui/toast";
 import { formatDate } from "@/lib/dates";
 import { deleteTask, restoreTask } from "@/services/tasks";
 import type { Task, TaskList } from "@/types/api";
+import styles from "./edit-task-parts.module.css";
 
 /** Ruta de la tarea dentro de su lista y «Eliminar tarea». */
 export function EditTaskHeader({ list, task }: { list: TaskList; task: Task }) {
@@ -16,11 +17,11 @@ export function EditTaskHeader({ list, task }: { list: TaskList; task: Task }) {
     <PageHeader
       eyebrow={
         <>
-          <Link href="/lists" className="hover:underline">
+          <Link href="/lists" className={styles.crumbLink}>
             Mis listas
           </Link>{" "}
           /{" "}
-          <Link href={`/lists/${list.id}`} className="hover:underline">
+          <Link href={`/lists/${list.id}`} className={styles.crumbLink}>
             {list.name}
           </Link>{" "}
           / Tareas
@@ -65,16 +66,16 @@ function DeleteTaskButton({ list, task }: { list: TaskList; task: Task }) {
 export function TaskInfoPanel({ list, task, creator }: { list: TaskList; task: Task; creator: string }) {
   return (
     <Panel title="Datos de la tarea">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
-        <dt className="text-muted">Lista</dt>
+      <dl className={styles.details}>
+        <dt className={styles.term}>Lista</dt>
         <dd>{list.name}</dd>
-        <dt className="text-muted">Creada por</dt>
+        <dt className={styles.term}>Creada por</dt>
         <dd>{creator}</dd>
-        <dt className="text-muted">Creada el</dt>
+        <dt className={styles.term}>Creada el</dt>
         <dd>{formatDate(task.created_at)}</dd>
         {task.completed_at && (
           <>
-            <dt className="text-muted">Completada el</dt>
+            <dt className={styles.term}>Completada el</dt>
             <dd>{formatDate(task.completed_at)}</dd>
           </>
         )}

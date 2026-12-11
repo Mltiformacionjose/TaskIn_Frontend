@@ -1,0 +1,91 @@
+.dialog {
+  margin-inline: auto;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel);
+  width: min(640px, 100% - 24px);
+  color: var(--fg);
+  box-shadow: 0 22px 75px var(--shadow);
+  border-radius: 17px;
+  margin-top: 12vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background-color: oklab(0% none none / .6);
+}
+
+.searchRow {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-color: var(--line);
+  align-items: center;
+  gap: .75rem;
+  padding-inline: 1rem;
+  display: flex;
+}
+
+.searchRow:focus-within {
+  border-color: var(--accent);
+}
+
+.searchIcon {
+  color: var(--muted);
+}
+
+.input {
+  background-color: transparent;
+  flex: 1;
+  min-width: 0;
+  padding-block: 1rem;
+  font-size: 15px;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.escKey {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  color: var(--muted);
+  border-radius: .25rem;
+  padding-inline: .375rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: none;
+}
+
+@media (width >= 40rem) {
+  .escKey {
+    display: inline;
+  }
+}
+
+.footer {
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-color: var(--line);
+  color: var(--muted);
+  padding-block: .625rem;
+  padding-inline: 1rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.kbd {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  border-radius: .25rem;
+  padding-inline: .25rem;
+}
+
+/* El foco se marca con la línea de la fila (.searchRow:focus-within); sin esto, la regla
+   global de :focus-visible dibujaría además un recuadro dentro. */
+.input:focus-visible {
+  outline: none;
+}

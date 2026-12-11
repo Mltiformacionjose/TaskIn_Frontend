@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSession } from "@/features/auth/session-provider";
 import { resendVerification } from "@/services/auth";
 import { errorMessage } from "@/services/errors";
+import styles from "./verify-email-banner.module.css";
 
 /**
  * RF-06: aviso mientras el correo no esté verificado. No bloquea nada; permite
@@ -32,12 +33,12 @@ export function VerifyEmailBanner() {
   return (
     <section
       aria-label="Correo sin confirmar"
-      className="mb-6 flex flex-wrap items-center gap-3 rounded-panel border border-warning/40 bg-warning-soft px-4 py-3 text-sm"
+      className={styles.banner}
     >
-      <p className="min-w-0 flex-1">
-        Confirma tu correo <strong className="break-all">{user.email}</strong> con el enlace que te enviamos.
+      <p className={styles.text}>
+        Confirma tu correo <strong className={styles.email}>{user.email}</strong> con el enlace que te enviamos.
         {message && (
-          <span role={message.ok ? "status" : "alert"} className={message.ok ? "block text-muted" : "block text-danger-text"}>
+          <span role={message.ok ? "status" : "alert"} className={message.ok ? styles.hint : styles.error}>
             {message.text}
           </span>
         )}
@@ -46,7 +47,7 @@ export function VerifyEmailBanner() {
         type="button"
         onClick={resend}
         disabled={pending}
-        className="cursor-pointer rounded-[9px] border border-line bg-panel-2 px-3 py-2 text-xs font-semibold hover:bg-accent-tint disabled:opacity-60"
+        className={styles.resend}
       >
         {pending ? "Enviando…" : "Reenviar enlace"}
       </button>

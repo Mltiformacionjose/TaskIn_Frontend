@@ -1,0 +1,144 @@
+.inlineButton {
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration-line: underline;
+}
+
+.fields {
+  gap: 18px;
+  display: grid;
+}
+
+@container (width >= 42rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  margin-bottom: 19px;
+}
+
+.label {
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+  display: block;
+}
+
+.select {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  width: 100%;
+  color: var(--fg);
+  border-radius: .5rem;
+  padding-block: 13px;
+  padding-inline: .875rem;
+}
+
+.select:focus-visible {
+  border-color: var(--accent);
+}
+
+.help {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: block;
+}
+
+.label2 {
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+}
+
+.statusPill {
+  border-radius: .5rem;
+  width: 100%;
+  padding-block: 13px;
+  padding-inline: .875rem;
+}
+
+.legend {
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.people {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  border-radius: 9px;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 13px;
+  display: flex;
+}
+
+.person {
+  cursor: pointer;
+}
+
+.personChip {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  color: var(--muted);
+  border-radius: 9999px;
+  align-items: center;
+  gap: .375rem;
+  padding-block: .25rem;
+  padding-inline: .625rem;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: var(--leading-xs);
+  display: inline-flex;
+}
+
+input:checked ~ .personChip {
+  border-color: var(--accent);
+  background-color: var(--accent-tint);
+  color: var(--accent-text);
+}
+
+input:focus-visible ~ .personChip {
+  outline-offset: 2px;
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--accent);
+}
+
+.error {
+  color: var(--danger-text);
+  margin-top: 7px;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.actions {
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-color: var(--line);
+  justify-content: flex-end;
+  gap: .625rem;
+  margin-top: .625rem;
+  padding-top: 18px;
+  display: flex;
+}

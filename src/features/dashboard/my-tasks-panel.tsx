@@ -10,6 +10,8 @@ import { TaskViews, VIEW_OPTIONS, type TaskView } from "@/features/tasks/task-vi
 import { useLoad } from "@/hooks/use-load";
 import { getMyTasks } from "@/services/tasks";
 import type { MyTasksScope } from "@/types/api";
+import shared from "@/styles/shared.module.css";
+import styles from "./my-tasks-panel.module.css";
 
 const SCOPE_OPTIONS: { value: MyTasksScope; label: string }[] = [
   { value: "all", label: "Todas" },
@@ -39,7 +41,7 @@ export function MyTasksPanel({ onChanged }: { onChanged: () => void }) {
       description="Consulta lo que has creado y lo que tienes asignado."
       actions={<ExportCalendarButton calendarName="TaskIn · Mis tareas" filename="taskin-mis-tareas.ics" loadTasks={() => getMyTasks(scope)} />}
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={styles.toolbar}>
         <Segmented label="Vista de mis tareas" value={view} onChange={setView} options={VIEW_OPTIONS} />
         <Segmented label="Qué tareas mostrar" value={scope} onChange={setScope} options={SCOPE_OPTIONS} />
       </div>
@@ -47,7 +49,7 @@ export function MyTasksPanel({ onChanged }: { onChanged: () => void }) {
       {load.status !== "ready" ? (
         <LoadState load={load} loading="Cargando tareas…" onRetry={reload} />
       ) : load.data.length === 0 && view !== "calendar" ? (
-        <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">No hay tareas en esta selección.</p>
+        <p className={shared.empty}>No hay tareas en esta selección.</p>
       ) : (
         <TaskViews view={view} tasks={load.data} showList onChanged={changed} />
       )}

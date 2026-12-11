@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/features/auth/auth-card";
 import { ForgotPasswordForm } from "@/features/auth/forgot-password-form";
+import shared from "@/styles/shared.module.css";
 
 export const metadata: Metadata = { title: "Recuperar contraseña · TaskIn" };
 
@@ -13,7 +14,7 @@ export default function ForgotPasswordPage() {
       title="¿Has olvidado tu contraseña?"
       description="Introduce el correo asociado a tu cuenta. Si existe una cuenta con esa dirección, recibirás instrucciones para restablecer tu contraseña."
       footer={
-        <Link href="/login" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+        <Link href="/login" className={shared.link}>
           ← Volver al inicio de sesión
         </Link>
       }

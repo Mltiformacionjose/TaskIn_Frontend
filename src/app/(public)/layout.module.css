@@ -1,0 +1,18 @@
+.main {
+  background-image: radial-gradient(circle at 50% 20%,var(--glow) 0,var(--canvas) 52%);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding-block: 2.5rem;
+  padding-inline: 1rem;
+  display: flex;
+}
+
+.legalLinks {
+  color: var(--muted);
+  justify-content: center;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}

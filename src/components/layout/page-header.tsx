@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import styles from "./page-header.module.css";
 
 type PageHeaderProps = {
   /** Migas de pan o antetítulo, encima del título. */
@@ -13,13 +14,13 @@ type PageHeaderProps = {
 export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
   return (
     // Si los botones no caben junto al título, bajan a la línea siguiente en vez de estrecharlo.
-    <header className="mb-7 flex flex-wrap items-start justify-between gap-x-5 gap-y-4">
-      <div className="min-w-0 flex-[1_1_20rem]">
+    <header className={styles.header}>
+      <div className={styles.heading}>
         {eyebrow && (
-          <div className="mb-2.5 text-xs font-extrabold tracking-[0.09em] text-accent-text uppercase">{eyebrow}</div>
+          <div className={styles.eyebrow}>{eyebrow}</div>
         )}
-        <h1 className="mb-2 text-2xl leading-tight font-bold tracking-[-0.03em] md:text-[29px]">{title}</h1>
-        {description && <p className="text-sm text-muted">{description}</p>}
+        <h1 className={styles.title}>{title}</h1>
+        {description && <p className={styles.description}>{description}</p>}
       </div>
       {actions}
     </header>

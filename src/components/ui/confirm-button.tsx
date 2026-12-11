@@ -4,6 +4,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { errorMessage } from "@/services/errors";
 import { Alert } from "./alert";
 import { Button, type ButtonVariant } from "./button";
+import styles from "./confirm-button.module.css";
 
 type ConfirmButtonProps = {
   /** Texto del botón que abre la confirmación. */
@@ -65,14 +66,14 @@ export function ConfirmButton({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="m-auto w-[min(440px,calc(100%-32px))] rounded-[17px] border border-line bg-panel p-[30px] text-fg shadow-[0_22px_75px_var(--shadow)] backdrop:bg-black/60"
+        className={styles.dialog}
       >
-        <h2 id={titleId} className="mb-3 text-xl font-bold">
+        <h2 id={titleId} className={styles.title}>
           {title}
         </h2>
-        <div className="mb-6 text-sm leading-normal text-muted">{children}</div>
+        <div className={styles.message}>{children}</div>
         {error && <Alert>{error}</Alert>}
-        <div className="flex justify-end gap-2.5">
+        <div className={styles.actions}>
           <Button variant="ghost" onClick={close} disabled={pending}>
             Cancelar
           </Button>

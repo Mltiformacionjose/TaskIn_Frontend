@@ -10,6 +10,7 @@ import type { ListSummary } from "@/types/api";
 import { buildItems, nextEnabled, type PaletteItem } from "./palette-items";
 import { PaletteResults } from "./palette-results";
 import { OPEN_PALETTE_EVENT, usePalette } from "./use-palette";
+import styles from "./command-palette.module.css";
 
 export { OPEN_PALETTE_EVENT, PALETTE_USED_KEY } from "./use-palette";
 
@@ -87,12 +88,12 @@ export function CommandPalette() {
       aria-label="Buscar o crear"
       onClose={() => palette.setOpen(false)}
       onClick={(event) => event.target === dialogRef.current && close()}
-      className="mx-auto mt-[12vh] w-[min(640px,calc(100%-24px))] overflow-hidden rounded-[17px] border border-line bg-panel p-0 text-fg shadow-[0_22px_75px_var(--shadow)] backdrop:bg-black/60"
+      className={styles.dialog}
     >
       {palette.open && (
         <>
-          <div className="flex items-center gap-3 border-b-2 border-line px-4 focus-within:border-accent">
-            <span aria-hidden="true" className="text-muted">
+          <div className={styles.searchRow}>
+            <span aria-hidden="true" className={styles.searchIcon}>
               ⌕
             </span>
             <input
@@ -107,12 +108,9 @@ export function CommandPalette() {
               value={palette.query}
               onChange={(event) => palette.setQuery(event.target.value)}
               onKeyDown={onInputKey}
-              // El foco se marca con la línea de la fila (focus-within); la regla global de :focus-visible
-              // (globals.css, fuera de las capas de Tailwind) dibujaría además un recuadro dentro.
-              style={{ outline: "none" }}
-              className="min-w-0 flex-1 bg-transparent py-4 text-[15px] placeholder:text-muted"
+              className={styles.input}
             />
-            <kbd className="hidden rounded border border-line px-1.5 text-xs text-muted sm:inline">Esc</kbd>
+            <kbd className={styles.escKey}>Esc</kbd>
           </div>
           <PaletteResults
             listboxId={`${baseId}-listbox`}
@@ -122,9 +120,9 @@ export function CommandPalette() {
             onHover={setActive}
             onChoose={choose}
           />
-          <p className="border-t border-line px-4 py-2.5 text-xs text-muted">
-            <kbd className="rounded border border-line px-1">↑</kbd> <kbd className="rounded border border-line px-1">↓</kbd> para
-            moverte · <kbd className="rounded border border-line px-1">Enter</kbd> para elegir · fechas como «mañana», «el
+          <p className={styles.footer}>
+            <kbd className={styles.kbd}>↑</kbd> <kbd className={styles.kbd}>↓</kbd> para
+            moverte · <kbd className={styles.kbd}>Enter</kbd> para elegir · fechas como «mañana», «el
             viernes» o «15/12» y la lista con «#»
           </p>
         </>

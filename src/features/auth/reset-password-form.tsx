@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/field";
 import { LIMITS, validateNewPassword } from "@/lib/validation";
 import { confirmPasswordReset } from "@/services/auth";
 import { ApiError, errorMessage } from "@/services/errors";
+import styles from "./reset-password-form.module.css";
 
 type ResetState = { password?: string; repeat?: string; formError?: string; tokenError?: boolean; done?: boolean };
 
@@ -39,7 +40,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     return (
       <Alert>
         El enlace no es válido. Pide uno nuevo desde{" "}
-        <Link href="/forgot-password" className="font-semibold underline">
+        <Link href="/forgot-password" className={styles.strongLink}>
           Recuperar contraseña
         </Link>
         .
@@ -51,7 +52,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
     return (
       <>
         <Alert tone="success">Contraseña cambiada. Por seguridad, se han cerrado todas tus sesiones.</Alert>
-        <ButtonLink href="/login" className="w-full">
+        <ButtonLink href="/login" className={styles.fullWidth}>
           Ir a iniciar sesión
         </ButtonLink>
       </>
@@ -67,7 +68,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
           {state.tokenError && (
             <>
               {" "}
-              <Link href="/forgot-password" className="font-semibold underline">
+              <Link href="/forgot-password" className={styles.strongLink}>
                 Pedir otro enlace
               </Link>
             </>
@@ -93,7 +94,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         error={state.repeat}
         required
       />
-      <Button type="submit" className="mt-[5px] w-full" disabled={pending}>
+      <Button type="submit" className={styles.submit} disabled={pending}>
         {pending ? "Guardando…" : "Cambiar contraseña"}
       </Button>
     </form>

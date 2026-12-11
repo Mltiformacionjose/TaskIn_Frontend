@@ -1,0 +1,116 @@
+.muted {
+  color: var(--muted);
+}
+
+.linkButton {
+  cursor: pointer;
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+  text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .linkButton:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.checklist {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--accent-border);
+  background-color: var(--accent-tint);
+  border-radius: 13px;
+  padding: 1.25rem;
+}
+
+.header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+  display: flex;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: .25rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.progress {
+  background-color: var(--line);
+  border-radius: 9999px;
+  height: .375rem;
+  margin-top: .75rem;
+  overflow: hidden;
+}
+
+.progressBar {
+  background-color: var(--accent-strong);
+  border-radius: 9999px;
+  height: 100%;
+  transition-property: width;
+  transition-duration: .15s;
+  transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+.steps {
+  flex-direction: column;
+  gap: .625rem;
+  margin-top: 1rem;
+  display: flex;
+}
+
+.step {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .75rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+.check {
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+}
+
+.checkDone {
+  border-color: var(--success);
+  background-color: var(--success);
+  color: var(--canvas);
+}
+
+.checkTodo {
+  border-color: var(--line);
+}
+
+.stepDone {
+  color: var(--muted);
+  text-decoration-line: line-through;
+}
+
+.stepTodo {
+  font-weight: 600;
+}
+
+.stepAction {
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}

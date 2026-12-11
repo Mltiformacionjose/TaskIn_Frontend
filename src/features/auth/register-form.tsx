@@ -9,6 +9,7 @@ import { LIMITS, hasErrors, validateRegister, type FieldErrors } from "@/lib/val
 import { register } from "@/services/auth";
 import { ApiError, errorMessage } from "@/services/errors";
 import type { RegisterInput } from "@/types/api";
+import styles from "./register-form.module.css";
 
 type RegisterState = {
   values: RegisterInput;
@@ -53,7 +54,7 @@ export function RegisterForm() {
           Cuenta creada. Ya puedes iniciar sesión, <strong>{state.created}</strong>. Te hemos enviado un enlace para
           confirmar tu correo: si no lo ves en unos minutos, mira en la carpeta de spam.
         </Alert>
-        <ButtonLink href="/login" className="w-full">
+        <ButtonLink href="/login" className={styles.fullWidth}>
           Ir a iniciar sesión
         </ButtonLink>
       </>
@@ -97,7 +98,7 @@ export function RegisterForm() {
         error={state.errors.password}
         required
       />
-      <Button type="submit" className="mt-[5px] w-full" disabled={pending}>
+      <Button type="submit" className={styles.submit} disabled={pending}>
         {pending ? "Creando cuenta…" : "Crear cuenta"}
       </Button>
     </form>

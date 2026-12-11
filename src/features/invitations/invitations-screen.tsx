@@ -12,6 +12,8 @@ import { getReceivedInvitations } from "@/services/invitations";
 import type { Invitation } from "@/types/api";
 import { useInboxCounts } from "@/features/inbox/inbox-counts";
 import { InvitationCard } from "./invitation-card";
+import shared from "@/styles/shared.module.css";
+import styles from "./invitations-screen.module.css";
 
 /**
  * WF-013 Invitaciones recibidas (RF-11, RF-12): las pendientes, con aceptar o
@@ -59,20 +61,20 @@ function InvitationsPanel({ invitations, onDone }: { invitations: Invitation[]; 
   return (
     <Panel
       title="Pendientes de respuesta"
-      actions={<span className="text-sm text-muted">{plural(invitations.length, "invitación", "invitaciones")}</span>}
+      actions={<span className={styles.count}>{plural(invitations.length, "invitación", "invitaciones")}</span>}
     >
       {invitations.length === 0 ? (
-        <p className="rounded-panel border border-dashed border-line p-6 text-center text-sm text-muted">
+        <p className={shared.empty}>
           No tienes invitaciones pendientes.
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className={styles.list}>
           {invitations.map((invitation) => (
             <InvitationCard key={invitation.id} invitation={invitation} onDone={onDone} />
           ))}
         </ul>
       )}
-      <p className="mt-4 text-xs leading-normal text-muted">
+      <p className={styles.note}>
         Al aceptar, pasarás a formar parte de la lista y podrás consultar y gestionar sus tareas. Una invitación
         pendiente no concede acceso.
       </p>

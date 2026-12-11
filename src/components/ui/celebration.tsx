@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { CELEBRATE_EVENT } from "@/lib/celebrate";
+import styles from "./celebration.module.css";
 
 const MESSAGES = ["¡Hecho!", "¡Una menos!", "¡Buen trabajo!", "¡Completada!"];
 const SPARKS = [0, 45, 90, 135, 180, 225, 270, 315];
@@ -32,20 +33,20 @@ export function Celebration() {
   }, []);
 
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center">
+    <div role="status" className={styles.overlay}>
       {shown !== null && (
-        <div key={shown} className="taskin-pop relative flex items-center gap-2.5 rounded-full border border-line bg-panel px-4 py-2.5 shadow-[0_12px_40px_var(--shadow)]">
-          <span aria-hidden="true" className="relative grid h-7 w-7 place-items-center rounded-full bg-success text-sm font-bold text-canvas">
+        <div key={shown} className={styles.bubble}>
+          <span aria-hidden="true" className={styles.check}>
             ✓
             {SPARKS.map((angle) => (
               <span
                 key={angle}
-                className="taskin-spark absolute h-1.5 w-1.5 rounded-full bg-accent"
+                className={styles.spark}
                 style={{ "--spark-angle": `${angle}deg` } as CSSProperties}
               />
             ))}
           </span>
-          <span className="text-sm font-semibold">{MESSAGES[(shown - 1) % MESSAGES.length]}</span>
+          <span className={styles.message}>{MESSAGES[(shown - 1) % MESSAGES.length]}</span>
         </div>
       )}
     </div>

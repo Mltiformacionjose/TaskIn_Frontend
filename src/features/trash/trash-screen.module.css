@@ -1,0 +1,24 @@
+.panels {
+  gap: 1.25rem;
+  display: grid;
+}
+
+.count {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.list {
+  flex-direction: column;
+  gap: .75rem;
+  display: flex;
+}
+
+.note {
+  color: var(--muted);
+  margin-top: 1rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}

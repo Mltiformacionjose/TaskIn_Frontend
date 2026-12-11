@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { INSTALL_SCRIPT } from "@/lib/install";
 import { THEME_SCRIPT } from "@/lib/theme";
+import "./reset.css";
 import "./globals.css";
+import styles from "./layout.module.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -28,18 +30,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-theme lo corrige el script antes de pintar (modo claro u oscuro, mejora 12);
     // suppressHydrationWarning acepta ese cambio al hidratar, como indica la guía de Next.js.
-    <html lang="es" data-theme="dark" suppressHydrationWarning className={`${inter.variable} h-full antialiased`}>
+    <html lang="es" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${styles.html}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Paso 4: guarda el aviso de instalación del navegador, que llega antes que React. */}
         <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className={styles.body}>
         {/* Lo primero con Tab: salta el menú (WCAG 2.4.1). */}
-        <a
-          href="#contenido"
-          className="sr-only rounded-lg bg-accent-strong px-4 py-3 text-sm font-bold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-3"
-        >
+        <a href="#contenido" className={`${styles.skipLink} sr-only`}>
           Saltar al contenido
         </a>
         {children}</body>

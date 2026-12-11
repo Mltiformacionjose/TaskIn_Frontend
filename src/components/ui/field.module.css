@@ -1,0 +1,68 @@
+.control {
+  background-color: var(--panel-2);
+  width: 100%;
+  color: var(--fg);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: .5rem;
+  padding-block: 13px;
+  padding-inline: .875rem;
+}
+
+.control::placeholder {
+  color: var(--muted);
+}
+
+.control:focus-visible {
+  border-color: var(--accent);
+}
+
+.control:disabled {
+  opacity: .6;
+}
+
+.invalid {
+  border-color: var(--danger);
+}
+
+.valid {
+  border-color: var(--line);
+}
+
+.field {
+  margin-bottom: 19px;
+}
+
+.label {
+  justify-content: space-between;
+  margin-bottom: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.help {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+  display: block;
+}
+
+.error {
+  color: var(--danger-text);
+  margin-top: 7px;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.textarea {
+  resize: vertical;
+  height: 100px;
+}

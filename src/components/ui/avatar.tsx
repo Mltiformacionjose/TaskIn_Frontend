@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import styles from "./avatar.module.css";
 
 /** Las dos primeras letras del nombre, en mayúsculas: «ana» → «AN». */
 export function initials(name: string): string {
@@ -10,7 +11,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
   return (
     <span
       aria-hidden="true"
-      className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chip text-xs font-bold", className)}
+      className={cn(styles.avatar, className)}
     >
       {initials(name)}
     </span>

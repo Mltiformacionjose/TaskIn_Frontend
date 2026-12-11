@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import styles from "./stat-card.module.css";
 
 type StatCardProps = {
   label: string;
@@ -12,10 +13,10 @@ type StatCardProps = {
 export function StatCard({ label, value, hint, tone }: StatCardProps) {
   const alert = tone === "danger" && Number(value) > 0;
   return (
-    <div className="rounded-xl border border-line bg-panel p-4 sm:p-5">
-      <p className="text-sm text-muted">{label}</p>
-      <p className={cn("mt-2 text-2xl sm:text-3xl font-bold", alert && "text-danger-text")}>{value}</p>
-      <p className="mt-1 text-xs text-muted">{hint}</p>
+    <div className={styles.card}>
+      <p className={styles.label}>{label}</p>
+      <p className={cn(styles.value, alert && styles.danger)}>{value}</p>
+      <p className={styles.hint}>{hint}</p>
     </div>
   );
 }

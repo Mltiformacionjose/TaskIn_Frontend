@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { formatShortDate } from "@/lib/dates";
 import type { WeekStats } from "@/types/api";
+import styles from "./chart-parts.module.css";
 
 /**
  * Marco de un gráfico SVG. En móvil conserva un ancho mínimo y se desplaza para que el texto
@@ -8,8 +9,8 @@ import type { WeekStats } from "@/types/api";
  */
 export function ChartFrame({ label, viewBox, children }: { label: string; viewBox: string; children: ReactNode }) {
   return (
-    <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-label={label}>
-      <svg viewBox={viewBox} aria-hidden="true" className="h-auto w-full min-w-[560px]">
+    <div className={styles.frame} tabIndex={0} role="group" aria-label={label}>
+      <svg viewBox={viewBox} aria-hidden="true" className={styles.chart}>
         {children}
       </svg>
     </div>
@@ -64,10 +65,10 @@ export function ChartTable({ caption, weeks, columns }: { caption: string; weeks
 /** Leyenda de colores de un gráfico. */
 export function Legend({ items }: { items: { label: string; color: string }[] }) {
   return (
-    <ul className="flex flex-wrap gap-4 text-xs text-muted">
+    <ul className={styles.legend}>
       {items.map((item) => (
-        <li key={item.label} className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ background: item.color }} />
+        <li key={item.label} className={styles.legendItem}>
+          <span aria-hidden="true" className={styles.swatch} style={{ background: item.color }} />
           {item.label}
         </li>
       ))}

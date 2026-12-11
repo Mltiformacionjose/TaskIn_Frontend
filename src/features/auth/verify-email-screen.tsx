@@ -5,6 +5,8 @@ import { Alert } from "@/components/ui/alert";
 import { ButtonLink } from "@/components/ui/button";
 import { verifyEmail } from "@/services/auth";
 import { errorMessage } from "@/services/errors";
+import shared from "@/styles/shared.module.css";
+import styles from "./verify-email-screen.module.css";
 
 type State = { status: "pending" } | { status: "done" } | { status: "error"; message: string };
 
@@ -29,7 +31,7 @@ export function VerifyEmailScreen({ token }: { token: string }) {
 
   if (state.status === "pending") {
     return (
-      <p role="status" className="text-muted">
+      <p role="status" className={shared.muted}>
         Confirmando tu correo…
       </p>
     );
@@ -38,7 +40,7 @@ export function VerifyEmailScreen({ token }: { token: string }) {
     return (
       <>
         <Alert tone="success">Correo confirmado. ¡Gracias!</Alert>
-        <ButtonLink href="/" className="w-full">
+        <ButtonLink href="/" className={styles.fullWidth}>
           Ir a TaskIn
         </ButtonLink>
       </>
@@ -47,7 +49,7 @@ export function VerifyEmailScreen({ token }: { token: string }) {
   return (
     <>
       <Alert>{state.message}</Alert>
-      <ButtonLink href="/settings" variant="secondary" className="w-full">
+      <ButtonLink href="/settings" variant="secondary" className={styles.fullWidth}>
         Pedir otro enlace en Ajustes
       </ButtonLink>
     </>

@@ -1,0 +1,52 @@
+.sidebarButton {
+  cursor: pointer;
+  white-space: nowrap;
+  width: 100%;
+  color: var(--accent-text);
+  border-radius: 9px;
+  align-items: center;
+  gap: 13px;
+  margin-top: .5rem;
+  padding-block: .5rem;
+  padding-inline: 13px;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+@media (hover: hover) {
+  .sidebarButton:hover {
+    background-color: var(--accent-tint);
+  }
+}
+
+.icon {
+  text-align: center;
+  width: 18px;
+}
+
+.setting {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  display: flex;
+}
+
+.settingText {
+  flex: 15rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: .25rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}

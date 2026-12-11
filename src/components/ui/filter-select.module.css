@@ -1,0 +1,16 @@
+.select {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  color: var(--fg);
+  border-radius: 9px;
+  padding-block: .5rem;
+  padding-inline: .625rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.select:focus-visible {
+  border-color: var(--accent);
+}

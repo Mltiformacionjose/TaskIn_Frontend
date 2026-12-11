@@ -1,0 +1,23 @@
+.layout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 1.25rem;
+  display: grid;
+}
+
+@container (width >= 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .summary {
+    order: 2;
+  }
+}
+
+.main {
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  display: flex;
+}

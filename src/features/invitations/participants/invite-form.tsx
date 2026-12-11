@@ -8,6 +8,7 @@ import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { LIMITS } from "@/lib/validation";
 import { errorMessage } from "@/services/errors";
 import { invite } from "@/services/invitations";
+import styles from "./invite-form.module.css";
 
 type InviteState = { identifier: string; error?: string; sent?: string };
 
@@ -43,8 +44,8 @@ export function InviteForm({ listId, onInvited }: { listId: number; onInvited: (
         error={state.error}
         hint="Solo se puede invitar a personas que ya tengan una cuenta en TaskIn."
       />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted">ⓘ La invitación quedará pendiente hasta que la otra persona la acepte.</p>
+      <div className={styles.header}>
+        <p className={styles.hint}>ⓘ La invitación quedará pendiente hasta que la otra persona la acepte.</p>
         <Button type="submit" disabled={pending}>
           {pending ? "Enviando…" : <><span aria-hidden="true">＋</span> Enviar invitación</>}
         </Button>

@@ -1,0 +1,12 @@
+.avatar {
+  background-color: var(--chip);
+  border-radius: 9999px;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: var(--leading-xs);
+  display: grid;
+}

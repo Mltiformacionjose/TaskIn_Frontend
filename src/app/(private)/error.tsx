@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
+import styles from "./error.module.css";
 
 /**
  * Fallo inesperado en una pantalla con sesión. La barra lateral sigue
@@ -20,15 +21,15 @@ export default function PrivateError({ error, retry }: { error: unknown; retry: 
   return (
     <>
       <PageHeader eyebrow="Error" title="Algo ha fallado" description="No se pudo mostrar esta pantalla." />
-      <Panel className="max-w-[640px]">
+      <Panel className={styles.panel}>
         <Alert>Ha ocurrido un error inesperado. Tus datos no se han perdido.</Alert>
-        <div className="flex flex-wrap gap-2.5">
+        <div className={styles.actions}>
           <Button onClick={() => retry()}>Reintentar</Button>
           <ButtonLink href="/" variant="secondary">
             Ir al inicio
           </ButtonLink>
         </div>
-        {digest && <p className="mt-4 text-xs text-muted">Código del error: {digest}</p>}
+        {digest && <p className={styles.digest}>Código del error: {digest}</p>}
       </Panel>
     </>
   );

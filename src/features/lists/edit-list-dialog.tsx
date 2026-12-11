@@ -10,6 +10,7 @@ import { ApiError, errorMessage } from "@/services/errors";
 import { updateList } from "@/services/lists";
 import type { ListCreateInput, TaskList } from "@/types/api";
 import { DueDateRequiredOption } from "./due-date-option";
+import styles from "./edit-list-dialog.module.css";
 
 type FormState = {
   values: ListCreateInput;
@@ -75,28 +76,28 @@ function EditListForm({ list, onSaved, onCancel }: { list: TaskList; onSaved: (l
         error={state.errors.description}
       />
       {canShare && (
-        <label className="mb-[19px] flex cursor-pointer items-start gap-3 rounded-[9px] border border-line bg-panel-2 p-[13px]">
+        <label className={styles.option}>
           <input
             type="checkbox"
             name="make_shared"
             defaultChecked={state.values.list_type === "shared"}
-            className="mt-0.5 h-4 w-4 accent-accent"
+            className={styles.checkbox}
           />
           <span>
-            <strong className="block text-sm">Convertir en lista compartida</strong>
-            <small className="mt-1 block text-xs leading-normal text-muted">
+            <strong className={styles.optionTitle}>Convertir en lista compartida</strong>
+            <small className={styles.optionHint}>
               Podrás invitar a otras personas. Una lista compartida no puede volver a ser personal.
             </small>
           </span>
         </label>
       )}
       {state.errors.list_type && (
-        <p role="alert" className="-mt-3 mb-4 text-xs text-danger-text">
+        <p role="alert" className={styles.error}>
           {state.errors.list_type}
         </p>
       )}
       <DueDateRequiredOption defaultChecked={Boolean(state.values.due_date_required)} />
-      <div className="mt-2.5 flex justify-end gap-2.5 border-t border-line pt-[18px]">
+      <div className={styles.actions}>
         <Button variant="ghost" onClick={onCancel}>
           Cancelar
         </Button>
@@ -131,12 +132,12 @@ export function EditListDialog({ list, onSaved }: { list: TaskList; onSaved: (li
       <dialog
         ref={dialogRef}
         aria-labelledby="edit-list-title"
-        className="m-auto w-[min(480px,calc(100%-32px))] rounded-[17px] border border-line bg-panel p-[30px] text-fg shadow-[0_22px_75px_var(--shadow)] backdrop:bg-black/60"
+        className={styles.dialog}
       >
-        <h2 id="edit-list-title" className="mb-1.5 text-xl font-bold">
+        <h2 id="edit-list-title" className={styles.title}>
           Editar lista
         </h2>
-        <p className="mb-6 text-sm leading-normal text-muted">Cambia el nombre, la descripción, el tipo o si exige fecha límite.</p>
+        <p className={styles.description}>Cambia el nombre, la descripción, el tipo o si exige fecha límite.</p>
         <EditListForm
           key={formKey}
           list={list}

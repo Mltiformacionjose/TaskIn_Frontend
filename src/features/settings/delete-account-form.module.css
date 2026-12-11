@@ -1,0 +1,13 @@
+.consequences {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+  font-size: .75rem;
+  line-height: 1.625;
+  list-style-type: disc;
+}
+
+.actions {
+  justify-content: flex-end;
+  display: flex;
+}

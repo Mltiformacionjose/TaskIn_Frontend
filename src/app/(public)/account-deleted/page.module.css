@@ -1,0 +1,5 @@
+.message {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}

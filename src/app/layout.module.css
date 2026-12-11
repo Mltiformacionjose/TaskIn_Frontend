@@ -1,0 +1,37 @@
+.html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+}
+
+.body {
+  flex-direction: column;
+  min-height: 100%;
+  display: flex;
+}
+
+.skipLink {
+  background-color: var(--accent-strong);
+  color: var(--on-accent);
+  border-radius: .5rem;
+  padding-block: .75rem;
+  padding-inline: 1rem;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: var(--leading-sm);
+}
+
+.skipLink:focus {
+  clip-path: none;
+  white-space: normal;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding-block: .75rem;
+  padding-inline: 1rem;
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  overflow: visible;
+}

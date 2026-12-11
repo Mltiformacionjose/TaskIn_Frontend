@@ -1,0 +1,8 @@
+.kbd {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  border-radius: .25rem;
+  padding-inline: .25rem;
+  font-weight: 600;
+}

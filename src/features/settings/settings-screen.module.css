@@ -1,0 +1,43 @@
+.screen {
+  gap: 1.25rem;
+  max-width: 48rem;
+  display: grid;
+}
+
+.row {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--line);
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  display: flex;
+}
+
+.label {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: var(--leading-sm);
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: .25rem;
+  font-size: .75rem;
+  line-height: var(--leading-xs);
+}
+
+.value {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+}
+
+.lastRow {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  display: flex;
+}

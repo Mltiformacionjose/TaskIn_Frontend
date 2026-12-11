@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { parseRouteId } from "@/lib/route-id";
 import { ListDetailScreen } from "@/features/lists/list-detail-screen";
+import shared from "@/styles/shared.module.css";
 
 export const metadata: Metadata = { title: "Lista · TaskIn" };
 
@@ -15,7 +16,7 @@ export const instant = false;
 export default function ListPage({ params }: PageProps<"/lists/[listId]">) {
   // Con Cache Components los parámetros son datos de la petición: se leen dentro de Suspense.
   return (
-    <Suspense fallback={<p role="status" className="text-muted">Cargando…</p>}>
+    <Suspense fallback={<p role="status" className={shared.muted}>Cargando…</p>}>
       <ListDetail params={params} />
     </Suspense>
   );

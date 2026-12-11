@@ -8,6 +8,7 @@ import { QuickAddForm } from "./quick-add-form";
 import { groupToday, longToday } from "./today-model";
 import { DaySummary, NothingToday, TodaySection } from "./today-panels";
 import { useToday, type TodayData } from "./use-today";
+import styles from "./today-screen.module.css";
 
 /**
  * Vista «Hoy» (2026-12-01): mis tareas vencidas, para hoy y en curso, más lo completado hoy. Se
@@ -34,8 +35,8 @@ function TodayContent({ tasks, lists, reload, setStatus }: ContentProps) {
   const { overdue, forToday, ongoing, doneToday } = groupToday(tasks, todayIso());
   const nothing = overdue.length + forToday.length + ongoing.length === 0;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 @4xl:grid-cols-[minmax(0,1fr)_300px]">
-      <aside className="@4xl:order-2">
+    <div className={styles.layout}>
+      <aside className={styles.summary}>
         <DaySummary
           overdue={overdue.length}
           forToday={forToday.length}
@@ -43,7 +44,7 @@ function TodayContent({ tasks, lists, reload, setStatus }: ContentProps) {
           planned={forToday.length + doneToday.length}
         />
       </aside>
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className={styles.main}>
         <QuickAddForm lists={lists} onCreated={reload} />
         {nothing && <NothingToday doneSomething={doneToday.length > 0} />}
         <TodaySection title="Vencidas" tasks={overdue} tone="danger" onStatus={setStatus} />

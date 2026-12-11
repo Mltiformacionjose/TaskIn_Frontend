@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/features/auth/auth-card";
+import shared from "@/styles/shared.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Cuenta eliminada · TaskIn" };
 
@@ -12,13 +14,13 @@ export default function AccountDeletedPage() {
       title="Cuenta eliminada"
       description="Hemos borrado tu cuenta, tus listas personales y tus avisos."
       footer={
-        <Link href="/register" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+        <Link href="/register" className={shared.link}>
           Crear una cuenta nueva
         </Link>
       }
       note="Las tareas que creaste en listas de otras personas siguen allí, como de un «usuario eliminado»."
     >
-      <p className="text-sm leading-normal text-muted">
+      <p className={styles.message}>
         Gracias por usar TaskIn. Puedes volver cuando quieras con el mismo correo o con otro.
       </p>
     </AuthCard>

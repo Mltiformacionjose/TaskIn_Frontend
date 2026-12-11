@@ -1,0 +1,59 @@
+.banner {
+  border-style: solid;
+  border-width: 1px;
+  border-color: color-mix(in oklab, var(--warning) 40%, transparent);
+  background-color: var(--warning-soft);
+  border-radius: 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  padding-block: .75rem;
+  padding-inline: 1rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.email {
+  word-break: break-all;
+}
+
+.hint {
+  color: var(--muted);
+  display: block;
+}
+
+.error {
+  color: var(--danger-text);
+  display: block;
+}
+
+.resend {
+  cursor: pointer;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  background-color: var(--panel-2);
+  border-radius: 9px;
+  padding-block: .5rem;
+  padding-inline: .75rem;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: var(--leading-xs);
+}
+
+@media (hover: hover) {
+  .resend:hover {
+    background-color: var(--accent-tint);
+  }
+}
+
+.resend:disabled {
+  opacity: .6;
+}

@@ -1,0 +1,15 @@
+.message {
+  text-align: center;
+  min-height: 100vh;
+  color: var(--muted);
+  place-items: center;
+  padding-inline: 1rem;
+  display: grid;
+}
+
+.loading {
+  min-height: 100vh;
+  color: var(--muted);
+  place-items: center;
+  display: grid;
+}

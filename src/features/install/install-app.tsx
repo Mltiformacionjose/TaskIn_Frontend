@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useInstall, type InstallState } from "@/hooks/use-install";
+import styles from "./install-app.module.css";
 
 /**
  * Paso 4: barra lateral. Solo aparece cuando el navegador deja instalar con un clic
@@ -14,9 +15,9 @@ export function InstallSidebarButton() {
     <button
       type="button"
       onClick={install}
-      className="mt-2 flex w-full cursor-pointer items-center gap-[13px] rounded-[9px] px-[13px] py-2 text-sm whitespace-nowrap text-accent-text hover:bg-accent-tint"
+      className={styles.sidebarButton}
     >
-      <span aria-hidden="true" className="w-[18px] text-center">
+      <span aria-hidden="true" className={styles.icon}>
         ⤓
       </span>
       Instalar TaskIn
@@ -36,10 +37,10 @@ const HOW_TO: Record<Exclude<InstallState, "available">, string> = {
 export function InstallSetting() {
   const { state, install } = useInstall();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
-      <div className="min-w-0 flex-1 basis-60">
-        <p className="text-sm font-semibold">Acceso directo</p>
-        <p className="mt-1 text-xs leading-normal text-muted">
+    <div className={styles.setting}>
+      <div className={styles.settingText}>
+        <p className={styles.label}>Acceso directo</p>
+        <p className={styles.hint}>
           {state === "available"
             ? "Instala TaskIn para abrirla desde el escritorio, el menú Inicio o la pantalla de inicio, en su propia ventana."
             : HOW_TO[state]}

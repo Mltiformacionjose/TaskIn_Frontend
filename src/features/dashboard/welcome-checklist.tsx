@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
 import { openCommandPalette, PALETTE_USED_KEY } from "@/features/command-palette/command-palette";
 import type { ListSummary } from "@/types/api";
+import shared from "@/styles/shared.module.css";
+import styles from "./welcome-checklist.module.css";
 
 /** Se guarda en este navegador, como el tema: no es un dato de la cuenta. */
 const DISMISSED_KEY = "taskin-welcome-dismissed";
@@ -16,8 +19,6 @@ function readFlag(key: string): boolean {
     return false;
   }
 }
-
-const LINK = "text-accent-text underline underline-offset-2 hover:decoration-2";
 
 /**
  * Primeros pasos (2026-12-01): una guía breve en el Inicio para quien empieza. Cada paso se marca
@@ -34,7 +35,7 @@ export function WelcomeChecklist({ lists }: { lists: ListSummary[] }) {
       done: lists.some((l) => l.task_count > 0),
       title: "Crea tu primera tarea",
       action: defaultList ? (
-        <Link href={`/lists/${defaultList.id}/tasks/new`} className={LINK}>
+        <Link href={`/lists/${defaultList.id}/tasks/new`} className={shared.link}>
           Crear una tarea
         </Link>
       ) : null,
@@ -43,7 +44,7 @@ export function WelcomeChecklist({ lists }: { lists: ListSummary[] }) {
       done: lists.some((l) => !l.is_default),
       title: "Crea una lista para un proyecto o un tema",
       action: (
-        <Link href="/lists" className={LINK}>
+        <Link href="/lists" className={shared.link}>
           Ir a Mis listas
         </Link>
       ),
@@ -51,13 +52,13 @@ export function WelcomeChecklist({ lists }: { lists: ListSummary[] }) {
     {
       done: lists.some((l) => l.member_count > 1),
       title: "Comparte una lista e invita a alguien",
-      action: <span className="text-muted">Crea una lista compartida y pulsa «Invitar»</span>,
+      action: <span className={styles.muted}>Crea una lista compartida y pulsa «Invitar»</span>,
     },
     {
       done: readFlag(PALETTE_USED_KEY),
       title: "Prueba a crear escribiendo: pulsa Ctrl+K y escribe «Comprar pan mañana»",
       action: (
-        <button type="button" onClick={openCommandPalette} className={`${LINK} cursor-pointer`}>
+        <button type="button" onClick={openCommandPalette} className={styles.linkButton}>
           Abrir la paleta
         </button>
       ),
@@ -74,13 +75,13 @@ export function WelcomeChecklist({ lists }: { lists: ListSummary[] }) {
   };
 
   return (
-    <section aria-labelledby="welcome-title" className="rounded-panel border border-accent-border bg-accent-tint p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section aria-labelledby="welcome-title" className={styles.checklist}>
+      <div className={styles.header}>
         <div>
-          <h2 id="welcome-title" className="text-base font-bold">
+          <h2 id="welcome-title" className={styles.title}>
             {doneCount === steps.length ? "¡Ya lo dominas!" : "Primeros pasos en TaskIn"}
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className={styles.subtitle}>
             {doneCount} de {steps.length} hechos
           </p>
         </div>
@@ -94,27 +95,27 @@ export function WelcomeChecklist({ lists }: { lists: ListSummary[] }) {
         aria-valuemin={0}
         aria-valuemax={steps.length}
         aria-valuenow={doneCount}
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-line"
+        className={styles.progress}
       >
-        <div className="h-full rounded-full bg-accent-strong transition-[width]" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
+        <div className={styles.progressBar} style={{ width: `${(doneCount / steps.length) * 100}%` }} />
       </div>
-      <ol className="mt-4 flex flex-col gap-2.5">
+      <ol className={styles.steps}>
         {steps.map((step) => (
-          <li key={step.title} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <li key={step.title} className={styles.step}>
             <span
               aria-hidden="true"
-              className={
-                "grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 text-[10px] font-bold " +
-                (step.done ? "border-success bg-success text-canvas" : "border-line")
-              }
+              className={cn(
+                styles.check,
+                step.done ? styles.checkDone : styles.checkTodo,
+              )}
             >
               {step.done ? "✓" : ""}
             </span>
-            <span className={step.done ? "text-muted line-through" : "font-semibold"}>
+            <span className={step.done ? styles.stepDone : styles.stepTodo}>
               {step.title}
               <span className="sr-only">{step.done ? " (hecho)" : " (pendiente)"}</span>
             </span>
-            {!step.done && step.action && <span className="text-sm">{step.action}</span>}
+            {!step.done && step.action && <span className={styles.stepAction}>{step.action}</span>}
           </li>
         ))}
       </ol>

@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import styles from "./field.module.css";
 
 type FieldMeta = {
   label: string;
@@ -11,11 +12,8 @@ type FieldMeta = {
   error?: string;
 };
 
-const controlBase =
-  "w-full rounded-lg border bg-panel-2 px-3.5 py-[13px] text-fg outline-none placeholder:text-muted focus-visible:border-accent disabled:opacity-60";
-
 function controlClasses(invalid: boolean, className?: string) {
-  return cn(controlBase, invalid ? "border-danger" : "border-line", className);
+  return cn(styles.control, invalid ? styles.invalid : styles.valid, className);
 }
 
 /** Estructura común: etiqueta, control, ayuda y error unidos por `id`. */
@@ -31,19 +29,19 @@ function FieldFrame({
   // Si el error repite la ayuda (p. ej. «Esta lista exige fecha límite»), se muestra una sola vez.
   const shownHint = visibleHint({ hint, error });
   return (
-    <div className={cn("mb-[19px]", className)}>
-      <label htmlFor={id} className="mb-2 flex justify-between text-sm font-semibold">
+    <div className={cn(styles.field, className)}>
+      <label htmlFor={id} className={styles.label}>
         {label}
-        {optional && <span className="font-normal text-muted">Opcional</span>}
+        {optional && <span className={styles.optional}>Opcional</span>}
       </label>
       {children}
       {shownHint && (
-        <small id={`${id}-hint`} className="mt-[7px] block text-xs text-muted">
+        <small id={`${id}-hint`} className={styles.help}>
           {shownHint}
         </small>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-[7px] text-xs text-danger-text">
+        <p id={`${id}-error`} role="alert" className={styles.error}>
           {error}
         </p>
       )}
@@ -91,7 +89,7 @@ export function TextAreaField({ label, optional, hint, error, className, id, ...
         id={fieldId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(fieldId, { hint, error })}
-        className={controlClasses(Boolean(error), "h-[100px] resize-y")}
+        className={controlClasses(Boolean(error), styles.textarea)}
         {...area}
       />
     </FieldFrame>

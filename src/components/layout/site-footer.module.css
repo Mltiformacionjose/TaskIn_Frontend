@@ -1,0 +1,34 @@
+.legalLinks {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  display: flex;
+}
+
+.footer {
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-color: var(--line);
+}
+
+.content {
+  width: 100%;
+  max-width: 72rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+  font-size: .875rem;
+  line-height: var(--leading-sm);
+  display: flex;
+}
+
+@media (width >= 40rem) {
+  .content {
+    padding-inline: 1.5rem;
+  }
+}

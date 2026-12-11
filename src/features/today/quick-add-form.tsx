@@ -11,6 +11,7 @@ import { parseQuickAdd } from "@/lib/quick-add";
 import { errorMessage } from "@/services/errors";
 import { createTask } from "@/services/tasks";
 import type { ListSummary } from "@/types/api";
+import styles from "./quick-add-form.module.css";
 
 function startOfToday(): Date {
   const now = new Date();
@@ -60,11 +61,11 @@ export function QuickAddForm({ lists, onCreated }: { lists: ListSummary[]; onCre
     : "Sin fecha, la tarea es para hoy. Puedes escribir «mañana», «el viernes» o «15/12», y la lista con «#».";
 
   return (
-    <form onSubmit={submit} className="rounded-panel border border-line bg-panel p-4">
-      <label htmlFor="today-quick-add" className="text-sm font-semibold">
+    <form onSubmit={submit} className={styles.form}>
+      <label htmlFor="today-quick-add" className={styles.label}>
         Añadir una tarea
       </label>
-      <div className="mt-2 flex flex-wrap gap-2.5">
+      <div className={styles.row}>
         <input
           id="today-quick-add"
           value={text}
@@ -72,13 +73,13 @@ export function QuickAddForm({ lists, onCreated }: { lists: ListSummary[]; onCre
           placeholder="Llamar al dentista #Casa"
           aria-describedby="today-quick-add-hint"
           maxLength={200}
-          className="min-w-0 flex-1 basis-60 rounded-[9px] border border-line bg-panel-2 px-3.5 py-2.5 text-sm text-fg outline-none placeholder:text-muted focus-visible:border-accent"
+          className={styles.input}
         />
         <Button type="submit" disabled={pending || !parsed.title}>
           {pending ? "Añadiendo…" : "Añadir"}
         </Button>
       </div>
-      <p id="today-quick-add-hint" className="mt-2 text-xs text-muted">
+      <p id="today-quick-add-hint" className={styles.hint}>
         {hint}
       </p>
       {error && <Alert>{error}</Alert>}

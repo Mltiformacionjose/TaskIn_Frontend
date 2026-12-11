@@ -6,12 +6,12 @@ import { FocusInvalid } from "@/components/ui/focus-invalid";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { Pill } from "@/components/ui/pill";
-import { cn } from "@/lib/cn";
 import { LIMITS, hasErrors, validateTaskCreate, type FieldErrors } from "@/lib/validation";
 import { ApiError, errorMessage } from "@/services/errors";
 import { createTask, updateTask } from "@/services/tasks";
 import type { ListMember, Task, TaskCreateInput, TaskList, TaskStatus } from "@/types/api";
 import { STATUS_ORDER, TASK_STATUS } from "./status";
+import styles from "./task-form.module.css";
 
 type TaskValues = TaskCreateInput & { status: TaskStatus };
 
@@ -106,7 +106,7 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
           {state.conflict && onReload && (
             <>
               {" "}
-              <button type="button" onClick={onReload} className="cursor-pointer font-semibold underline">
+              <button type="button" onClick={onReload} className={styles.inlineButton}>
                 Cargar la versión actual
               </button>
             </>
@@ -131,7 +131,7 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
         defaultValue={state.values.description ?? ""}
         error={state.errors.description}
       />
-      <div className="grid gap-[18px] @2xl:grid-cols-2">
+      <div className={styles.fields}>
         <TextField
           label={dateRequired ? "Fecha de vencimiento *" : "Fecha de vencimiento"}
           optional={!dateRequired}
@@ -149,15 +149,15 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
           required={dateRequired}
         />
         {editing ? (
-          <div className="mb-[19px]">
-            <label htmlFor="task-status" className="mb-2 block text-sm font-semibold">
+          <div className={styles.field}>
+            <label htmlFor="task-status" className={styles.label}>
               Estado
             </label>
             <select
               id="task-status"
               name="status"
               defaultValue={state.values.status}
-              className="w-full rounded-lg border border-line bg-panel-2 px-3.5 py-[13px] text-fg outline-none focus-visible:border-accent"
+              className={styles.select}
             >
               {STATUS_ORDER.map((s) => (
                 <option key={s} value={s}>
@@ -165,40 +165,36 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
                 </option>
               ))}
             </select>
-            <small className="mt-[7px] block text-xs text-muted">Puedes pasar de un estado a otro libremente.</small>
+            <small className={styles.help}>Puedes pasar de un estado a otro libremente.</small>
           </div>
         ) : (
-          <div className="mb-[19px]">
-            <p className="mb-2 text-sm font-semibold">Estado inicial</p>
-            <Pill tone={initial.tone} className="w-full rounded-lg px-3.5 py-[13px]">
+          <div className={styles.field}>
+            <p className={styles.label2}>Estado inicial</p>
+            <Pill tone={initial.tone} className={styles.statusPill}>
               {initial.label}
             </Pill>
-            <small className="mt-[7px] block text-xs text-muted">Al crear, la tarea comienza en este estado.</small>
+            <small className={styles.help}>Al crear, la tarea comienza en este estado.</small>
           </div>
         )}
       </div>
 
       {shared && (
-        <fieldset className="mb-[19px]" aria-describedby="assignees-hint">
-          <legend className="mb-2 flex w-full justify-between text-sm font-semibold">
-            Responsables <span className="font-normal text-muted">Opcional</span>
+        <fieldset className={styles.field} aria-describedby="assignees-hint">
+          <legend className={styles.legend}>
+            Responsables <span className={styles.optional}>Opcional</span>
           </legend>
-          <div className="flex flex-wrap gap-2 rounded-[9px] border border-line bg-panel-2 p-[13px]">
+          <div className={styles.people}>
             {members.map((member) => (
-              <label key={member.user_id} className="cursor-pointer">
+              <label key={member.user_id} className={styles.person}>
                 <input
                   type="checkbox"
                   name="assignee_ids"
                   value={member.user_id}
                   defaultChecked={state.values.assignee_ids.includes(member.user_id)}
-                  className="peer sr-only"
+                  className="sr-only"
                 />
                 <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs font-bold text-muted",
-                    "peer-checked:border-accent peer-checked:bg-accent-tint peer-checked:text-accent-text",
-                    "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
-                  )}
+                  className={styles.personChip}
                 >
                   {member.username}
                   {member.user_id === currentUserId && " · Tú"}
@@ -206,18 +202,18 @@ export function TaskForm({ list, members, currentUserId, task, onSaved, onReload
               </label>
             ))}
           </div>
-          <small id="assignees-hint" className="mt-[7px] block text-xs text-muted">
+          <small id="assignees-hint" className={styles.help}>
             Solo puedes asignar miembros que pertenezcan a esta lista compartida.
           </small>
           {state.errors.assignee_ids && (
-            <p role="alert" className="mt-[7px] text-xs text-danger-text">
+            <p role="alert" className={styles.error}>
               {state.errors.assignee_ids}
             </p>
           )}
         </fieldset>
       )}
 
-      <div className="mt-2.5 flex justify-end gap-2.5 border-t border-line pt-[18px]">
+      <div className={styles.actions}>
         <ButtonLink href={`/lists/${list.id}`} variant="ghost">
           Cancelar
         </ButtonLink>

@@ -1,0 +1,14 @@
+.main {
+  background-image: radial-gradient(circle at 50% 20%,var(--glow) 0,var(--canvas) 52%);
+  place-items: center;
+  min-height: 100vh;
+  padding-block: 2.5rem;
+  padding-inline: 1rem;
+  display: grid;
+}
+
+.message {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}

@@ -11,6 +11,8 @@ import { hasErrors, validateLogin, type FieldErrors } from "@/lib/validation";
 import { login } from "@/services/auth";
 import { errorMessage } from "@/services/errors";
 import type { LoginInput } from "@/types/api";
+import shared from "@/styles/shared.module.css";
+import styles from "./login-form.module.css";
 
 type LoginState = {
   values: LoginInput;
@@ -65,12 +67,12 @@ export function LoginForm() {
         error={state.errors.password}
         required
       />
-      <p className="-mt-1 mb-[18px] text-right text-sm">
-        <Link href="/forgot-password" className="text-accent-text underline underline-offset-2 hover:decoration-2">
+      <p className={styles.forgot}>
+        <Link href="/forgot-password" className={shared.link}>
           ¿Has olvidado tu contraseña?
         </Link>
       </p>
-      <Button type="submit" className="mt-[5px] w-full" disabled={pending}>
+      <Button type="submit" className={styles.submit} disabled={pending}>
         {pending ? "Iniciando sesión…" : "Iniciar sesión"}
       </Button>
     </form>

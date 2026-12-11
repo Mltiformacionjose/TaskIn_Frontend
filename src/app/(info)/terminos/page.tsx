@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoPage } from "../info-page";
+import shared from "@/styles/shared.module.css";
 
 export const metadata: Metadata = { title: "Términos de uso · TaskIn" };
-
-const LINK = "text-accent-text underline underline-offset-2 hover:decoration-2";
 
 /**
  * Términos de uso (2026-12-01). Texto orientativo de un proyecto académico: no lo ha revisado
@@ -105,7 +104,7 @@ export default function TermsPage() {
         <p>
           Si estos términos cambian, se actualizará la fecha de arriba. De momento no hay un canal de contacto ni de
           soporte: está previsto en próximas versiones. Consulta también la página de{" "}
-          <Link href="/accesibilidad" className={LINK}>
+          <Link href="/accesibilidad" className={shared.link}>
             accesibilidad
           </Link>
           .
