@@ -90,9 +90,11 @@ export function ActivityPanel({ listId, refreshKey }: { listId: number; refreshK
   const { load, reload } = useLoad(() => getActivity(listId, { limit: 20 }), `${listId}/${refreshKey}`);
   return (
     <Panel title="Actividad reciente">
-      <LoadState load={load} loading="Cargando actividad…" onRetry={reload}>
-        {(entries) => <ActivityList entries={entries} listId={listId} empty="Todavía no hay actividad en esta lista." />}
-      </LoadState>
+      {load.status === "ready" ? (
+        <ActivityList entries={load.data} listId={listId} empty="Todavía no hay actividad en esta lista." />
+      ) : (
+        <LoadState load={load} loading="Cargando actividad…" onRetry={reload} />
+      )}
     </Panel>
   );
 }

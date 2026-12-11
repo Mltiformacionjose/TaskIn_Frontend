@@ -8,7 +8,8 @@ type LoadStateProps<T> = {
   /** Texto mientras carga, p. ej. «Cargando listas…». */
   loading: string;
   onRetry: () => void;
-  children: (data: T) => ReactNode;
+  /** Qué mostrar con los datos. Sin él, solo muestra «cargando» o el error (retorno temprano). */
+  children?: (data: T) => ReactNode;
 };
 
 /** Muestra «cargando», el error con «Reintentar» o el contenido. */
@@ -30,5 +31,5 @@ export function LoadState<T>({ load, loading, onRetry, children }: LoadStateProp
       </Alert>
     );
   }
-  return <>{children(load.data)}</>;
+  return children ? <>{children(load.data)}</> : null;
 }

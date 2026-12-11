@@ -22,10 +22,14 @@ export function formatShortDate(isoDate: string): string {
   return `${day} ${MONTHS.at(month - 1)}`;
 }
 
+/** Fecha local de un `Date`, `AAAA-MM-DD`. */
+export function localIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 /** Hoy en hora local, `AAAA-MM-DD`. */
 export function todayIso(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return localIso(new Date());
 }
 
 /** Vencida = fecha anterior a hoy y no hecha (RN-13). */
@@ -49,6 +53,5 @@ export function formatMoment(isoDateTime: string, now = new Date()): string {
 
 /** «14 nov 2026» de un instante (con hora), en la fecha local del navegador. */
 export function formatLocalDate(isoDateTime: string): string {
-  const d = new Date(isoDateTime);
-  return formatDate(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+  return formatDate(localIso(new Date(isoDateTime)));
 }

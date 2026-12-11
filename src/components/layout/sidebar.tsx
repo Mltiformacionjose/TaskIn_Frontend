@@ -7,6 +7,7 @@ import { useInboxCounts } from "@/features/inbox/inbox-counts";
 import { openCommandPalette } from "@/features/command-palette/command-palette";
 import { InstallSidebarButton } from "@/features/install/install-app";
 import { cn } from "@/lib/cn";
+import { initials } from "@/components/ui/avatar";
 
 export type NavItem = { href: string; label: string; glyph: string; counter?: "invitations" | "unread" };
 
@@ -53,10 +54,6 @@ export function NavLink({ item, pathname }: { item: NavItem; pathname: string })
       )}
     </Link>
   );
-}
-
-function initials(name: string) {
-  return name.slice(0, 2).toUpperCase();
 }
 
 /**
