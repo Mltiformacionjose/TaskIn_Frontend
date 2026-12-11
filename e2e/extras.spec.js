@@ -68,8 +68,11 @@ test("atajos de teclado: ayuda, ir a pantallas, buscar y nueva tarea", async ({ 
   await page.keyboard.press("g");
   await page.keyboard.press("l");
   await expect(page).toHaveURL(/\/lists$/);
+  // La dirección cambia antes de que se pinte la pantalla: se espera al buscador antes de pulsar «/».
+  const search = page.getByLabel("Buscar una lista por nombre");
+  await expect(search).toBeVisible();
   await page.keyboard.press("/");
-  await expect(page.getByLabel("Buscar una lista por nombre")).toBeFocused();
+  await expect(search).toBeFocused();
   // Escribiendo en un campo, las teclas no son atajos.
   await page.keyboard.type("n");
   await expect(page).toHaveURL(/\/lists$/);

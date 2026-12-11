@@ -47,7 +47,8 @@ test("solo teclado: entrar desde /login y recorrer el Inicio con Tab", async ({ 
   await page.keyboard.press("Tab");
   await page.keyboard.type(PASSWORD);
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // /login también tiene un <h1>: se espera al del Inicio para no recorrer la página a medio cargar.
+  await expect(page.getByRole("heading", { level: 1, name: `Hola, ${person.username}` })).toBeVisible();
 
   for (let i = 0; i < 45; i++) {
     await page.keyboard.press("Tab");
